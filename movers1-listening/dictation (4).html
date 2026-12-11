@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="vi" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>Movers 1 · Dictation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap">
+<style>
+:root{--or:#E8730C;--or2:#C45A00;--cream:#FFF4EA;--peach:#FFE7D3;--line:#F2C9A6;--ink:#2B2B2B;--mute:#8a7f76;--bg:#fff;--ok:#1f9d55;--okbg:#e6f6ec;--bad:#d64545;--badbg:#fdecec;--fs:1}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);font-size:calc(16px * var(--fs))}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);padding:14px max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left));min-height:100vh}
+.wrap{max-width:760px;margin:0 auto}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;font-size:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;font-weight:700;letter-spacing:.12em;color:#9a8a7c;margin-bottom:12px;gap:8px}
+.top b{color:var(--or);display:flex;align-items:center;gap:6px}
+.top b:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
+.fsz{display:flex;gap:4px;align-items:center}
+.fsz button{border:2px solid var(--line);border-radius:10px;padding:3px 9px;font-weight:800;color:var(--or2);font-size:.8rem;letter-spacing:0}
+.fsz span{font-size:.75rem;color:var(--mute);min-width:38px;text-align:center;letter-spacing:0}
+.hero{background:var(--or);color:#fff;border-radius:22px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12);right:-50px;top:-80px}
+.kick{font-size:.7rem;font-weight:800;letter-spacing:.2em;opacity:.9}
+.hero h1{font-size:clamp(28px,8vw,42px);font-weight:900;line-height:1;margin-top:4px}
+.hero p{font-size:1rem;font-weight:800;margin-top:4px}
+.tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;position:relative;z-index:1}
+.tabs button{background:rgba(255,255,255,.22);color:#fff;font-weight:800;font-size:.9rem;border-radius:99px;padding:8px 16px}
+.tabs button.on{background:#fff;color:var(--or)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.parts button{border:2px solid var(--line);border-radius:14px;padding:10px 8px;text-align:left;background:#fff;min-width:0}
+.parts .k{font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--or2)}
+.parts .t{font-size:.78rem;font-weight:700;margin-top:2px;line-height:1.25}
+.parts .pg{font-size:.7rem;font-weight:800;color:var(--mute);margin-top:6px}
+.parts .pg.done{color:var(--ok)}
+.parts button.on{background:var(--or);border-color:var(--or)}
+.parts button.on .k,.parts button.on .t,.parts button.on .pg{color:#fff}
+.player{position:relative;margin-top:12px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 12px;box-shadow:0 8px 22px rgba(120,60,10,.10)}
+.prow{display:flex;align-items:center;gap:10px}
+.big{flex:none;width:48px;height:48px;border-radius:50%;background:var(--or);color:#fff;font-size:1.2rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(232,115,12,.35)}
+.pmeta{flex:1;min-width:0}
+.pttl{font-weight:800;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:8px;background:var(--peach);border-radius:99px;margin-top:6px;position:relative;cursor:pointer;touch-action:none}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--or);border-radius:99px;width:0}
+.time{font-size:.72rem;color:var(--mute);font-weight:700;margin-top:4px}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ctl button{border:2px solid var(--line);border-radius:99px;padding:5px 11px;font-weight:800;font-size:.78rem;color:var(--or2);background:#fff}
+.ctl button.on{background:var(--or);border-color:var(--or);color:#fff}
+.card{margin-top:14px;border:2px solid var(--line);border-radius:22px;padding:16px;background:var(--cream)}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cno{font-weight:900;font-size:1.15rem;color:var(--or2)}
+.cdone{font-weight:800;font-size:.8rem;color:var(--mute)}
+.prog{height:8px;background:#fff;border-radius:99px;margin-top:8px;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.ctx{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:.72rem;font-weight:800;border-radius:99px;padding:4px 10px;background:#fff;border:2px solid var(--line);color:var(--or2)}
+.tag.ex{background:var(--peach)}
+.q{font-size:.85rem;font-weight:700;color:var(--ink)}
+.who{margin-top:12px;font-weight:900;font-size:1rem}
+.who small{font-weight:700;color:var(--mute);font-size:.78rem;margin-left:6px}
+.clip{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 10px}
+.cbig{flex:none;width:46px;height:46px;border-radius:50%;background:var(--or);color:#fff;font-size:1.15rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(232,115,12,.3)}
+.cb{flex:none;border:2px solid var(--line);border-radius:99px;padding:6px 10px;font-weight:800;font-size:.8rem;color:var(--or2);background:#fff}
+.cmid{flex:1 1 140px;min-width:120px;display:flex;align-items:center;gap:8px}
+.cmid input{flex:1;min-width:60px;accent-color:var(--or);height:28px}
+.ct{flex:none;font-size:.75rem;font-weight:800;color:var(--mute);white-space:nowrap}
+.clip select{flex:none;border:2px solid var(--line);border-radius:99px;padding:5px 6px;font-family:inherit;font-weight:800;font-size:.8rem;color:var(--or2);background:#fff}
+.hints{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hn{font-size:.82rem;font-weight:800;background:#fff7d6;border:2px solid #f3dc8a;color:#7a5a00;border-radius:10px;padding:3px 9px}
+.hn small{font-weight:700;color:#a08440;margin-left:4px}
+.vi{margin-top:10px;font-size:.95rem;font-weight:700;color:var(--ink);background:#fff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.lbtn{display:flex;align-items:center;gap:8px;border-radius:99px;padding:10px 18px;font-weight:900;font-size:1rem;background:var(--or);color:#fff;box-shadow:0 4px 10px rgba(232,115,12,.3)}
+.lbtn.slow{background:#fff;color:var(--or2);border:2px solid var(--line);box-shadow:none}
+.lbtn.playing{background:var(--or2)}
+textarea{width:100%;margin-top:12px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-family:inherit;font-size:1.15rem;font-weight:700;color:var(--ink);background:#fff;resize:none;min-height:3.4em;line-height:1.4;outline:none}
+textarea:focus{border-color:var(--or)}
+textarea:disabled{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border-radius:14px;padding:11px 20px;font-weight:900;font-size:1rem}
+.btn.main{background:var(--or);color:#fff;flex:1;min-width:140px}
+.btn.alt{background:#fff;border:2px solid var(--line);color:var(--or2)}
+.btn.next{background:var(--ok);color:#fff;flex:1;min-width:140px}
+.fb{margin-top:12px;border-radius:16px;padding:12px 14px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);border:2px solid #9fdcb6}
+.fb.bad{background:#fff;border:2px dashed var(--bad)}
+.fb h3{font-size:1rem;font-weight:900}
+.fb.ok h3{color:var(--ok)}
+.fb.bad h3{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border-radius:10px;padding:4px 9px;font-weight:800;font-size:1rem;border:2px solid transparent}
+.chip.g{background:var(--okbg);color:var(--ok)}
+.chip.m{background:var(--badbg);color:var(--bad);border:2px dashed var(--bad);letter-spacing:.12em}
+.chip.o{background:#f3efe9;color:var(--mute)}
+.extra{margin-top:8px;font-size:.82rem;font-weight:700;color:var(--mute)}
+.extra s{color:var(--bad)}
+.hint{margin-top:8px;font-size:.82rem;font-weight:700;color:var(--mute)}
+.ans{margin-top:10px;padding:10px 12px;background:var(--cream);border-radius:12px;font-weight:800;font-size:1.05rem;display:none}
+.ans.show{display:block}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.nav button{font-weight:800;font-size:.85rem;color:var(--or2);padding:8px 4px}
+.nav button:disabled{opacity:.35}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.dot{width:30px;height:30px;border-radius:9px;background:#fff;border:2px solid var(--line);font-size:.72rem;font-weight:800;color:var(--mute);display:flex;align-items:center;justify-content:center}
+.dot.d{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.c{border-color:var(--or);color:var(--or2);box-shadow:0 0 0 2px var(--peach)}
+.dot.c.d{color:#fff}
+.fin{display:none;text-align:center;padding:10px 4px 4px}
+.fin.show{display:block}
+.fin .em{font-size:3rem}
+.fin h2{font-weight:900;font-size:1.4rem;color:var(--ok);margin-top:4px}
+.fin p{font-weight:700;color:var(--mute);margin-top:6px}
+.fin .acts{justify-content:center}
+.sum{margin:12px auto 0;max-width:460px;background:#fff;border:3px solid var(--or);border-radius:20px;padding:14px 16px;text-align:left;box-shadow:0 8px 20px rgba(120,60,10,.12)}
+.sum .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:2px dashed var(--line);padding-bottom:10px}
+.sum .brand{font-size:.65rem;font-weight:800;letter-spacing:.14em;color:var(--or)}
+.sum .pt{font-weight:900;font-size:1.05rem;margin-top:2px}
+.sum .pt small{display:block;font-weight:700;font-size:.8rem;color:var(--mute)}
+.sum .stars{font-size:1.5rem;white-space:nowrap}
+.sum .nm{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:800;font-size:.9rem}
+.sum .nm input{flex:1;min-width:0;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-family:inherit;font-weight:800;font-size:1rem;color:var(--ink)}
+.sum table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+.sum td{padding:6px 2px;border-bottom:1px solid #f3e6da;font-weight:700}
+.sum td:last-child{text-align:right;font-weight:900}
+.sum tr:last-child td{border-bottom:0}
+.sum .gr{font-size:1.15rem;color:var(--ok)}
+.sum .hard{margin-top:8px;font-size:.8rem;font-weight:700;color:var(--mute);line-height:1.5}
+.sum .hard b{color:var(--ink)}
+.sum .ft{margin-top:10px;font-size:.72rem;font-weight:700;color:#b5a89c;text-align:center}
+.howto{margin-top:12px;font-size:.8rem;font-weight:600;color:var(--mute);line-height:1.5;background:#fff;border:2px dashed var(--line);border-radius:14px;padding:10px 12px}
+.howto b{color:var(--or2)}
+.howto summary{cursor:pointer;font-weight:800;color:var(--or2);list-style:none}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary:after{content:' ▾'}
+.howto[open] summary:after{content:' ▴'}
+.howto>div{margin-top:6px}
+.foot{text-align:center;font-size:.7rem;color:#b5a89c;font-weight:700;margin-top:24px}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.fb.ok.show{animation:pop .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .3s}
+@media (max-width:420px){.parts .t{font-size:.72rem}.lbtn{padding:9px 14px}.btn{padding:10px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>NOV ENGLISH CLASS</b>
+    <div class="fsz"><button id="fsM" aria-label="Chữ nhỏ hơn">A−</button><span id="fsV">100%</span><button id="fsP" aria-label="Chữ to hơn">A+</button></div>
+  </div>
+  <div class="hero">
+    <div class="kick">CAMBRIDGE · LISTENING</div>
+    <h1>MOVERS 1</h1>
+    <p>Dictation · nghe và gõ lại câu</p>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="parts" id="parts"></div>
+
+  <div class="player">
+    <div class="prow">
+      <button class="big" id="pp" aria-label="Nghe cả bài">▶</button>
+      <div class="pmeta">
+        <div class="pttl" id="pttl">Nghe cả bài</div>
+        <div class="bar" id="bar"><i id="barI"></i></div>
+        <div class="time" id="time">0:00 / 0:00</div>
+      </div>
+    </div>
+    <div class="ctl">
+      <button id="bk">⏪ 2s</button><button id="fw">2s ⏩</button><button id="st">⏮ Đầu bài</button>
+      <button data-r="0.75">0.75×</button><button data-r="1" class="on">1×</button><button data-r="1.25">1.25×</button>
+    </div>
+  </div>
+
+  <div class="card" id="card">
+    <div id="work">
+      <div class="chead"><div class="cno" id="cno">Câu 1/1</div><div class="cdone" id="cdone">0 câu đạt</div></div>
+      <div class="prog"><i id="progI"></i></div>
+      <div class="ctx" id="ctx"></div>
+      <div class="who" id="who"></div>
+      <div class="hints" id="hints"></div>
+      <div class="clip" id="clip">
+        <button class="cbig" id="cPlay" aria-label="Nghe câu">▶</button>
+        <button class="cb" id="cBk">−2s</button>
+        <div class="cmid"><input type="range" id="cSeek" min="0" max="1000" value="0" aria-label="Kéo đoạn nghe"><span class="ct" id="cTime">0.0 / 0.0</span></div>
+        <button class="cb" id="cFw">+2s</button>
+        <button class="cb" id="cRe" aria-label="Nghe lại từ đầu câu">↻</button>
+        <select id="cRate" aria-label="Tốc độ"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
+      </div>
+      <textarea id="inp" rows="2" placeholder="Gõ lại câu em nghe được…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="acts" id="acts">
+        <button class="btn main" id="chk">✓ Kiểm tra</button>
+      </div>
+      <div class="fb" id="fb"></div>
+      <div class="nav"><button id="prev">← Câu trước</button><button id="nxt">Câu sau →</button></div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="fin" id="fin">
+      <div class="em">🏆</div>
+      <h2>Giỏi quá! Xong cả Part rồi!</h2>
+      <p>Chụp màn hình bảng này gửi thầy cô nhé 📸</p>
+      <div class="sum" id="sum"></div>
+      <div class="acts"><button class="btn alt" id="again">↻ Làm lại Part này</button><button class="btn main" id="goNext">Part tiếp theo →</button></div>
+    </div>
+  </div>
+
+  <details class="howto"><summary>📖 Cách làm</summary>
+    <div>▶ nghe câu · <b>Kiểm tra</b> (Enter) · sai thì nghe lại, sửa đến khi đúng.<br>
+    <b style="color:var(--ok)">Xanh</b> = đúng · <b style="color:var(--bad)">đỏ</b> = thiếu · <b style="color:#7a5a00">💡</b> = gợi ý tên, -ed. Không cần viết hoa, dấu câu.</div>
+  </details>
+  <div class="foot">novenglishclass.com · Movers 1 Listening</div>
+</div>
+<audio id="au" preload="auto"></audio>
+<script>
+const VI={"1_2": ["Chào Jill.", "Chú hỏi con vài câu được không?", "Dạ được.", "Họ của con là gì?", "Họ của con là Walker.", "Jill Walker.", "Con đánh vần được không?", "W-A-L-K-E-R.", "Cảm ơn con.", "Con sống ở đâu vậy Jill?", "Con sống ở số 7 đường Main.", "Con đánh vần giúp chú được không?", "Dạ được. M-A-I-N.", "Con có thích đi học không, Jill?", "Dạ có.", "Con học lớp nào?", "Con học lớp 4b.", "Con có rất nhiều bạn trong lớp.", "Lớp 4b.", "Còn thể thao thì sao?", "Ồ, con thích bơi, khúc côn cầu và bóng rổ.", "Môn thể thao con thích nhất là gì?", "Con thích khúc côn cầu nhất.", "Khúc côn cầu là môn hay đấy.", "Cuối tuần con làm gì?", "Con có nhiều sở thích lắm.", "Nhưng con thích đọc nhất.", "Con thích đọc sách hay truyện tranh?", "Ừm… khó quá.", "Con nghĩ con thích truyện tranh nhất.", "Con có nuôi thú cưng không?", "Dạ có.", "Con yêu động vật lắm.", "Con nuôi con gì?", "Con nuôi một con rắn.", "Nó đẹp lắm.", "Một con rắn!", "Đó là thú cưng hay đấy."], "1_3": ["Chào Jane!", "Chào chú Tony.", "Tuần trước con đã làm gì?", "Kể chú nghe.", "À, vào thứ Năm, con đi dự tiệc sinh nhật bạn.", "Thứ Năm à?", "Dạ. Bạn ấy có cái bánh tuyệt lắm!", "Thứ Ba con đã làm gì?", "Thứ Ba con ở nhà.", "Con làm bài tập về nhà.", "Bài có khó không?", "Không, dễ lắm.", "Con phải viết một câu chuyện.", "Còn thứ Bảy?", "Hôm đó con làm gì?", "Con đã xem một trận bóng đá.", "Con đi với các bạn à?", "Không, con đi với bố.", "Trận đấu có hay không?", "Ồ có!", "Rất là hấp dẫn.", "Còn con có dắt chó đi dạo", "vào thứ Hai không?", "Hôm đó trời nắng đẹp mà…", "Không, con ngồi trong nhà cả ngày.", "Con bị cảm nặng.", "Ôi trời!", "Chú không biết chuyện đó.", "Con đọc cuốn sách mới của con.", "Mẹ tặng con vào ngày sinh nhật.", "Còn Chủ nhật thì sao?", "Ừm… Hôm đó bố chở cả nhà về vùng quê.", "Ở đó con làm gì?", "Cả nhà đi dạo gần một thác nước.", "Tuyệt! Con có chụp ảnh không?", "Không ạ.", "Còn thứ Tư con làm gì?", "Cả nhà đi công viên.", "Để xem một trận bóng đá nữa à?", "Không. Cả nhà chơi với quả bóng của mình.", "Con có dắt chó theo không?", "Ồ có ạ!"], "1_4": ["Mẹ ơi nhìn kìa, mẹ thấy bạn Jill của con không?", "Không, mẹ không thấy.", "Bạn ấy mặc gì?", "Quần đỏ à?", "Không. Bạn ấy mặc một chiếc váy mới.", "Váy màu xanh dương à?", "Không, màu vàng ạ.", "Mẹ ơi con đói.", "Con muốn ăn gì vào bữa tối, Daisy, bánh burger nhé?", "Không, con ăn burger ở trường hôm nay rồi.", "Con ăn mì Ý được không?", "Được, kèm nước ép và bánh mì nhé?", "Con khát nhưng con không muốn ăn bánh mì.", "Tuần trước là sinh nhật của Sally.", "Ồ, bố mẹ bạn ấy tặng gì?", "Con không biết.", "Bạn ấy muốn có đàn guitar hoặc máy tính.", "À, họ không tặng mấy thứ đó.", "À đúng rồi, con biết rồi.", "Họ tặng bạn ấy một cái máy ảnh mới.", "Bạn ấy sẽ thích lắm.", "Bạn ấy thích chụp ảnh mà.", "Cuối tuần bạn Peter của con đi đâu?", "À, bạn ấy muốn đi xem một trận bóng rổ.", "Thế bạn ấy có đi không?", "Không, bạn ấy không đi được.", "Mẹ bạn ấy muốn đi", "lên núi vào cuối tuần", "còn bố bạn ấy muốn đi biển.", "Vậy bạn ấy đi biển à?", "Không, bố bạn ấy phải đi làm", "nên bạn ấy đi lên núi với mẹ.", "Hôm nay Mary không đến trường được.", "Bạn ấy bị làm sao?", "Bạn ấy bị đau bụng à?", "Không, bạn ấy bị sốt.", "Bạn ấy có nằm trên giường không?", "Không, bạn ấy ngồi trên ghế sofa trong phòng khách.", "Mẹ ơi, bố mẹ Fred có một ngôi nhà mới", "ở vùng quê.", "Nhà to lắm.", "Hay quá.", "Nhà có vườn không?", "Có ạ, và có rất nhiều trái cây.", "Ồ. Có dừa hay chuối không?", "Không, nhưng có rất nhiều dứa."], "2_2": ["Chào Mary.", "Chú hỏi con vài câu được không?", "Dạ được.", "Họ của con là gì?", "Ý chú là Mary ạ?", "Không, tên thứ hai của con cơ.", "À, là Smith ạ.", "Có phải S-M-I-T-H không?", "Dạ đúng.", "Con mấy tuổi rồi, Mary?", "Con 9 tuổi.", "Tuần trước là sinh nhật con.", "Con có tổ chức tiệc không?", "Dạ có, vui lắm.", "Giờ đến tóc của con nhé?", "Tóc của con ạ?", "Ừ, tóc con màu gì?", "Màu vàng hoe ạ.", "Còn mắt con thì sao?", "Chú cần biết màu mắt của con à?", "Ừ, con nói giúp chú.", "Mắt con màu xanh dương.", "Con có đôi mắt đẹp quá, Mary!", "Con cảm ơn!", "Giờ là vài câu hỏi về gia đình con.", "Được không?", "Dạ được.", "Con có anh em trai không?", "Dạ có, con có ba anh em trai.", "Hai người lớn hơn con và một người nhỏ hơn.", "Nhà con đông người ghê.", "Con thích gia đình đông người.", "Còn chị em gái thì sao?", "Con có mấy chị em gái?", "Bốn ạ. Nhà con có rất nhiều người!"], "2_3": ["Chào Paul.", "Tuần này của con vui không?", "Dạ vui, bà ơi.", "Con chơi thể thao nhiều lắm.", "Thứ Ba con đã làm gì?", "Thứ Ba con chơi khúc côn cầu ở trường.", "Tuyệt!", "Thứ Năm con làm gì?", "Hôm đó trời mưa.", "Thứ Năm con xem bóng rổ.", "Ở trường à?", "Không, hôm đó con không đi học.", "Con xem trên TV với bố.", "Trận đấu hấp dẫn lắm.", "Thỉnh thoảng thứ Sáu con đi bơi, nhưng tuần trước thì không.", "Hôm đó là sinh nhật bạn con.", "Ồ! Các con đã làm gì?", "Bọn con đi rạp xem một bộ phim", "về một người sống trên đảo.", "Ừm!", "Còn thứ Tư con làm gì?", "Con đi hồ bơi.", "Con ở đó cả buổi chiều.", "Ở đó trời có nắng đẹp không?", "Dạ có. Hôm đó trời rất nóng.", "Ở đó tuyệt lắm.", "Còn thứ Bảy thì lại chơi bóng rổ.", "Ở trường à?", "Với tất cả bạn bè, dạ đúng.", "Trận đấu có hay không?", "Dạ hay lắm.", "Tất cả bọn con đều rất vui.", "Chủ nhật con làm gì?", "Con đọc một cuốn sách", "mà bố tặng con vào ngày sinh nhật.", "Sách nói về gì?", "Toàn bộ về các môn thể thao khác nhau.", "Sau này con muốn làm giáo viên thể dục, bà ạ.", "Ý hay đấy!"], "2_4": ["Có phải bố cậu đang đi bộ ra trạm xe buýt không, Pat?", "Ừ đúng rồi, Sam.", "Bố cậu đi đâu thế?", "Bố đi lên thị trấn giúp mẹ.", "Bố đi siêu thị à?", "Không, hôm qua tớ đi siêu thị rồi", "và chiều nay mẹ sẽ đi thư viện.", "À, tớ biết rồi, bố đi ngân hàng.", "Mẹ cậu có ở đây không, Pat?", "Có, mẹ đang ở ngoài vườn với các dì của tớ.", "Mẹ cậu tóc thẳng à?", "Không, tóc mẹ tớ xoăn.", "Ồ, có phải người mặc váy đỏ không?", "Không, hôm nay mẹ tớ mặc quần dài.", "Giờ cậu định đi đâu, Pat?", "Tớ đi mua sắm.", "Cậu muốn mua gì?", "Chủ nhật này là sinh nhật tớ", "và tớ muốn có đồ mới để mặc trong bữa tiệc.", "Cậu muốn mua quần mới à?", "Không, tớ muốn một chiếc chân váy", "vì mẹ đã tặng tớ một cái áo len xanh rất đẹp.", "Hôm qua bọn tớ lên núi và trời mưa.", "Ở đây thời tiết thế nào, Pat?", "Trời đẹp lắm.", "Có nắng không?", "Có nắng.", "Không có chút mây nào.", "Anh cậu đâu rồi, Pat?", "Anh Peter à? Tớ nghĩ anh ấy đang chơi ngoài kia.", "Anh ấy ở ngoài vườn à?", "Không, không phải.", "Anh ấy không ở ngoài ban công.", "Tớ biết.", "Anh ấy đi ra sân chơi với các bạn.", "Mai đi dã ngoại cậu muốn ăn gì, Pat?", "Món gì mà mình ăn bằng tay được.", "Bánh mì kẹp thì sao?", "Không, lần nào mình cũng mang bánh mì kẹp.", "Mình mang burger được không?", "Tớ không thích burger nguội.", "Mình mang xúc xích nhé?", "OK."], "3_2": ["Chào Tom.", "Cô hỏi con vài câu được không?", "Dạ được.", "Họ của con là gì?", "Hill ạ.", "Con đánh vần được không?", "H-I-L-L.", "Cảm ơn con.", "Con sống ở đâu, Tom?", "Số 15 đường High.", "Con đánh vần chữ 'High' giúp cô nhé?", "H-I-G-H.", "Giờ con mấy tuổi rồi, Tom?", "Mười tuổi ạ. Tuần trước là sinh nhật con.", "Con cao quá.", "Dạ, cả nhà con đều cao.", "Giờ thì, bố con tên là gì?", "John ạ, giống tên anh trai con.", "Vậy là nhà con có hai người tên John.", "Dạ đúng.", "Còn mẹ con tên gì?", "Là Clare ạ.", "Có phải C-L-A-R-E không?", "Dạ đúng ạ.", "Giờ thì con bị làm sao?", "Con bị đau cổ.", "Có đau lắm không?", "Dạ có, đau lắm ạ."], "3_3": ["Chào Jim.", "Tuần trước con đã làm gì?", "À, thứ Bảy hôm trời mưa, con giúp mẹ.", "Hai mẹ con sơn phòng ngủ của con.", "Chà!", "Giờ phòng nhìn đẹp lắm, cô Lucy.", "Thứ Sáu con làm gì?", "Ừm… nhà con đi mua sắm.", "Hôm đó trời mưa.", "Đúng rồi.", "Con đi đâu trong thị trấn?", "Chỉ đi siêu thị mua ít đồ ăn thôi.", "Thứ Tư con làm gì?", "Bọn con lái xe đến một cái hồ.", "Con đi với bạn con và bố mẹ bạn ấy.", "Ồ! Ở đó các con làm gì?", "Bọn con đi dã ngoại.", "Các con có bơi ở đó không?", "Có ạ, nhưng nước lạnh lắm!", "Thứ Năm con đi thuyền,", "à không, xin lỗi, là Chủ nhật.", "Ở đâu?", "Ở bãi biển ạ.", "Bố với con ra đó vào buổi sáng.", "Con có thích không?", "Dạ có, nhưng trời gió nên khó lắm.", "Còn thứ Ba con làm gì?", "Thứ Ba ạ?", "Ừ. Hôm đó con cũng đi biển à?", "Không, con đi đến tiệm sách mới.", "Thị trấn rất đông đúc.", "Ồ.", "Con muốn mua quà cho bố.", "Còn thứ Hai thì sao?", "Hôm đó thời tiết lại không đẹp.", "Con đến căn hộ của bạn con.", "Các con làm gì?", "Bọn con xem một đĩa DVD về một người có một chiếc thuyền buồm lớn.", "Con có thích không?", "Cũng được ạ."], "3_4": ["Anh tớ có xe ô tô mới.", "Ồ, là chiếc nào vậy Ben?", "Chiếc nhỏ kia à?", "Không, là một chiếc to và đẹp.", "Màu xanh dương à?", "Không, xe trước của anh ấy màu xanh.", "Chiếc này màu đỏ.", "Anh cậu chơi môn thể thao gì vậy Ben?", "Anh ấy chơi bóng rổ mỗi cuối tuần.", "Anh ấy có thích bơi hay quần vợt không?", "Không, anh ấy không thích.", "Anh cậu làm việc ở đâu, Ben?", "Ở đây trong thị trấn.", "Ừ, nhưng ở chỗ nào?", "Ở trường học à?", "Không, anh ấy làm ở sở thú.", "Sở thú ở đâu?", "Gần thư viện.", "À, ừ.", "Cuối tuần cậu có đi thăm ông bà không, Ben?", "Có, bọn tớ có đi.", "Tớ vui lắm.", "Cậu đi bằng xe buýt à?", "Không, xe buýt chậm lắm.", "Bọn tớ đi máy bay.", "Ồ, thật à?", "Ừ, nhanh hơn tàu hỏa.", "Thứ Bảy này là sinh nhật em gái tớ.", "Tớ nên tặng em ấy gì hả Daisy?", "Em ấy có thích búp bê không?", "Không, em ấy không thích.", "Còn váy thì sao?", "Em ấy chẳng bao giờ mặc váy.", "Em ấy thích chơi bóng đá với tớ.", "Vậy cậu tặng em ấy quả bóng đi.", "À đúng rồi!", "Cậu có muốn đến tiệc sinh nhật em gái tớ không, Daisy?", "Cảm ơn cậu. Có bánh sinh nhật không?", "Có, nhưng em gái tớ không thích bánh kem.", "Món em ấy thích nhất là gì? Burger à?", "Em ấy thích chuối nhất.", "Có hôm em ấy ăn tới mười quả!"]};
+const DATA=[{"key":"1_2","test":1,"part":2,"title":"Jill's information","blocks":[{"label":"Example","q":null,"lines":[{"who":"Man","t":"Hello, Jill.","s":8.69,"e":10.01,"pe":0},{"who":"Man","t":"Can I ask you some questions?","s":10.01,"e":11.98,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"OK.","s":11.98,"e":12.99,"ps":0},{"who":"Man","t":"What's your family name?","s":13.42,"e":15.63,"pe":0},{"who":"Girl","t":"My family name's Walker.","s":15.63,"e":18.06,"ps":0,"pe":0},{"who":"Man","t":"Jill Walker.","s":18.06,"e":19.56,"pe":0,"ps":0},{"who":"Man","t":"Can you spell that?","s":19.56,"e":21.39,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"W-A-L-K-E-R.","s":21.39,"e":27.4,"ps":0,"pe":0},{"who":"Man","t":"Thank you.","s":27.4,"e":28.29,"ps":0}]},{"label":"Question 1","q":null,"lines":[{"who":"Man","t":"Where do you live, Jill?","s":41.43,"e":43.06},{"who":"Girl","t":"I live at 7 Main Street.","s":43.59,"e":46.38,"pe":0},{"who":"Man","t":"Can you spell that, please?","s":46.38,"e":48.36,"ps":0,"pe":0},{"who":"Girl","t":"Yes. M-A-I-N.","s":48.36,"e":52.65,"ps":0}]},{"label":"Question 2","q":null,"lines":[{"who":"Man","t":"Do you like school, Jill?","s":62.72,"e":64.74,"pe":0},{"who":"Girl","t":"Yes, I do.","s":64.74,"e":66.52,"ps":0,"pe":0},{"who":"Man","t":"Which class are you in?","s":66.52,"e":68.26,"ps":0},{"who":"Girl","t":"I'm in 4b.","s":69.03,"e":70.88,"pe":0},{"who":"Girl","t":"I've got a lot of friends in the class.","s":70.88,"e":73.47,"c":1,"ps":0,"pe":0},{"who":"Man","t":"4b.","s":73.47,"e":75.3,"ps":0}]},{"label":"Question 3","q":null,"lines":[{"who":"Man","t":"And what about sports?","s":85.61,"e":87.62},{"who":"Girl","t":"Oh, I love swimming, hockey and basketball.","s":87.99,"e":91.41,"pe":0},{"who":"Man","t":"Which is your favourite sport?","s":91.41,"e":93.76,"ps":0},{"who":"Girl","t":"I love hockey best.","s":94.13,"e":95.8,"pe":0},{"who":"Man","t":"Hockey's a good game.","s":95.8,"e":97.3,"ps":0}]},{"label":"Question 4","q":null,"lines":[{"who":"Man","t":"What do you do at the weekends?","s":107.03,"e":109.28},{"who":"Girl","t":"I have a lot of hobbies.","s":109.65,"e":111.75,"pe":0},{"who":"Girl","t":"But I like reading best.","s":111.75,"e":113.91,"c":1,"ps":0,"pe":0},{"who":"Man","t":"Do you like reading books or comics?","s":113.91,"e":116.97,"ps":0},{"who":"Girl","t":"Mmm… that's difficult.","s":117.51,"e":119.55,"pe":0},{"who":"Girl","t":"I think comics are my favourite.","s":119.55,"e":121.9,"c":1,"ps":0}]},{"label":"Question 5","q":null,"lines":[{"who":"Man","t":"Have you got any pets?","s":132.13,"e":133.86},{"who":"Girl","t":"Yes, I have.","s":134.25,"e":135.44,"pe":0},{"who":"Girl","t":"I love animals.","s":135.44,"e":136.96,"c":1,"ps":0,"pe":0},{"who":"Man","t":"What kind of pet have you got?","s":136.96,"e":139.44,"ps":0,"pe":0},{"who":"Girl","t":"I've got a snake.","s":139.44,"e":140.77,"pe":0,"ps":0},{"who":"Girl","t":"He's very beautiful.","s":140.77,"e":142.4,"c":1,"ps":0,"pe":0},{"who":"Man","t":"A snake!","s":142.4,"e":143.48,"pe":0,"ps":0},{"who":"Man","t":"That's a good pet.","s":143.48,"e":144.75,"c":1,"ps":0}]}]},{"key":"1_3","test":1,"part":3,"title":"What did Jane do last week?","blocks":[{"label":"Example","q":null,"lines":[{"who":"Man","t":"Hello, Jane?","s":13.55,"e":14.86},{"who":"Girl","t":"Hello, Uncle Tony.","s":15.23,"e":16.78},{"who":"Man","t":"What did you do last week?","s":17.45,"e":19.21,"pe":0},{"who":"Man","t":"Tell me.","s":19.21,"e":20.23,"c":1,"ps":0},{"who":"Girl","t":"Well, on Thursday, I went to my friend's birthday party.","s":20.78,"e":25.41},{"who":"Man","t":"On Thursday?","s":26.11,"e":27.39},{"who":"Girl","t":"Yes. She had a great cake!","s":27.78,"e":30.86}]},{"label":"Question 1","q":null,"lines":[{"who":"Man","t":"What did you do on Tuesday?","s":50.56,"e":52.67},{"who":"Girl","t":"On Tuesday, I was at home.","s":53.45,"e":56.49,"pe":0},{"who":"Girl","t":"I did my homework.","s":56.49,"e":58.07,"c":1,"ps":0},{"who":"Man","t":"Was it difficult?","s":58.55,"e":60.02,"pe":0},{"who":"Girl","t":"No, it was easy.","s":60.02,"e":61.99,"pe":0,"ps":0},{"who":"Girl","t":"I had to write a story.","s":61.99,"e":63.83,"c":1,"ps":0}]},{"label":"Question 2","q":null,"lines":[{"who":"Man","t":"What about Saturday?","s":70.4,"e":72.41,"pe":0},{"who":"Man","t":"What did you do then?","s":72.41,"e":74.09,"c":1,"ps":0},{"who":"Girl","t":"I watched a soccer game.","s":74.65,"e":76.43},{"who":"Man","t":"Did you go with your friends?","s":77.21,"e":79.12,"pe":0},{"who":"Girl","t":"No, I went there with my dad.","s":79.12,"e":82.21,"ps":0},{"who":"Man","t":"Was it a good game?","s":82.88,"e":84.28,"pe":0},{"who":"Girl","t":"Oh yes!","s":84.28,"e":85.44,"pe":0,"ps":0},{"who":"Girl","t":"It was very exciting.","s":85.44,"e":87.29,"c":1,"ps":0}]},{"label":"Question 3","q":null,"lines":[{"who":"Man","t":"And did you go for a walk","s":94.08,"e":95.61,"pe":0},{"who":"Man","t":"with the dog on Monday?","s":95.61,"e":97.51,"c":1,"ps":0,"pe":0},{"who":"Man","t":"It was a sunny day…","s":97.51,"e":99.35,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"No, I sat inside all day.","s":99.35,"e":103.35,"ps":0,"pe":0},{"who":"Girl","t":"I had a bad cold.","s":103.35,"e":105.02,"c":1,"ps":0,"pe":0},{"who":"Man","t":"Oh dear!","s":105.02,"e":106.47,"pe":0,"ps":0},{"who":"Man","t":"I didn't know that.","s":106.47,"e":107.91,"c":1,"ps":0},{"who":"Girl","t":"I read my new book.","s":108.27,"e":110.2,"pe":0},{"who":"Girl","t":"Mum gave it to me on my birthday.","s":110.2,"e":112.44,"c":1,"ps":0}]},{"label":"Question 4","q":null,"lines":[{"who":"Man","t":"What about Sunday?","s":118.86,"e":120.33},{"who":"Girl","t":"Erm… Dad drove us to the countryside that day.","s":120.78,"e":125.67},{"who":"Man","t":"What did you do there?","s":126.14,"e":127.54},{"who":"Girl","t":"We went for a walk near a waterfall.","s":128.3,"e":130.84},{"who":"Man","t":"Great! Did you take any photos?","s":131.16,"e":134.4,"pe":0},{"who":"Girl","t":"No.","s":134.4,"e":135.3,"ps":0}]},{"label":"Question 5","q":null,"lines":[{"who":"Man","t":"And what did you do on Wednesday?","s":142.16,"e":144.34,"pe":0},{"who":"Girl","t":"We all went to the park.","s":144.34,"e":146.51,"ps":0},{"who":"Man","t":"To watch another soccer game?","s":147.1,"e":148.9,"pe":0},{"who":"Girl","t":"No. We played with our ball.","s":148.9,"e":151.74,"ps":0},{"who":"Man","t":"And did you take the dog with you?","s":152.38,"e":154.25,"pe":0},{"who":"Girl","t":"Oh yes!","s":154.25,"e":155.44,"ps":0}]}]},{"key":"1_4","test":1,"part":4,"title":"Listen and tick","blocks":[{"label":"Example","q":"What is Jill wearing?","lines":[{"who":"Girl","t":"Look, Mum, can you see my friend Jill?","s":16.3,"e":19.26},{"who":"Woman","t":"No, I can't.","s":19.63,"e":21.36,"pe":0},{"who":"Woman","t":"What's she wearing?","s":21.36,"e":23.07,"c":1,"ps":0,"pe":0},{"who":"Woman","t":"Red trousers?","s":23.07,"e":24.98,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"No. She's got a new dress.","s":24.98,"e":28.12,"ps":0},{"who":"Woman","t":"Is it blue?","s":28.55,"e":29.94,"pe":0},{"who":"Girl","t":"No, it's yellow.","s":29.94,"e":31.87,"ps":0}]},{"label":"Question 1","q":"What does Daisy want for supper?","lines":[{"who":"Girl","t":"I'm hungry, Mum.","s":50.26,"e":52.23,"pe":0},{"who":"Woman","t":"What would you like for supper, Daisy, a burger?","s":52.23,"e":55.67,"ps":0},{"who":"Girl","t":"No, I had a burger at school today.","s":55.94,"e":59.09,"pe":0},{"who":"Girl","t":"Can I have some pasta?","s":59.09,"e":61.21,"c":1,"ps":0,"pe":0},{"who":"Woman","t":"Yes, with some juice and bread?","s":61.21,"e":64.57,"ps":0},{"who":"Girl","t":"I'm thirsty but I don't want any bread.","s":64.91,"e":68.55}]},{"label":"Question 2","q":"What did Sally get for her birthday?","lines":[{"who":"Girl","t":"It was Sally's birthday last week.","s":79.05,"e":81.53,"pe":0},{"who":"Woman","t":"Oh, what did her parents give her?","s":81.53,"e":84.26,"ps":0},{"who":"Girl","t":"I don't know.","s":84.62,"e":85.86},{"who":"Woman","t":"She wanted a guitar or a computer.","s":86.83,"e":90.08},{"who":"Girl","t":"Well, they didn't give her those.","s":90.65,"e":93.03,"pe":0},{"who":"Girl","t":"Oh yes, I know.","s":93.03,"e":94.89,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"They gave her a new camera.","s":94.89,"e":97.27,"c":1,"ps":0,"pe":0},{"who":"Woman","t":"She'll like that.","s":97.27,"e":98.83,"pe":0,"ps":0},{"who":"Woman","t":"She loves taking photos.","s":98.83,"e":101.12,"c":1,"ps":0}]},{"label":"Question 3","q":"Where did Peter go at the weekend?","lines":[{"who":"Woman","t":"Where did your friend Peter go at the weekend?","s":112.17,"e":115.38,"pe":0},{"who":"Girl","t":"Well, he wanted to go and watch a basketball game.","s":115.38,"e":119.35,"ps":0,"pe":0},{"who":"Woman","t":"So did he go?","s":119.35,"e":121.16,"ps":0},{"who":"Girl","t":"No, he couldn't.","s":121.96,"e":123.57,"pe":0},{"who":"Girl","t":"His mum wanted to go","s":123.57,"e":125.15,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"to the mountains for the weekend","s":125.15,"e":127.26,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"and his dad wanted to go to the sea.","s":127.26,"e":129.56,"c":1,"ps":0,"pe":0},{"who":"Woman","t":"Did he go to the sea then?","s":129.56,"e":131.9,"ps":0,"pe":0},{"who":"Girl","t":"No, his dad had to work","s":131.9,"e":133.93,"ps":0,"pe":0},{"who":"Girl","t":"but he went with his mum to the mountains.","s":133.93,"e":136.78,"c":1,"ps":0}]},{"label":"Question 4","q":"What was the matter with Mary?","lines":[{"who":"Girl","t":"Mary couldn't come to school today.","s":147.16,"e":149.66,"pe":0},{"who":"Woman","t":"What was the matter with her?","s":149.66,"e":151.59,"ps":0,"pe":0},{"who":"Woman","t":"Did she have a stomach ache?","s":151.59,"e":153.43,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"No, she had a temperature.","s":153.43,"e":155.96,"ps":0},{"who":"Woman","t":"Was she in bed?","s":156.27,"e":157.73,"pe":0},{"who":"Girl","t":"No, she sat on the sofa in the living room.","s":157.73,"e":161.26,"ps":0}]},{"label":"Question 5","q":"What fruit has Fred got in his garden?","lines":[{"who":"Girl","t":"Mum, Fred's parents have got a new house","s":172.14,"e":175.2,"pe":0},{"who":"Girl","t":"in the country.","s":175.2,"e":176.19,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"It's very big.","s":176.19,"e":178.03,"c":1,"ps":0,"pe":0},{"who":"Woman","t":"That's good.","s":178.03,"e":179.26,"pe":0,"ps":0},{"who":"Woman","t":"Has it got a garden?","s":179.26,"e":181.06,"c":1,"ps":0},{"who":"Girl","t":"Yes, it has, and there's a lot of fruit.","s":181.87,"e":186.11,"pe":0},{"who":"Woman","t":"Oh. Does it have coconuts or bananas?","s":186.11,"e":190.52,"ps":0,"pe":0},{"who":"Girl","t":"No, but it's got a lot of pineapples.","s":190.52,"e":194.2,"ps":0}]}]},{"key":"2_2","test":2,"part":2,"title":"Mary's information","blocks":[{"label":"Example","q":null,"lines":[{"who":"Man","t":"Hello, Mary.","s":8.78,"e":9.99,"pe":0},{"who":"Man","t":"Can I ask you some questions?","s":9.99,"e":12.11,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"All right.","s":12.11,"e":13.43,"ps":0,"pe":0},{"who":"Man","t":"What's your family name?","s":13.43,"e":15.5,"ps":0},{"who":"Girl","t":"Do you mean Mary?","s":16.34,"e":18.18,"pe":0},{"who":"Man","t":"No, your second name?","s":18.18,"e":20.54,"ps":0,"pe":0},{"who":"Girl","t":"Oh, that's Smith.","s":20.54,"e":22.64,"ps":0,"pe":0},{"who":"Man","t":"Is that S-M-I-T-H?","s":22.64,"e":27.07,"ps":0,"pe":0},{"who":"Girl","t":"Yes.","s":27.07,"e":28.01,"ps":0}]},{"label":"Question 1","q":null,"lines":[{"who":"Man","t":"And how old are you, Mary?","s":40.74,"e":43.13,"pe":0},{"who":"Girl","t":"I'm 9.","s":43.13,"e":44.23,"pe":0,"ps":0},{"who":"Girl","t":"It was my birthday last week.","s":44.23,"e":46.66,"c":1,"ps":0,"pe":0},{"who":"Man","t":"Did you have a party?","s":46.66,"e":48.14,"ps":0,"pe":0},{"who":"Girl","t":"Yes, it was good.","s":48.14,"e":50.18,"ps":0}]},{"label":"Question 2","q":null,"lines":[{"who":"Man","t":"Now what about your hair?","s":60.27,"e":63.02,"pe":0},{"who":"Girl","t":"My hair?","s":63.02,"e":64.0,"ps":0,"pe":0},{"who":"Man","t":"Yes, what colour is it?","s":64.0,"e":66.22,"ps":0,"pe":0},{"who":"Girl","t":"It's blonde.","s":66.22,"e":67.7,"ps":0}]},{"label":"Question 3","q":null,"lines":[{"who":"Man","t":"And what about your eyes?","s":77.5,"e":79.97},{"who":"Girl","t":"Do you need to know the colour of my eyes?","s":80.32,"e":82.63,"pe":0},{"who":"Man","t":"Yes, please.","s":82.63,"e":83.77,"ps":0,"pe":0},{"who":"Girl","t":"They're blue.","s":83.77,"e":84.89,"ps":0,"pe":0},{"who":"Man","t":"You've got very beautiful eyes, Mary!","s":84.89,"e":87.26,"ps":0,"pe":0},{"who":"Girl","t":"Thank you!","s":87.26,"e":88.16,"ps":0}]},{"label":"Question 4","q":null,"lines":[{"who":"Man","t":"Now some questions about your family.","s":98.21,"e":100.64,"pe":0},{"who":"Man","t":"Is that OK?","s":100.64,"e":101.98,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"Yes, it's OK.","s":101.98,"e":103.83,"ps":0},{"who":"Man","t":"Have you got any brothers?","s":104.12,"e":105.71,"pe":0},{"who":"Girl","t":"Yes, I've got three brothers.","s":105.71,"e":107.95,"ps":0,"pe":0},{"who":"Girl","t":"Two are older than me and one is younger.","s":107.95,"e":110.78,"c":1,"ps":0,"pe":0},{"who":"Man","t":"That's a big family.","s":110.78,"e":112.36,"ps":0,"pe":0},{"who":"Girl","t":"I like big families.","s":112.36,"e":114.16,"ps":0}]},{"label":"Question 5","q":null,"lines":[{"who":"Man","t":"What about sisters?","s":123.93,"e":125.44,"pe":0},{"who":"Man","t":"How many sisters have you got?","s":125.44,"e":127.41,"c":1,"ps":0},{"who":"Girl","t":"Four. There are a lot of people in our house!","s":128.13,"e":132.01}]}]},{"key":"2_3","test":2,"part":3,"title":"What did Paul do last week?","blocks":[{"label":"Example","q":null,"lines":[{"who":"Woman","t":"Hello, Paul.","s":13.67,"e":15.72,"pe":0},{"who":"Woman","t":"Did you have a good week?","s":15.72,"e":17.36,"c":1,"ps":0,"pe":0},{"who":"Boy","t":"Yes, Grandma.","s":17.36,"e":19.24,"pe":0,"ps":0},{"who":"Boy","t":"I played a lot of sport.","s":19.24,"e":21.61,"c":1,"ps":0},{"who":"Woman","t":"What did you do on Tuesday?","s":21.88,"e":24.31},{"who":"Boy","t":"On Tuesday, I played hockey at school.","s":24.64,"e":28.55,"pe":0},{"who":"Woman","t":"Great!","s":28.55,"e":29.87,"ps":0}]},{"label":"Question 1","q":null,"lines":[{"who":"Woman","t":"What did you do on Thursday?","s":48.33,"e":50.87,"pe":0},{"who":"Woman","t":"It rained that day.","s":50.87,"e":53.17,"c":1,"ps":0},{"who":"Boy","t":"I watched basketball on Thursday.","s":53.63,"e":56.61},{"who":"Woman","t":"At school?","s":56.97,"e":58.28,"pe":0},{"who":"Boy","t":"No, I didn't go to school that day.","s":58.28,"e":61.41,"ps":0,"pe":0},{"who":"Boy","t":"I watched it on TV with Dad.","s":61.41,"e":63.83,"c":1,"ps":0,"pe":0},{"who":"Boy","t":"It was an exciting game.","s":63.83,"e":66.37,"c":1,"ps":0}]},{"label":"Question 2","q":null,"lines":[{"who":"Boy","t":"I sometimes go swimming on Friday, but not last week.","s":73.02,"e":77.9,"pe":0},{"who":"Boy","t":"It was my friend's birthday.","s":77.9,"e":80.07,"c":1,"ps":0},{"who":"Woman","t":"Oh! What did you do?","s":80.41,"e":83.47},{"who":"Boy","t":"We went to the cinema to see a film","s":83.92,"e":86.24,"pe":0},{"who":"Boy","t":"about someone who lived on an island.","s":86.24,"e":88.79,"c":1,"ps":0},{"who":"Woman","t":"Mmm!","s":89.33,"e":90.07}]},{"label":"Question 3","q":null,"lines":[{"who":"Woman","t":"And what did you do on Wednesday?","s":96.95,"e":99.51,"pe":0},{"who":"Boy","t":"I went to the pool.","s":99.51,"e":101.63,"pe":0,"ps":0},{"who":"Boy","t":"I was there all afternoon.","s":101.63,"e":103.92,"c":1,"ps":0},{"who":"Woman","t":"Was it nice and sunny there?","s":104.36,"e":106.67,"pe":0},{"who":"Boy","t":"Yes. It was a very hot day.","s":106.67,"e":110.1,"ps":0,"pe":0},{"who":"Boy","t":"It was great there.","s":110.1,"e":111.69,"c":1,"ps":0}]},{"label":"Question 4","q":null,"lines":[{"who":"Boy","t":"And on Saturday, it was basketball again.","s":118.23,"e":121.83},{"who":"Woman","t":"At school?","s":122.35,"e":123.65,"pe":0},{"who":"Boy","t":"With all my friends, yes.","s":123.65,"e":126.24,"ps":0},{"who":"Woman","t":"Was it a good game?","s":126.55,"e":128.13,"pe":0},{"who":"Boy","t":"Yes, it was.","s":128.13,"e":129.91,"pe":0,"ps":0},{"who":"Boy","t":"We all enjoyed it.","s":129.91,"e":131.59,"c":1,"ps":0}]},{"label":"Question 5","q":null,"lines":[{"who":"Woman","t":"What did you do on Sunday?","s":138.35,"e":140.75,"pe":0},{"who":"Boy","t":"I read a book","s":140.75,"e":141.9,"ps":0,"pe":0},{"who":"Boy","t":"that Dad gave me on my birthday.","s":141.9,"e":144.23,"c":1,"ps":0},{"who":"Woman","t":"What was it about?","s":144.85,"e":146.46},{"who":"Boy","t":"All about different sports.","s":146.97,"e":149.39,"pe":0},{"who":"Boy","t":"I want to be a sports teacher one day, Grandma.","s":149.39,"e":152.64,"c":1,"ps":0},{"who":"Woman","t":"Great idea!","s":153.07,"e":154.4}]}]},{"key":"2_4","test":2,"part":4,"title":"Listen and tick","blocks":[{"label":"Example","q":"Where is Pat's dad going?","lines":[{"who":"Boy","t":"Is that your father walking to the bus stop, Pat?","s":16.52,"e":19.75,"pe":0},{"who":"Girl","t":"Yes, it is, Sam.","s":19.75,"e":21.39,"ps":0},{"who":"Boy","t":"Where's he going?","s":21.99,"e":23.51},{"who":"Girl","t":"He's going to town for Mum.","s":23.79,"e":25.78},{"who":"Boy","t":"Is he going to the supermarket?","s":26.28,"e":28.35,"pe":0},{"who":"Girl","t":"No, I went there yesterday","s":28.35,"e":30.9,"ps":0,"pe":0},{"who":"Girl","t":"and Mum's going to the library this afternoon.","s":30.9,"e":33.52,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"Oh, I know, he's going to the bank.","s":33.52,"e":37.1,"c":1,"ps":0}]},{"label":"Question 1","q":"Which one is Pat's mother?","lines":[{"who":"Boy","t":"Is your mother here, Pat?","s":54.6,"e":56.44},{"who":"Girl","t":"Yes, she's in the garden with my aunts.","s":56.77,"e":60.01},{"who":"Boy","t":"Has your mother got straight hair?","s":60.86,"e":63.18,"pe":0},{"who":"Girl","t":"No, her hair is curly.","s":63.18,"e":65.62,"ps":0,"pe":0},{"who":"Boy","t":"Oh, is she the one in the red dress?","s":65.62,"e":69.09,"ps":0},{"who":"Girl","t":"No, she's wearing trousers today.","s":69.37,"e":72.27}]},{"label":"Question 2","q":"What does Pat want to buy?","lines":[{"who":"Boy","t":"Where are you going to go now, Pat?","s":82.14,"e":84.78,"pe":0},{"who":"Girl","t":"I'm going shopping.","s":84.78,"e":86.25,"ps":0},{"who":"Boy","t":"What do you want to buy?","s":87.09,"e":88.65},{"who":"Girl","t":"It's my birthday on Sunday","s":89.86,"e":91.96,"pe":0},{"who":"Girl","t":"and I want something new to wear at my party.","s":91.96,"e":95.8,"c":1,"ps":0,"pe":0},{"who":"Boy","t":"Do you want some new trousers?","s":95.8,"e":98.48,"ps":0,"pe":0},{"who":"Girl","t":"No, I'd like a skirt","s":98.48,"e":100.9,"ps":0,"pe":0},{"who":"Girl","t":"because my mum gave me a beautiful blue sweater.","s":100.9,"e":104.15,"c":1,"ps":0}]},{"label":"Question 3","q":"What was the weather like here yesterday?","lines":[{"who":"Boy","t":"We went to the mountains yesterday and it rained.","s":114.47,"e":117.98,"pe":0},{"who":"Boy","t":"What was the weather like here, Pat?","s":117.98,"e":120.65,"c":1,"ps":0},{"who":"Girl","t":"It was a beautiful day.","s":120.93,"e":122.75},{"who":"Boy","t":"Was it sunny?","s":123.05,"e":124.4,"pe":0},{"who":"Girl","t":"It was sunny.","s":124.4,"e":125.63,"pe":0,"ps":0},{"who":"Girl","t":"It wasn't cloudy at all.","s":125.63,"e":127.55,"c":1,"ps":0}]},{"label":"Question 4","q":"Where's Peter?","lines":[{"who":"Boy","t":"Where's your brother, Pat?","s":136.51,"e":138.37},{"who":"Girl","t":"Peter? I think he's playing outside.","s":138.68,"e":142.29},{"who":"Boy","t":"Is he in the garden?","s":142.66,"e":144.49,"pe":0},{"who":"Girl","t":"No, he isn't.","s":144.49,"e":145.96,"ps":0},{"who":"Boy","t":"He isn't on the balcony.","s":146.27,"e":148.16},{"who":"Girl","t":"I know.","s":148.69,"e":149.67,"pe":0},{"who":"Girl","t":"He went to the playground with his friends.","s":149.67,"e":152.45,"c":1,"ps":0}]},{"label":"Question 5","q":"What will they take on the picnic?","lines":[{"who":"Boy","t":"What do you want to eat on our picnic tomorrow, Pat?","s":162.38,"e":165.75},{"who":"Girl","t":"Something we can eat with our hands.","s":166.05,"e":168.57},{"who":"Boy","t":"What about sandwiches?","s":169.07,"e":171.12,"pe":0},{"who":"Girl","t":"No, we always take sandwiches.","s":171.12,"e":174.14,"pe":0,"ps":0},{"who":"Girl","t":"Can we take burgers?","s":174.14,"e":176.12,"c":1,"ps":0},{"who":"Boy","t":"I don't like cold burgers.","s":176.55,"e":179.4,"pe":0},{"who":"Boy","t":"Shall we take sausages?","s":179.4,"e":181.12,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"OK.","s":181.12,"e":182.2,"ps":0}]}]},{"key":"3_2","test":3,"part":2,"title":"Tom's information","blocks":[{"label":"Example","q":null,"lines":[{"who":"Woman","t":"Hello, Tom.","s":8.98,"e":10.37,"pe":0},{"who":"Woman","t":"Can I ask you some questions?","s":10.37,"e":12.57,"c":1,"ps":0,"pe":0},{"who":"Boy","t":"All right.","s":12.57,"e":13.56,"ps":0,"pe":0},{"who":"Woman","t":"What's your family name?","s":13.56,"e":15.91,"ps":0},{"who":"Boy","t":"Hill.","s":16.46,"e":17.17},{"who":"Woman","t":"Can you spell that?","s":17.6,"e":19.04},{"who":"Boy","t":"H-I-L-L.","s":20.28,"e":24.68,"pe":0},{"who":"Woman","t":"Thank you.","s":24.68,"e":25.66,"ps":0}]},{"label":"Question 1","q":null,"lines":[{"who":"Woman","t":"And where do you live, Tom?","s":38.53,"e":41.23},{"who":"Boy","t":"15 High Street.","s":41.74,"e":44.18},{"who":"Woman","t":"Can you spell 'High', please?","s":44.5,"e":47.1},{"who":"Boy","t":"H-I-G-H.","s":48.05,"e":53.4}]},{"label":"Question 2","q":null,"lines":[{"who":"Woman","t":"Now, how old are you, Tom?","s":63.2,"e":65.94},{"who":"Boy","t":"Ten. It was my birthday last week.","s":66.49,"e":69.69,"pe":0},{"who":"Woman","t":"You're very tall.","s":69.69,"e":71.57,"ps":0,"pe":0},{"who":"Boy","t":"Yes, all my family are tall.","s":71.57,"e":74.89,"ps":0}]},{"label":"Question 3","q":null,"lines":[{"who":"Woman","t":"Now, what's your father's name?","s":84.73,"e":87.71},{"who":"Boy","t":"John, like my older brother.","s":88.9,"e":91.72},{"who":"Woman","t":"So there are two Johns in the family.","s":92.48,"e":95.26},{"who":"Boy","t":"Yes.","s":95.55,"e":96.5}]},{"label":"Question 4","q":null,"lines":[{"who":"Woman","t":"And your mother's name?","s":106.49,"e":108.23,"pe":0},{"who":"Boy","t":"It's Clare.","s":108.23,"e":109.59,"ps":0},{"who":"Woman","t":"Is that C-L-A-R-E?","s":110.79,"e":116.46},{"who":"Boy","t":"That's right.","s":116.94,"e":118.2}]},{"label":"Question 5","q":null,"lines":[{"who":"Woman","t":"Now, what's the matter?","s":128.55,"e":130.83},{"who":"Boy","t":"My neck hurts.","s":131.24,"e":133.2,"pe":0},{"who":"Woman","t":"Is it very bad?","s":133.2,"e":134.82,"ps":0,"pe":0},{"who":"Boy","t":"Yes, it hurts a lot.","s":134.82,"e":137.47,"ps":0}]}]},{"key":"3_3","test":3,"part":3,"title":"What did Jim do last week?","blocks":[{"label":"Example","q":null,"lines":[{"who":"Woman","t":"Hello, Jim.","s":13.81,"e":15.59,"pe":0},{"who":"Woman","t":"What did you do last week?","s":15.59,"e":17.87,"c":1,"ps":0,"pe":0},{"who":"Boy","t":"Well, on Saturday when it rained, I helped Mum.","s":17.87,"e":22.48,"pe":0,"ps":0},{"who":"Boy","t":"We painted my bedroom.","s":22.48,"e":24.83,"c":1,"ps":0},{"who":"Woman","t":"Wow!","s":25.22,"e":26.3,"pe":0},{"who":"Boy","t":"It looks great now, Aunt Lucy.","s":26.3,"e":29.07,"ps":0}]},{"label":"Question 1","q":null,"lines":[{"who":"Woman","t":"What did you do on Friday?","s":47.51,"e":49.65},{"who":"Boy","t":"Erm… we went shopping.","s":49.98,"e":53.34,"pe":0},{"who":"Boy","t":"It rained that day.","s":53.34,"e":54.91,"c":1,"ps":0},{"who":"Woman","t":"That's right.","s":55.33,"e":56.84,"pe":0},{"who":"Woman","t":"Where did you go in the town?","s":56.84,"e":59.58,"c":1,"ps":0},{"who":"Boy","t":"Only to the supermarket to buy some food.","s":59.9,"e":63.2}]},{"label":"Question 2","q":null,"lines":[{"who":"Woman","t":"What did you do on Wednesday?","s":69.81,"e":71.8,"pe":0},{"who":"Boy","t":"We drove to a lake.","s":71.8,"e":73.83,"ps":0,"pe":0},{"who":"Boy","t":"I went with my friend and his parents.","s":73.83,"e":76.56,"c":1,"ps":0,"pe":0},{"who":"Woman","t":"Oh! What did you do there?","s":76.56,"e":79.4,"ps":0},{"who":"Boy","t":"We had a picnic.","s":79.73,"e":81.19,"pe":0},{"who":"Woman","t":"And did you swim there too?","s":81.19,"e":83.86,"ps":0,"pe":0},{"who":"Boy","t":"Yes, but it was cold!","s":83.86,"e":86.47,"ps":0}]},{"label":"Question 3","q":null,"lines":[{"who":"Boy","t":"I went in a boat on Thursday,","s":93.35,"e":95.91,"pe":0},{"who":"Boy","t":"no sorry, it was Sunday.","s":95.91,"e":99.31,"c":1,"ps":0},{"who":"Woman","t":"Where?","s":99.81,"e":100.97,"pe":0},{"who":"Boy","t":"At the beach.","s":100.97,"e":102.55,"ps":0,"pe":0},{"who":"Boy","t":"Dad and I went there in the morning.","s":102.55,"e":104.74,"c":1,"ps":0,"pe":0},{"who":"Woman","t":"Did you enjoy that?","s":104.74,"e":106.57,"ps":0,"pe":0},{"who":"Boy","t":"Yes, but it was windy so it was difficult.","s":106.57,"e":110.85,"ps":0}]},{"label":"Question 4","q":null,"lines":[{"who":"Woman","t":"And what did you do on Tuesday?","s":117.69,"e":120.43,"pe":0},{"who":"Boy","t":"Tuesday?","s":120.43,"e":121.94,"ps":0,"pe":0},{"who":"Woman","t":"Yes. Did you go to the beach that day too?","s":121.94,"e":126.18,"ps":0,"pe":0},{"who":"Boy","t":"No, I went to the new bookshop.","s":126.18,"e":129.23,"ps":0,"pe":0},{"who":"Boy","t":"The town was very busy.","s":129.23,"e":131.48,"c":1,"ps":0,"pe":0},{"who":"Woman","t":"Oh.","s":131.48,"e":132.55,"ps":0,"pe":0},{"who":"Boy","t":"I wanted to get a present for Dad.","s":132.55,"e":135.45,"ps":0}]},{"label":"Question 5","q":null,"lines":[{"who":"Woman","t":"What about Monday?","s":142.49,"e":144.31},{"who":"Boy","t":"The weather wasn't good again that day.","s":144.7,"e":147.3,"pe":0},{"who":"Boy","t":"I went to my friend's flat.","s":147.3,"e":149.38,"c":1,"ps":0,"pe":0},{"who":"Woman","t":"What did you do?","s":149.38,"e":151.15,"ps":0,"pe":0},{"who":"Boy","t":"We watched a DVD about someone who had a big sailing boat.","s":151.15,"e":155.46,"ps":0,"pe":0},{"who":"Woman","t":"Did you enjoy it?","s":155.46,"e":157.26,"ps":0,"pe":0},{"who":"Boy","t":"It was okay.","s":157.26,"e":158.79,"ps":0}]}]},{"key":"3_4","test":3,"part":4,"title":"Listen and tick","blocks":[{"label":"Example","q":"Which is Ben's brother's car?","lines":[{"who":"Boy","t":"My brother's got a new car.","s":16.62,"e":19.03},{"who":"Girl","t":"Oh, which one is it, Ben?","s":19.39,"e":22.35,"pe":0},{"who":"Girl","t":"That small one?","s":22.35,"e":23.81,"c":1,"ps":0},{"who":"Boy","t":"No, it's a beautiful, big one.","s":24.19,"e":28.06,"pe":0},{"who":"Girl","t":"Is it blue?","s":28.06,"e":29.32,"ps":0,"pe":0},{"who":"Boy","t":"No, his last car was blue.","s":29.32,"e":32.77,"pe":0,"ps":0},{"who":"Boy","t":"This one's red.","s":32.77,"e":34.5,"c":1,"ps":0}]},{"label":"Question 1","q":"What sport does Ben's brother do?","lines":[{"who":"Girl","t":"What sport does your brother do, Ben?","s":52.56,"e":55.25},{"who":"Boy","t":"He plays basketball every weekend.","s":55.75,"e":59.34},{"who":"Girl","t":"Does he like swimming or tennis?","s":59.62,"e":62.44,"pe":0},{"who":"Boy","t":"No, he doesn't.","s":62.44,"e":63.95,"ps":0}]},{"label":"Question 2","q":"Where does Ben's brother work?","lines":[{"who":"Girl","t":"Where does your brother work, Ben?","s":73.84,"e":76.07},{"who":"Boy","t":"Here in the town.","s":76.58,"e":78.5,"pe":0},{"who":"Girl","t":"Yes, but where?","s":78.5,"e":80.3,"pe":0,"ps":0},{"who":"Girl","t":"In a school?","s":80.3,"e":81.7,"c":1,"ps":0},{"who":"Boy","t":"No, he works in the zoo.","s":82.02,"e":84.57},{"who":"Girl","t":"Where's that?","s":85.1,"e":86.5},{"who":"Boy","t":"It's near the library.","s":87.06,"e":88.83,"pe":0},{"who":"Girl","t":"Oh, yes.","s":88.83,"e":90.05,"ps":0}]},{"label":"Question 3","q":"How did Ben go to his grandparents' house?","lines":[{"who":"Girl","t":"Did you see your grandparents at the weekend, Ben?","s":100.88,"e":104.25,"pe":0},{"who":"Boy","t":"Yes, we did.","s":104.25,"e":105.89,"pe":0,"ps":0},{"who":"Boy","t":"I was very happy.","s":105.89,"e":107.65,"c":1,"ps":0},{"who":"Girl","t":"Did you go by bus?","s":107.93,"e":109.86,"pe":0},{"who":"Boy","t":"No, the bus is very slow.","s":109.86,"e":113.17,"pe":0,"ps":0},{"who":"Boy","t":"We flew there.","s":113.17,"e":114.6,"c":1,"ps":0},{"who":"Girl","t":"Oh, did you?","s":114.99,"e":116.76,"pe":0},{"who":"Boy","t":"Yes, it's quicker than the train.","s":116.76,"e":119.81,"ps":0}]},{"label":"Question 4","q":"What can Ben give his sister for her birthday?","lines":[{"who":"Boy","t":"It's my sister's birthday on Saturday.","s":130.87,"e":134.02,"pe":0},{"who":"Boy","t":"What can I give her, Daisy?","s":134.02,"e":136.68,"c":1,"ps":0},{"who":"Girl","t":"Does she like dolls?","s":137.47,"e":139.15,"pe":0},{"who":"Boy","t":"No, she doesn't.","s":139.15,"e":140.72,"ps":0,"pe":0},{"who":"Girl","t":"What about a dress?","s":140.72,"e":142.6,"ps":0,"pe":0},{"who":"Boy","t":"She never wears dresses.","s":142.6,"e":144.84,"pe":0,"ps":0},{"who":"Boy","t":"She likes playing football with me.","s":144.84,"e":147.13,"c":1,"ps":0,"pe":0},{"who":"Girl","t":"You can give her a ball then.","s":147.13,"e":149.55,"ps":0},{"who":"Boy","t":"Oh yes!","s":150.09,"e":151.59}]},{"label":"Question 5","q":"What's Ben's sister's favourite food?","lines":[{"who":"Boy","t":"Do you want to come to my sister's birthday party, Daisy?","s":162.13,"e":165.65,"pe":0},{"who":"Girl","t":"Thanks. Have you got a birthday cake?","s":165.65,"e":169.2,"ps":0,"pe":0},{"who":"Boy","t":"Yes, but my sister doesn't like cake.","s":169.2,"e":172.46,"ps":0,"pe":0},{"who":"Girl","t":"What's her favourite food? Burgers?","s":172.46,"e":175.91,"ps":0,"pe":0},{"who":"Boy","t":"She likes bananas best.","s":175.91,"e":178.49,"pe":0,"ps":0},{"who":"Boy","t":"She sometimes eats ten every day!","s":178.49,"e":182.02,"c":1,"ps":0}]}]}];
+const AUD={"1_2":"movers1_t1_p2.mp3","1_3":"movers1_t1_p3.mp3","1_4":"movers1_t1_p4.mp3","2_2":"movers1_t2_p2.mp3","2_3":"movers1_t2_p3.mp3","2_4":"movers1_t2_p4.mp3","3_2":"movers1_t3_p2.mp3","3_3":"movers1_t3_p3.mp3","3_4":"movers1_t3_p4.mp3"};
+const SKEY='nov_mv1_dict_v3';   /* v2: câu dài đã tách nhỏ theo chỗ ngắt */
+const $=id=>document.getElementById(id);
+const au=$('au');
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>{s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+/* ---------- gợi ý trước khi nghe: tên riêng + -ed khó nghe ---------- */
+const NAMES={Jill:'Tên người',Jane:'Tên người',Tony:'Tên người',Daisy:'Tên người',Sally:'Tên người',Peter:'Tên người',Mary:'Tên người',Fred:'Tên người',Paul:'Tên người',Pat:'Tên người',Sam:'Tên người',Tom:'Tên người',John:'Tên người',Johns:'Tên người',Clare:'Tên người',Jim:'Tên người',Lucy:'Tên người',Ben:'Tên người',Walker:'Họ',Smith:'Họ',Hill:'Họ',Main:'Tên đường',High:'Tên đường'};
+const EDH={watched:'/t/',helped:'/t/',lived:'/d/',played:'/d/',rained:'/d/',enjoyed:'/d/'};
+function hintsOf(t){
+  const out=[],seen={};
+  if(/\b[A-Z](-[A-Z]){2,}\b/.test(t))return out;              // câu đánh vần: không gợi ý
+  t.split(/\s+/).forEach(w=>{const c=w.replace(/[^A-Za-z']/g,'').replace(/'s$/,'');
+    if(NAMES[c]&&!seen[c]){seen[c]=1;out.push(`<span class="hn">💡 ${esc(c)}<small>${NAMES[c]}</small></span>`)}
+    const lw=c.toLowerCase();if(EDH[lw]&&!seen[lw]){seen[lw]=1;out.push(`<span class="hn">💡 ${esc(lw)}<small>đuôi -ed đọc ${EDH[lw]} rất nhẹ, nhớ ghi -ed</small></span>`)}});
+  return out;
+}
+/* ---------- danh sách câu của từng Part ---------- */
+DATA.forEach(d=>{d.items=[];d.blocks.forEach(b=>b.lines.forEach(l=>d.items.push({b,l,vi:(VI[d.key]||[])[d.items.length]||''})));});
+
+/* ---------- chấm: bỏ hoa/thường, dấu câu; số ↔ chữ; dạng rút gọn; đánh vần W-A-L-K-E-R; từ đệm Mmm/Erm không bắt buộc ---------- */
+const NUM={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',eleven:'11',twelve:'12',thirteen:'13',fourteen:'14',fifteen:'15',sixteen:'16',seventeen:'17',eighteen:'18',nineteen:'19',twenty:'20'};
+const FILL=/^(m+|mm+h*|er+m*|um+|uh+|ah+|oh+h)$/;
+const SAME={okay:'ok',mum:'mum',mom:'mum',colour:'color',favourite:'favorite',grey:'gray'};
+function canon(word){
+  let w=word.toLowerCase().replace(/[’‘`]/g,"'");
+  if(/^([a-z]-){1,}[a-z][^a-z]*$/i.test(w))return [w.replace(/[^a-z]/g,'')];      // W-A-L-K-E-R. → walker
+  w=w.replace(/…/g,' ').replace(/[^a-z0-9' -]/g,' ').replace(/-/g,' ');
+  const out=[];
+  w.split(/\s+/).filter(Boolean).forEach(t=>{
+    t=t.replace(/^'+|'+$/g,'');if(!t)return;
+    let m;
+    if(t==="can't"||t==="cannot"){out.push('can','not');return}
+    if(t==="won't"){out.push('will','not');return}
+    if(t==="shan't"){out.push('shall','not');return}
+    if((m=t.match(/^(.+)n't$/))){out.push(m[1],'not');return}
+    if((m=t.match(/^(.+)'(re|m|ve|ll|d|s)$/))){out.push(m[1],{re:'are',m:'am',ve:'have',ll:'will',d:'would',s:'is'}[m[2]]);return}
+    if(t==='let\'s'){out.push('let','us');return}
+    t=t.replace(/'/g,'');
+    out.push(NUM[t]||SAME[t]||t);
+  });
+  return out;
+}
+function isFill(word){const c=canon(word);return c.length===1&&FILL.test(c[0]);}
+function expWords(t){ // các chữ hiển thị của câu đích + dạng chuẩn
+  return t.split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).map(w=>({w,c:canon(w),fill:isFill(w)}));
+}
+function grade(target,typed){
+  const E=expWords(target), req=[];
+  E.forEach((e,i)=>{if(!e.fill)e.c.forEach(c=>req.push({c,i}))});
+  const T=[];typed.split(/\s+/).forEach(w=>canon(w).forEach(c=>{if(!FILL.test(c))T.push(c)}));
+  for(let i=0;i<T.length;i++){let j=i;while(j<T.length&&/^[a-z]$/.test(T[j]))j++;if(j-i>=3){T.splice(i,j-i,T.slice(i,j).join(''))}}   // w a l k e r → walker
+  // so khớp dài nhất (LCS)
+  const n=req.length,m=T.length,L=Array.from({length:n+1},()=>new Int16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=req[i].c===T[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const hit=new Array(n).fill(false),used=new Array(m).fill(false);
+  for(let i=0,j=0;i<n&&j<m;){if(req[i].c===T[j]){hit[i]=used[j]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  const wordOk=E.map(()=>true);req.forEach((r,k)=>{if(!hit[k])wordOk[r.i]=false});
+  const extra=T.filter((t,j)=>!used[j]);
+  const nOk=E.filter((e,i)=>!e.fill&&wordOk[i]).length,nAll=E.filter(e=>!e.fill).length;
+  return {pass:hit.every(Boolean)&&extra.length===0,E,wordOk,extra,nOk,nAll};
+}
+
+/* ---------- tiến độ (lưu trên máy này) ---------- */
+let ST={};try{ST=JSON.parse(lsGet(SKEY)||'{}')||{}}catch(e){ST={}}
+function ps(key){return ST[key]||(ST[key]={done:{},cur:0})}
+function save(){lsSet(SKEY,JSON.stringify(ST))}
+const nDone=d=>Object.keys(ps(d.key).done).filter(k=>+k<d.items.length).length;
+
+/* ---------- cỡ chữ ---------- */
+let FS=+(lsGet('nov_mv1_fs')||1);
+function setFs(v){FS=Math.min(1.6,Math.max(.8,Math.round(v*10)/10));document.documentElement.style.setProperty('--fs',FS);$('fsV').textContent=Math.round(FS*100)+'%';lsSet('nov_mv1_fs',FS)}
+$('fsM').onclick=()=>setFs(FS-.1);$('fsP').onclick=()=>setFs(FS+.1);setFs(FS);
+
+/* ---------- âm thanh ---------- */
+let rate=1,clipOn=false,cs=0,ce=0,cRate=1,raf=null,cur=null,idx=0,shown=false;
+function setRate(r){rate=r;if(!clipOn)au.playbackRate=r;document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===r))}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setRate(+b.dataset.r));
+function stopSeg(){if(clipOn&&!au.paused)au.pause();clipOn=false;if(raf)cancelAnimationFrame(raf);raf=null;au.playbackRate=rate;updClip()}
+function tick(){if(clipOn&&!au.paused&&au.currentTime>=ce){au.pause();au.currentTime=ce}updClip();if(!au.paused)raf=requestAnimationFrame(tick);else raf=null}
+function setClip(l,nx){cs=Math.max(0,l.s-(l.ps===0?0:.12));ce=l.pe===0?l.e:(nx&&nx.l.s<l.e+.15?Math.max(l.e,nx.l.s):l.e+.15);stopSeg()}
+function clipGo(){ /* phát đoạn câu: tiếp tục từ chỗ đang dừng, hết câu thì phát lại từ đầu */
+  if(!clipOn){if(!au.paused)au.pause();clipOn=true;au.currentTime=cs}
+  if(au.currentTime<cs-.05||au.currentTime>=ce-.05)au.currentTime=cs;
+  au.playbackRate=cRate;const p=au.play();if(p&&p.catch)p.catch(()=>{});if(!raf)raf=requestAnimationFrame(tick);
+}
+function clipSet(t){if(!clipOn){if(!au.paused)au.pause();clipOn=true}au.currentTime=Math.min(ce,Math.max(cs,t));updClip()}
+function f1(x){x=Math.max(0,x);return (x<60?'':Math.floor(x/60)+':')+(x%60).toFixed(1)}
+let seeking=false;
+function updClip(){const D=ce-cs,t=clipOn?Math.min(D,Math.max(0,au.currentTime-cs)):0;
+  if(!seeking)$('cSeek').value=D?Math.round(t/D*1000):0;$('cTime').textContent=f1(t)+' / '+f1(D);
+  $('cPlay').textContent=(clipOn&&!au.paused)?'❚❚':'▶'}
+$('cPlay').onclick=()=>{if(clipOn&&!au.paused)au.pause();else clipGo();updClip()};
+$('cRe').onclick=()=>{clipSet(cs);clipGo()};
+$('cBk').onclick=()=>{clipSet((clipOn?au.currentTime:cs)-2)};
+$('cFw').onclick=()=>{clipSet((clipOn?au.currentTime:cs)+2)};
+$('cSeek').addEventListener('input',e=>{seeking=true;clipSet(cs+(+e.target.value)/1000*(ce-cs));seeking=false});
+$('cRate').onchange=e=>{cRate=+e.target.value;if(clipOn)au.playbackRate=cRate};
+/* mở file tải về (không có mp3 cạnh bên) → lấy audio trên GitHub */
+const WEB='https://sonlamtrandai-afk.github.io/Toeic-vocab/movers1-listening/';
+au.addEventListener('error',()=>{if(!au.dataset.alt&&cur&&!/^data:/.test(au.src)){au.dataset.alt='1';au.src=WEB+AUD[cur.key];au.load();setRate(rate)}});
+au.addEventListener('pause',()=>{if(!clipOn)au.playbackRate=rate;updUI();updClip()});
+au.addEventListener('play',updUI);au.addEventListener('timeupdate',()=>{updUI();updClip()});au.addEventListener('loadedmetadata',updUI);
+function updUI(){const d=au.duration||0;$('time').textContent=fmt(au.currentTime)+' / '+fmt(d);$('barI').style.width=(d?au.currentTime/d*100:0)+'%';$('pp').textContent=(!au.paused&&!clipOn)?'❚❚':'▶'}
+$('pp').onclick=()=>{if(clipOn){stopSeg()}if(au.paused){au.playbackRate=rate;const p=au.play();if(p&&p.catch)p.catch(()=>{})}else au.pause();updUI()};
+$('bk').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-2)};
+$('fw').onclick=()=>{au.currentTime=Math.min(au.duration||0,au.currentTime+2)};
+$('st').onclick=()=>{au.currentTime=0};
+(function(){const bar=$('bar');let drag=false;const go=ev=>{const r=bar.getBoundingClientRect();const x=Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width));if(au.duration)au.currentTime=x*au.duration};
+  bar.addEventListener('pointerdown',ev=>{drag=true;bar.setPointerCapture(ev.pointerId);stopSeg();go(ev)});bar.addEventListener('pointermove',ev=>{if(drag)go(ev)});bar.addEventListener('pointerup',()=>drag=false)})();
+
+/* ---------- chọn Test / Part ---------- */
+let test=+(lsGet('nov_mv1_test')||1),part=+(lsGet('nov_mv1_part')||2);
+function renderTabs(){
+  $('tabs').innerHTML=[1,2,3].map(t=>`<button class="${t===test?'on':''}" data-t="${t}">Test ${t}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{test=+b.dataset.t;load()});
+  $('parts').innerHTML=DATA.filter(d=>d.test===test).map(d=>{const k=nDone(d),N=d.items.length;return `<button class="${d.part===part?'on':''}" data-p="${d.part}"><div class="k">PART ${d.part}</div><div class="t">${esc(d.title)}</div><div class="pg${k>=N?' done':''}">${k>=N?'✓ Xong':k+'/'+N+' câu'}</div></button>`}).join('');
+  $('parts').querySelectorAll('button').forEach(b=>b.onclick=()=>{part=+b.dataset.p;load()});
+}
+function load(){
+  lsSet('nov_mv1_test',test);lsSet('nov_mv1_part',part);
+  cur=DATA.find(d=>d.test===test&&d.part===part)||DATA[0];
+  stopSeg();au.pause();au.dataset.alt='';au.src=(window.__AUD64&&__AUD64[cur.key])||AUD[cur.key];au.load();setRate(rate);
+  $('pttl').textContent=`Nghe cả bài · Test ${test} · Part ${part}`;
+  renderTabs();
+  const P=ps(cur.key);
+  if(nDone(cur)>=cur.items.length){showFin();return}
+  idx=Math.min(P.cur||0,cur.items.length-1);
+  if(P.done[idx]){const f=firstTodo(idx);if(f>=0)idx=f}
+  showItem();
+}
+function firstTodo(from){const P=ps(cur.key),N=cur.items.length;for(let k=0;k<N;k++){const i=(from+k)%N;if(!P.done[i])return i}return -1}
+
+/* ---------- một câu ---------- */
+function showItem(){
+  $('work').hidden=false;$('fin').classList.remove('show');
+  const P=ps(cur.key),N=cur.items.length,it=cur.items[idx],b=it.b,l=it.l,ex=b.label==='Example';
+  P.cur=idx;save();
+  $('cno').textContent=`Câu ${idx+1}/${N}`;
+  const k=nDone(cur);$('cdone').textContent=`${k} câu đạt`;$('progI').style.width=(k/N*100)+'%';
+  $('ctx').innerHTML=`<span class="tag${ex?' ex':''}">${ex?'Ví dụ':esc(b.label.replace('Question','Câu hỏi'))}</span>`+(b.q?`<span class="q">${esc(b.q)}</span>`:'');
+  $('who').innerHTML=`${esc(l.who)}:`+(l.c?'<small>(nói tiếp câu trước)</small>':'');
+  setClip(l,cur.items[idx+1]);
+  $('hints').innerHTML=hintsOf(l.t).join('');
+  const done=!!P.done[idx];
+  const inp=$('inp');inp.value=done?l.t:'';inp.disabled=done;
+  shown=false;
+  if(done){fbOk(true)}else{$('fb').className='fb';$('fb').innerHTML='';setActs('chk')}
+  $('prev').disabled=idx===0;$('nxt').disabled=idx===N-1;
+  $('dots').innerHTML=cur.items.map((x,i)=>`<button class="dot${P.done[i]?' d':''}${i===idx?' c':''}" data-i="${i}" aria-label="Câu ${i+1}">${i+1}</button>`).join('');
+  $('dots').querySelectorAll('.dot').forEach(d=>d.onclick=()=>{idx=+d.dataset.i;stopSeg();au.pause();showItem()});
+  if(!done)setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},50);
+}
+function setActs(kind){
+  const A=$('acts');
+  if(kind==='chk')A.innerHTML='<button class="btn main" id="chk">✓ Kiểm tra</button>';
+  else if(kind==='retry')A.innerHTML='<button class="btn main" id="chk">✓ Kiểm tra lại</button><button class="btn alt" id="clr">↺ Xoá gõ lại</button>';
+  else A.innerHTML='<button class="btn next" id="go">Câu tiếp theo →</button>';
+  const c=$('chk');if(c)c.onclick=check;
+  const r=$('clr');if(r)r.onclick=()=>{$('inp').value='';$('inp').focus()};
+  const g=$('go');if(g)g.onclick=goNext;
+}
+function check(){
+  const it=cur.items[idx],v=$('inp').value.trim();
+  if(!v){$('inp').classList.remove('shake');void $('inp').offsetWidth;$('inp').classList.add('shake');return}
+  const R=grade(it.l.t,v);
+  {const P=ps(cur.key);P.tr=P.tr||{};P.tr[idx]=(P.tr[idx]||0)+1;save()}
+  if(R.pass){ps(cur.key).done[idx]=1;save();$('inp').disabled=true;$('inp').value=it.l.t;fbOk(false);renderTabs();
+    const k=nDone(cur),N=cur.items.length;$('cdone').textContent=`${k} câu đạt`;$('progI').style.width=(k/N*100)+'%';
+    const d=$('dots').querySelector(`[data-i="${idx}"]`);if(d)d.classList.add('d');
+    if(k>=N)setTimeout(showFin,900);
+    return}
+  const chips=R.E.map((e,i)=>e.fill?`<span class="chip o">${esc(e.w.replace(/[.,!?…]+$/,''))}</span>`:R.wordOk[i]?`<span class="chip g">${esc(e.w.replace(/[.,!?…]+$/,''))}</span>`:`<span class="chip m">${e.w.replace(/[^A-Za-z0-9]/g,'').replace(/./g,'_')}</span>`).join('');
+  $('fb').className='fb bad show';
+  $('fb').innerHTML=`<h3>Em nghe đúng ${R.nOk}/${R.nAll} từ. Nghe lại nhé!</h3><div class="chips">${chips}</div>`+
+    (R.extra.length?`<div class="extra">Từ chưa đúng: ${R.extra.map(x=>'<s>'+esc(x)+'</s>').join(', ')}</div>`:'')+
+    (it.vi?`<div class="vi">🇻🇳 ${esc(it.vi)}</div>`:'')+
+    `<div class="hint">💡 Bấm ▶ nghe lại câu (kéo thanh để nghe đoạn khó), sửa chữ trong ô rồi Kiểm tra lại.</div>`+
+    `<button class="btn alt" id="showAns" style="margin-top:10px;padding:7px 14px;font-size:.85rem">👀 Xem câu đúng</button><div class="ans" id="ans">${esc(it.l.t)}</div>`;
+  $('showAns').onclick=()=>{shown=!shown;if(shown){const P=ps(cur.key);P.sh=P.sh||{};P.sh[idx]=1;save()}$('ans').classList.toggle('show',shown);$('showAns').textContent=shown?'🙈 Ẩn câu đúng':'👀 Xem câu đúng';};
+  setActs('retry');
+  try{$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+}
+function fbOk(old){
+  const it=cur.items[idx];
+  const cheer=['Tuyệt vời!','Giỏi quá!','Chính xác!','Đúng rồi!','Siêu ghê!'][Math.floor(Math.random()*5)];
+  $('fb').className='fb ok show';
+  $('fb').innerHTML=`<h3>🎉 ${old?'Câu này em làm đúng rồi':cheer}</h3><div class="chips">${expWords(it.l.t).map(e=>`<span class="chip g">${esc(e.w.replace(/[.,!?…]+$/,''))}</span>`).join('')}</div>`+(it.vi?`<div class="vi">🇻🇳 ${esc(it.vi)}</div>`:'');
+  const N=cur.items.length;
+  if(nDone(cur)>=N)setActs('none');else setActs('go');
+  if(!old)try{$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+}
+function goNext(){
+  const N=cur.items.length;let j=-1;
+  for(let k=idx+1;k<N;k++)if(!ps(cur.key).done[k]){j=k;break}
+  if(j<0)j=firstTodo(0);
+  if(j<0){showFin();return}
+  idx=j;stopSeg();au.pause();showItem();
+}
+function showFin(){
+  $('work').hidden=true;$('fin').classList.add('show');
+  const P=ps(cur.key),N=cur.items.length,tr=P.tr||{},sh=P.sh||{};
+  if(!P.end){P.end=Date.now();save()}
+  let first=0,checks=0,hard=[];
+  for(let i=0;i<N;i++){const t=tr[i]||1;checks+=t;if(t===1&&!sh[i])first++;else hard.push([t+(sh[i]?2:0),i])}
+  const pc=Math.round(first/N*100),star=pc>=80?3:pc>=50?2:1;
+  const mins=Math.max(1,Math.round((P.t||0)/60));
+  const dt=new Date(P.end),dd=n=>String(n).padStart(2,'0');
+  const when=`${dd(dt.getDate())}/${dd(dt.getMonth()+1)}/${dt.getFullYear()} · ${dd(dt.getHours())}:${dd(dt.getMinutes())}`;
+  hard.sort((a,b)=>b[0]-a[0]);
+  const hl=hard.slice(0,4).map(([,i])=>`<b>Câu ${i+1}</b> “${esc(cur.items[i].l.t)}”`).join('<br>');
+  const name=lsGet('nov_mv1_name')||'';
+  $('sum').innerHTML=`<div class="sh"><div><div class="brand">NOV ENGLISH · MOVERS 1 · DICTATION</div><div class="pt">Test ${test} · Part ${part}<small>${esc(cur.title)}</small></div></div><div class="stars">${'⭐'.repeat(star)}${'☆'.repeat(3-star)}</div></div>
+  <div class="nm">Tên em: <input id="sumName" value="${esc(name)}" placeholder="gõ tên em vào đây" maxlength="40"></div>
+  <table>
+   <tr><td>✅ Hoàn thành</td><td class="gr">${N}/${N} câu</td></tr>
+   <tr><td>🎯 Đúng ngay lần 1</td><td>${first} câu (${pc}%)</td></tr>
+   <tr><td>🔁 Lần kiểm tra</td><td>${checks}</td></tr>
+   <tr><td>👀 Xem đáp án</td><td>${Object.keys(sh).filter(k=>+k<N).length} câu</td></tr>
+   <tr><td>⏱ Thời gian làm</td><td>khoảng ${mins} phút</td></tr>
+   <tr><td>📅 Xong lúc</td><td>${when}</td></tr>
+  </table>
+  ${hl?`<div class="hard">Câu khó của em:<br>${hl}</div>`:'<div class="hard">Em làm đúng hết ngay lần đầu, siêu quá! 🎉</div>'}
+  <div class="ft">novenglishclass.com</div>`;
+  $('sumName').oninput=e=>lsSet('nov_mv1_name',e.target.value.trim());
+  const nx=DATA.find(d=>(d.test===test&&d.part>part))||DATA.find(d=>d.test>test);
+  $('goNext').style.display=nx?'':'none';
+  $('goNext').onclick=()=>{if(nx){test=nx.test;part=nx.part;load()}};
+}
+$('again').onclick=()=>{ST[cur.key]={done:{},cur:0};save();load()};
+/* đếm thời gian làm bài: chỉ tính lúc em đang thao tác (nghỉ quá 2 phút thì không tính) */
+let lastAct=Date.now();['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},true));
+setInterval(()=>{if(!cur||document.hidden||Date.now()-lastAct>120000)return;const P=ps(cur.key);if(P.end)return;P.t=(P.t||0)+5;save()},5000);
+$('prev').onclick=()=>{if(idx>0){idx--;stopSeg();au.pause();showItem()}};
+$('nxt').onclick=()=>{if(idx<cur.items.length-1){idx++;stopSeg();au.pause();showItem()}};
+
+/* ---------- ô gõ: Enter = Kiểm tra; không cho dán / kéo thả ---------- */
+const inp=$('inp');
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!inp.disabled){const c=$('chk');if(c)check();}else{const g=$('go');if(g)goNext()}}});
+inp.addEventListener('paste',e=>e.preventDefault());
+inp.addEventListener('drop',e=>e.preventDefault());
+inp.addEventListener('beforeinput',e=>{if(/^insertFrom(Paste|Drop)/.test(e.inputType))e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.target===inp)return;if(e.key===' '&&e.target===document.body){e.preventDefault();$('cPlay').click()}});
+
+load();
+</script>
+</body>
+</html>
