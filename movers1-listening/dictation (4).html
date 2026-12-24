@@ -76,6 +76,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 textarea{width:100%;margin-top:12px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-family:inherit;font-size:1.15rem;font-weight:700;color:var(--ink);background:#fff;resize:none;min-height:3.4em;line-height:1.4;outline:none}
 textarea:focus{border-color:var(--or)}
 textarea:disabled{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+textarea.lock:disabled{background:#f3efe9;border-color:var(--line);color:var(--mute);text-decoration:line-through}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip.w{background:var(--badbg);color:var(--bad);border:2px dashed var(--bad)}
+.alab{margin-top:10px;font-size:.8rem;font-weight:800;color:var(--mute)}
+.need{flex-basis:100%;font-size:.82rem;font-weight:800;color:var(--or2)}
 .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btn{border-radius:14px;padding:11px 20px;font-weight:900;font-size:1rem}
 .btn.main{background:var(--or);color:#fff;flex:1;min-width:140px}
@@ -96,8 +101,6 @@ textarea:disabled{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
 .extra{margin-top:8px;font-size:.82rem;font-weight:700;color:var(--mute)}
 .extra s{color:var(--bad)}
 .hint{margin-top:8px;font-size:.82rem;font-weight:700;color:var(--mute)}
-.ans{margin-top:10px;padding:10px 12px;background:var(--cream);border-radius:12px;font-weight:800;font-size:1.05rem;display:none}
-.ans.show{display:block}
 .nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 .nav button{font-weight:800;font-size:.85rem;color:var(--or2);padding:8px 4px}
 .nav button:disabled{opacity:.35}
@@ -204,8 +207,8 @@ textarea:disabled{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
   </div>
 
   <details class="howto"><summary>📖 Cách làm</summary>
-    <div>▶ nghe câu · <b>Kiểm tra</b> (Enter) · sai thì nghe lại, sửa đến khi đúng.<br>
-    <b style="color:var(--ok)">Xanh</b> = đúng · <b style="color:var(--bad)">đỏ</b> = thiếu · <b style="color:#7a5a00">💡</b> = gợi ý tên, -ed. Không cần viết hoa, dấu câu.</div>
+    <div>▶ nghe câu · <b>Kiểm tra</b> (Enter) · sai thì xem câu đúng, rồi nghe lại từ đầu và gõ lại.<br>
+    <b style="color:var(--ok)">Xanh</b> = đúng · <b style="color:var(--bad)">đỏ</b> = nghe thiếu · <b style="color:#7a5a00">💡</b> = gợi ý tên, -ed. Không cần viết hoa, dấu câu.</div>
   </details>
   <div class="foot">novenglishclass.com · Movers 1 Listening</div>
 </div>
@@ -313,7 +316,7 @@ function setFs(v){FS=Math.min(1.6,Math.max(.8,Math.round(v*10)/10));document.doc
 $('fsM').onclick=()=>setFs(FS-.1);$('fsP').onclick=()=>setFs(FS+.1);setFs(FS);
 
 /* ---------- âm thanh ---------- */
-let rate=1,clipOn=false,cs=0,ce=0,cRate=1,raf=null,cur=null,idx=0,shown=false;
+let rate=1,clipOn=false,cs=0,ce=0,cRate=1,raf=null,cur=null,idx=0;
 function setRate(r){rate=r;if(!clipOn)au.playbackRate=r;document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===r))}
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setRate(+b.dataset.r));
 function stopSeg(){if(clipOn&&!au.paused)au.pause();clipOn=false;if(raf)cancelAnimationFrame(raf);raf=null;au.playbackRate=rate;updClip()}
@@ -325,14 +328,22 @@ function endGuard(){clearTimeout(gT);gT=null;if(!clipOn||au.paused)return;
 au.addEventListener('timeupdate',()=>{if(clipOn&&!au.paused&&au.currentTime>=ce-0.012){au.pause();au.currentTime=ce;updClip()}});
 au.addEventListener('playing',()=>{if(clipOn)endGuard()});
 au.addEventListener('seeked',()=>{if(clipOn)endGuard()});au.addEventListener('ratechange',()=>{if(clipOn)endGuard()});
-function tick(){if(clipOn&&!au.paused&&au.currentTime>=ce-0.012){au.pause();au.currentTime=ce}updClip();if(!au.paused)raf=requestAnimationFrame(tick);else raf=null}
+/* câu vừa xem đáp án: phải nghe lại hết câu từ đầu mới được Kiểm tra (P.nl) */
+let heard=0,lastT=null;
+const mustHear=()=>!!(cur&&(ps(cur.key).nl||{})[idx]);
+function hear(){if(!clipOn||au.paused){lastT=null;return}
+  const t=au.currentTime;if(lastT!==null&&t>lastT&&t-lastT<.6)heard+=t-lastT;lastT=t;
+  if(mustHear()&&t>=ce-.08&&heard>=(ce-cs)*.85)heardOk()}
+function heardOk(){const P=ps(cur.key);if(!P.nl||!P.nl[idx])return;delete P.nl[idx];save();if(!P.done[idx]&&!$('inp').classList.contains('lock'))setActs('chk')}
+function redo(){const P=ps(cur.key);P.nl=P.nl||{};P.nl[idx]=1;save();stopSeg();au.pause();showItem();clipSet(cs);clipGo();try{$('clip').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+function tick(){hear();if(clipOn&&!au.paused&&au.currentTime>=ce-0.012){au.pause();au.currentTime=ce}updClip();if(!au.paused)raf=requestAnimationFrame(tick);else raf=null}
 function setClip(l,nx){cs=Math.max(0,l.s-(l.ps===0?0:.12));ce=l.pe===0?l.e:(nx&&nx.l.s<l.e+.15?Math.max(l.e,nx.l.s):l.e+.15);stopSeg()}
 function clipGo(){ /* phát đoạn câu: tiếp tục từ chỗ đang dừng, hết câu thì phát lại từ đầu */
   if(!clipOn){if(!au.paused)au.pause();clipOn=true;au.currentTime=cs}
   if(au.currentTime<cs-.05||au.currentTime>=ce-.05)au.currentTime=cs;
   au.playbackRate=cRate;const p=au.play();if(p&&p.then)p.then(endGuard,()=>{});else endGuard();if(!raf)raf=requestAnimationFrame(tick);
 }
-function clipSet(t){if(!clipOn){if(!au.paused)au.pause();clipOn=true}au.currentTime=Math.min(ce,Math.max(cs,t));updClip()}
+function clipSet(t){lastT=null;if(!clipOn){if(!au.paused)au.pause();clipOn=true}au.currentTime=Math.min(ce,Math.max(cs,t));updClip()}
 function f1(x){x=Math.max(0,x);return (x<60?'':Math.floor(x/60)+':')+(x%60).toFixed(1)}
 let seeking=false;
 function updClip(){const D=ce-cs,t=clipOn?Math.min(D,Math.max(0,au.currentTime-cs)):0;
@@ -346,7 +357,8 @@ $('cSeek').addEventListener('input',e=>{seeking=true;clipSet(cs+(+e.target.value
 $('cRate').onchange=e=>{cRate=+e.target.value;if(clipOn)au.playbackRate=cRate};
 /* mở file tải về (không có mp3 cạnh bên) → lấy audio trên GitHub */
 const WEB='https://sonlamtrandai-afk.github.io/Toeic-vocab/movers1-listening/';
-au.addEventListener('error',()=>{if(!au.dataset.alt&&cur&&!/^data:/.test(au.src)){au.dataset.alt='1';au.src=WEB+AUD[cur.key];au.load();setRate(rate)}});
+au.addEventListener('error',()=>{if(!au.dataset.alt&&cur&&!/^data:/.test(au.src)){au.dataset.alt='1';au.src=WEB+AUD[cur.key];au.load();setRate(rate)}else if(cur&&mustHear())heardOk()}); /* không tải được audio thì không khoá em lại */
+
 au.addEventListener('pause',()=>{if(!clipOn)au.playbackRate=rate;updUI();updClip()});
 au.addEventListener('play',updUI);au.addEventListener('timeupdate',()=>{updUI();updClip()});au.addEventListener('loadedmetadata',updUI);
 function updUI(){const d=au.duration||0;$('time').textContent=fmt(au.currentTime)+' / '+fmt(d);$('barI').style.width=(d?au.currentTime/d*100:0)+'%';$('pp').textContent=(!au.paused&&!clipOn)?'❚❚':'▶'}
@@ -391,8 +403,7 @@ function showItem(){
   setClip(l,cur.items[idx+1]);
   $('hints').innerHTML=hintsOf(l.t).join('');
   const done=!!P.done[idx];
-  const inp=$('inp');inp.value=done?l.t:'';inp.disabled=done;
-  shown=false;
+  const inp=$('inp');inp.value=done?l.t:'';inp.disabled=done;inp.classList.remove('lock');heard=0;lastT=null;
   if(done){fbOk(true)}else{$('fb').className='fb';$('fb').innerHTML='';setActs('chk')}
   $('prev').disabled=idx===0;$('nxt').disabled=idx===N-1;
   $('dots').innerHTML=cur.items.map((x,i)=>`<button class="dot${P.done[i]?' d':''}${i===idx?' c':''}" data-i="${i}" aria-label="Câu ${i+1}">${i+1}</button>`).join('');
@@ -401,14 +412,15 @@ function showItem(){
 }
 function setActs(kind){
   const A=$('acts');
-  if(kind==='chk')A.innerHTML='<button class="btn main" id="chk">✓ Kiểm tra</button>';
-  else if(kind==='retry')A.innerHTML='<button class="btn main" id="chk">✓ Kiểm tra lại</button><button class="btn alt" id="clr">↺ Xoá gõ lại</button>';
+  if(kind==='chk'){const w=mustHear();A.innerHTML=`<button class="btn main" id="chk"${w?' disabled':''}>✓ Kiểm tra</button>`+(w?'<div class="need">🎧 Nghe lại hết câu từ đầu thì mới Kiểm tra được nhé</div>':'')}
+  else if(kind==='retry')A.innerHTML='<button class="btn main" id="redo">🔁 Nghe lại từ đầu và gõ lại</button>';
   else A.innerHTML='<button class="btn next" id="go">Câu tiếp theo →</button>';
   const c=$('chk');if(c)c.onclick=check;
-  const r=$('clr');if(r)r.onclick=()=>{$('inp').value='';$('inp').focus()};
+  const r=$('redo');if(r)r.onclick=redo;
   const g=$('go');if(g)g.onclick=goNext;
 }
 function check(){
+  if($('inp').disabled||mustHear())return;
   const it=cur.items[idx],v=$('inp').value.trim();
   if(!v){$('inp').classList.remove('shake');void $('inp').offsetWidth;$('inp').classList.add('shake');return}
   const R=grade(it.l.t,v);
@@ -418,14 +430,14 @@ function check(){
     const d=$('dots').querySelector(`[data-i="${idx}"]`);if(d)d.classList.add('d');
     if(k>=N)setTimeout(showFin,900);
     return}
-  const chips=R.E.map((e,i)=>e.fill?`<span class="chip o">${esc(e.w.replace(/[.,!?…]+$/,''))}</span>`:R.wordOk[i]?`<span class="chip g">${esc(e.w.replace(/[.,!?…]+$/,''))}</span>`:`<span class="chip m">${e.w.replace(/[^A-Za-z0-9]/g,'').replace(/./g,'_')}</span>`).join('');
+  const chips=R.E.map((e,i)=>e.fill?`<span class="chip o">${esc(e.w.replace(/[.,!?…]+$/,''))}</span>`:R.wordOk[i]?`<span class="chip g">${esc(e.w.replace(/[.,!?…]+$/,''))}</span>`:`<span class="chip w">${esc(e.w.replace(/[.,!?…]+$/,''))}</span>`).join('');
   $('fb').className='fb bad show';
-  $('fb').innerHTML=`<h3>Em nghe đúng ${R.nOk}/${R.nAll} từ. Nghe lại nhé!</h3><div class="chips">${chips}</div>`+
+  $('fb').innerHTML=`<h3>Em nghe đúng ${R.nOk}/${R.nAll} từ. </h3><div class="alab">Câu đúng (đỏ = em nghe thiếu):</div><div class="chips">${chips}</div>`+
     (R.extra.length?`<div class="extra">Từ chưa đúng: ${R.extra.map(x=>'<s>'+esc(x)+'</s>').join(', ')}</div>`:'')+
     (it.vi?`<div class="vi">🇻🇳 ${esc(it.vi)}</div>`:'')+
-    `<div class="hint">💡 Bấm ▶ nghe lại câu (kéo thanh để nghe đoạn khó), sửa chữ trong ô rồi Kiểm tra lại.</div>`+
-    `<button class="btn alt" id="showAns" style="margin-top:10px;padding:7px 14px;font-size:.85rem">👀 Xem câu đúng</button><div class="ans" id="ans">${esc(it.l.t)}</div>`;
-  $('showAns').onclick=()=>{shown=!shown;if(shown){const P=ps(cur.key);P.sh=P.sh||{};P.sh[idx]=1;if(P.ih&&P.ih[idx])delete P.ih[idx];save()}$('ans').classList.toggle('show',shown);$('showAns').textContent=shown?'🙈 Ẩn câu đúng':'👀 Xem câu đúng';};
+    `<div class="hint">💡 Xem kỹ câu đúng rồi bấm nút 🔁: đáp án sẽ ẩn đi, em nghe lại từ đầu và gõ lại cả câu.</div>`;
+  $('inp').disabled=true;$('inp').classList.add('lock');
+  {const P=ps(cur.key);P.nl=P.nl||{};P.nl[idx]=1;save()}
   setActs('retry');
   try{$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
 }
@@ -466,7 +478,7 @@ function showFin(){
    <tr><td>✅ Hoàn thành</td><td class="gr">${N}/${N} câu</td></tr>
    <tr><td>🎯 Đúng ngay lần 1</td><td>${first} câu (${pc}%)</td></tr>
    <tr><td>🔁 Lần kiểm tra</td><td>${checks}</td></tr>
-   <tr><td>👀 Xem đáp án</td><td>${Object.keys(sh).filter(k=>+k<N).length} câu</td></tr>
+   ${Object.keys(sh).some(k=>+k<N)?`<tr><td>👀 Xem đáp án</td><td>${Object.keys(sh).filter(k=>+k<N).length} câu</td></tr>`:''}
    <tr><td>⏱ Thời gian làm</td><td>khoảng ${mins} phút</td></tr>
    <tr><td>📅 Xong lúc</td><td>${when}</td></tr>
   </table>
