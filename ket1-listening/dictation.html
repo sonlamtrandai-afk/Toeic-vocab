@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="vi" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>KET 1 · Dictation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap">
+<style>
+:root{--or:#E8730C;--or2:#C45A00;--cream:#FFF4EA;--peach:#FFE7D3;--line:#F2C9A6;--ink:#2B2B2B;--mute:#8a7f76;--bg:#fff;--ok:#1f9d55;--okbg:#e6f6ec;--bad:#d64545;--badbg:#fdecec;--fs:1}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);font-size:calc(16px * var(--fs))}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);padding:14px max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left));min-height:100vh}
+.wrap{max-width:760px;margin:0 auto}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;font-size:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;font-weight:700;letter-spacing:.12em;color:#9a8a7c;margin-bottom:12px;gap:8px}
+.top b{color:var(--or);display:flex;align-items:center;gap:6px}
+.top b:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
+.fsz{display:flex;gap:4px;align-items:center}
+.fsz button{border:2px solid var(--line);border-radius:10px;padding:3px 9px;font-weight:800;color:var(--or2);font-size:.8rem;letter-spacing:0}
+.fsz span{font-size:.75rem;color:var(--mute);min-width:38px;text-align:center;letter-spacing:0}
+.hero{background:var(--or);color:#fff;border-radius:22px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12);right:-50px;top:-80px}
+.kick{font-size:.7rem;font-weight:800;letter-spacing:.2em;opacity:.9}
+.hero h1{font-size:clamp(28px,8vw,42px);font-weight:900;line-height:1;margin-top:4px}
+.hero p{font-size:1rem;font-weight:800;margin-top:4px}
+.tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;position:relative;z-index:1}
+.tabs button{background:rgba(255,255,255,.22);color:#fff;font-weight:800;font-size:.9rem;border-radius:99px;padding:8px 16px}
+.tabs button.on{background:#fff;color:var(--or)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.parts button{border:2px solid var(--line);border-radius:14px;padding:10px 8px;text-align:left;background:#fff;min-width:0}
+.parts .k{font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--or2)}
+.parts .t{font-size:.78rem;font-weight:700;margin-top:2px;line-height:1.25}
+.parts .pg{font-size:.7rem;font-weight:800;color:var(--mute);margin-top:6px}
+.parts .pg.done{color:var(--ok)}
+.parts button.on{background:var(--or);border-color:var(--or)}
+.parts button.on .k,.parts button.on .t,.parts button.on .pg{color:#fff}
+.player{position:relative;margin-top:12px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 12px;box-shadow:0 8px 22px rgba(120,60,10,.10)}
+.prow{display:flex;align-items:center;gap:10px}
+.big{flex:none;width:48px;height:48px;border-radius:50%;background:var(--or);color:#fff;font-size:1.2rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(232,115,12,.35)}
+.pmeta{flex:1;min-width:0}
+.pttl{font-weight:800;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:8px;background:var(--peach);border-radius:99px;margin-top:6px;position:relative;cursor:pointer;touch-action:none}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--or);border-radius:99px;width:0}
+.time{font-size:.72rem;color:var(--mute);font-weight:700;margin-top:4px}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ctl button{border:2px solid var(--line);border-radius:99px;padding:5px 11px;font-weight:800;font-size:.78rem;color:var(--or2);background:#fff}
+.ctl button.on{background:var(--or);border-color:var(--or);color:#fff}
+.card{margin-top:14px;border:2px solid var(--line);border-radius:22px;padding:16px;background:var(--cream)}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cno{font-weight:900;font-size:1.15rem;color:var(--or2)}
+.cdone{font-weight:800;font-size:.8rem;color:var(--mute)}
+.prog{height:8px;background:#fff;border-radius:99px;margin-top:8px;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.ctx{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:.72rem;font-weight:800;border-radius:99px;padding:4px 10px;background:#fff;border:2px solid var(--line);color:var(--or2)}
+.tag.ex{background:var(--peach)}
+.q{font-size:.85rem;font-weight:700;color:var(--ink)}
+.who{margin-top:12px;font-weight:900;font-size:1rem}
+.who small{font-weight:700;color:var(--mute);font-size:.78rem;margin-left:6px}
+.clip{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 10px}
+.cbig{flex:none;width:46px;height:46px;border-radius:50%;background:var(--or);color:#fff;font-size:1.15rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(232,115,12,.3)}
+.cb{flex:none;border:2px solid var(--line);border-radius:99px;padding:6px 10px;font-weight:800;font-size:.8rem;color:var(--or2);background:#fff}
+.cmid{flex:1 1 140px;min-width:120px;display:flex;align-items:center;gap:8px}
+.cmid input{flex:1;min-width:60px;accent-color:var(--or);height:28px}
+.ct{flex:none;font-size:.75rem;font-weight:800;color:var(--mute);white-space:nowrap}
+.clip select{flex:none;border:2px solid var(--line);border-radius:99px;padding:5px 6px;font-family:inherit;font-weight:800;font-size:.8rem;color:var(--or2);background:#fff}
+.hints{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hn{font-size:.82rem;font-weight:800;background:#fff7d6;border:2px solid #f3dc8a;color:#7a5a00;border-radius:10px;padding:3px 9px}
+.hn small{font-weight:700;color:#a08440;margin-left:4px}
+.vi{margin-top:10px;font-size:.95rem;font-weight:700;color:var(--ink);background:#fff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.lbtn{display:flex;align-items:center;gap:8px;border-radius:99px;padding:10px 18px;font-weight:900;font-size:1rem;background:var(--or);color:#fff;box-shadow:0 4px 10px rgba(232,115,12,.3)}
+.lbtn.slow{background:#fff;color:var(--or2);border:2px solid var(--line);box-shadow:none}
+.lbtn.playing{background:var(--or2)}
+textarea{width:100%;margin-top:12px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-family:inherit;font-size:1.15rem;font-weight:700;color:var(--ink);background:#fff;resize:none;min-height:3.4em;line-height:1.4;outline:none}
+textarea:focus{border-color:var(--or)}
+textarea:disabled{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+textarea.lock:disabled{background:#f3efe9;border-color:var(--line);color:var(--mute);text-decoration:line-through}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip.w{background:var(--badbg);color:var(--bad);border:2px dashed var(--bad)}
+.alab{margin-top:10px;font-size:.8rem;font-weight:800;color:var(--mute)}
+.need{flex-basis:100%;font-size:.82rem;font-weight:800;color:var(--or2)}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border-radius:14px;padding:11px 20px;font-weight:900;font-size:1rem}
+.btn.main{background:var(--or);color:#fff;flex:1;min-width:140px}
+.btn.alt{background:#fff;border:2px solid var(--line);color:var(--or2)}
+.btn.next{background:var(--ok);color:#fff;flex:1;min-width:140px}
+.fb{margin-top:12px;border-radius:16px;padding:12px 14px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);border:2px solid #9fdcb6}
+.fb.bad{background:#fff;border:2px dashed var(--bad)}
+.fb h3{font-size:1rem;font-weight:900}
+.fb.ok h3{color:var(--ok)}
+.fb.bad h3{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border-radius:10px;padding:4px 9px;font-weight:800;font-size:1rem;border:2px solid transparent}
+.chip.g{background:var(--okbg);color:var(--ok)}
+.chip.m{background:var(--badbg);color:var(--bad);border:2px dashed var(--bad);letter-spacing:.12em}
+.chip.o{background:#f3efe9;color:var(--mute)}
+.extra{margin-top:8px;font-size:.82rem;font-weight:700;color:var(--mute)}
+.extra s{color:var(--bad)}
+.hint{margin-top:8px;font-size:.82rem;font-weight:700;color:var(--mute)}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.nav button{font-weight:800;font-size:.85rem;color:var(--or2);padding:8px 4px}
+.nav button:disabled{opacity:.35}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.dot{width:30px;height:30px;border-radius:9px;background:#fff;border:2px solid var(--line);font-size:.72rem;font-weight:800;color:var(--mute);display:flex;align-items:center;justify-content:center}
+.dot.d{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.c{border-color:var(--or);color:var(--or2);box-shadow:0 0 0 2px var(--peach)}
+.dot.c.d{color:#fff}
+.fin{display:none;text-align:center;padding:10px 4px 4px}
+.fin.show{display:block}
+.fin .em{font-size:3rem}
+.fin h2{font-weight:900;font-size:1.4rem;color:var(--ok);margin-top:4px}
+.fin p{font-weight:700;color:var(--mute);margin-top:6px}
+.fin .acts{justify-content:center}
+.sum{margin:12px auto 0;max-width:460px;background:#fff;border:3px solid var(--or);border-radius:20px;padding:14px 16px;text-align:left;box-shadow:0 8px 20px rgba(120,60,10,.12)}
+.sum .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:2px dashed var(--line);padding-bottom:10px}
+.sum .brand{font-size:.65rem;font-weight:800;letter-spacing:.14em;color:var(--or)}
+.sum .pt{font-weight:900;font-size:1.05rem;margin-top:2px}
+.sum .pt small{display:block;font-weight:700;font-size:.8rem;color:var(--mute)}
+.sum .stars{font-size:1.5rem;white-space:nowrap}
+.sum .nm{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:800;font-size:.9rem}
+.sum .nm input{flex:1;min-width:0;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-family:inherit;font-weight:800;font-size:1rem;color:var(--ink)}
+.sum table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+.sum td{padding:6px 2px;border-bottom:1px solid #f3e6da;font-weight:700}
+.sum td:last-child{text-align:right;font-weight:900}
+.sum tr:last-child td{border-bottom:0}
+.sum .gr{font-size:1.15rem;color:var(--ok)}
+.sum .hard{margin-top:8px;font-size:.8rem;font-weight:700;color:var(--mute);line-height:1.5}
+.sum .hard b{color:var(--ink)}
+.sum .ft{margin-top:10px;font-size:.72rem;font-weight:700;color:#b5a89c;text-align:center}
+.howto{margin-top:12px;font-size:.8rem;font-weight:600;color:var(--mute);line-height:1.5;background:#fff;border:2px dashed var(--line);border-radius:14px;padding:10px 12px}
+.howto b{color:var(--or2)}
+.howto summary{cursor:pointer;font-weight:800;color:var(--or2);list-style:none}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary:after{content:' ▾'}
+.howto[open] summary:after{content:' ▴'}
+.howto>div{margin-top:6px}
+.foot{text-align:center;font-size:.7rem;color:#b5a89c;font-weight:700;margin-top:24px}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.fb.ok.show{animation:pop .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .3s}
+@media (min-width:560px){.parts{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:420px){.parts .t{font-size:.72rem}.lbtn{padding:9px 14px}.btn{padding:10px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>NOV ENGLISH CLASS</b>
+    <div class="fsz"><button id="fsM" aria-label="Chữ nhỏ hơn">A−</button><span id="fsV">100%</span><button id="fsP" aria-label="Chữ to hơn">A+</button></div>
+  </div>
+  <div class="hero">
+    <div class="kick">CAMBRIDGE · LISTENING</div>
+    <h1>KET 1</h1>
+    <p>Dictation · nghe và gõ lại câu</p>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="parts" id="parts"></div>
+
+  <div class="player">
+    <div class="prow">
+      <button class="big" id="pp" aria-label="Nghe cả bài">▶</button>
+      <div class="pmeta">
+        <div class="pttl" id="pttl">Nghe cả bài</div>
+        <div class="bar" id="bar"><i id="barI"></i></div>
+        <div class="time" id="time">0:00 / 0:00</div>
+      </div>
+    </div>
+    <div class="ctl">
+      <button id="bk">⏪ 2s</button><button id="fw">2s ⏩</button><button id="st">⏮ Đầu bài</button>
+      <button data-r="0.75">0.75×</button><button data-r="1" class="on">1×</button><button data-r="1.25">1.25×</button>
+    </div>
+  </div>
+
+  <div class="card" id="card">
+    <div id="work">
+      <div class="chead"><div class="cno" id="cno">Câu 1/1</div><div class="cdone" id="cdone">0 câu đạt</div></div>
+      <div class="prog"><i id="progI"></i></div>
+      <div class="ctx" id="ctx"></div>
+      <div class="who" id="who"></div>
+      <div class="hints" id="hints"></div>
+      <div class="clip" id="clip">
+        <button class="cbig" id="cPlay" aria-label="Nghe câu">▶</button>
+        <button class="cb" id="cBk">−2s</button>
+        <div class="cmid"><input type="range" id="cSeek" min="0" max="1000" value="0" aria-label="Kéo đoạn nghe"><span class="ct" id="cTime">0.0 / 0.0</span></div>
+        <button class="cb" id="cFw">+2s</button>
+        <button class="cb" id="cRe" aria-label="Nghe lại từ đầu câu">↻</button>
+        <select id="cRate" aria-label="Tốc độ"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
+      </div>
+      <textarea id="inp" rows="2" placeholder="Gõ lại câu em nghe được…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="acts" id="acts">
+        <button class="btn main" id="chk">✓ Kiểm tra</button>
+      </div>
+      <div class="fb" id="fb"></div>
+      <div class="nav"><button id="prev">← Câu trước</button><button id="nxt">Câu sau →</button></div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="fin" id="fin">
+      <div class="em">🏆</div>
+      <h2>Giỏi quá! Xong cả Part rồi!</h2>
+      <p>Chụp màn hình bảng này gửi thầy cô nhé 📸</p>
+      <div class="sum" id="sum"></div>
+      <div class="acts"><button class="btn alt" id="again">↻ Làm lại Part này</button><button class="btn main" id="goNext">Part tiếp theo →</button></div>
+    </div>
+  </div>
+
+  <details class="howto"><summary>📖 Cách làm</summary>
+    <div>▶ nghe câu · <b>Kiểm tra</b> (Enter) · sai thì xem câu đúng, rồi nghe lại từ đầu và gõ lại.<br>
+    <b style="color:var(--ok)">Xanh</b> = đúng · <b style="color:var(--bad)">đỏ</b> = nghe thiếu · <b style="color:#7a5a00">💡</b> = gợi ý tên, -ed. Không cần viết hoa, dấu câu.</div>
+  </details>
+  <div class="foot">novenglishclass.com · KET 1 Listening</div>
+</div>
+<audio id="au" preload="auto"></audio>
+<script>
+const VI={"1_1":["Xin lỗi, anh cho tôi hỏi mấy giờ rồi?","Vâng, 9 giờ rồi.","Cảm ơn anh.","Không có gì.","Anh có hộ chiếu đây rồi.","Còn vé thì ở trong túi em.","Còn máy ảnh thì sao?","Ôi không! Em để quên ở nhà rồi.","Mà em rất muốn chụp vài tấm ảnh đi chơi.","Nhanh lên! Mình trễ mất.","Mấy giờ tàu chạy?","6 giờ 15.","Mười phút nữa mình phải đi rồi.","Em gần xong rồi.","Cô chỉ giúp tôi đường tới phòng 22 được không?","À, anh cứ đi thẳng lối này","và đó là cánh cửa thứ hai bên phải.","Tôi có phải đi qua sảnh chính không?","Không, đó là cánh cửa bên phải,","ngay trước khi anh tới sảnh chính.","Người đàn ông nào muốn gặp tôi?","Người ở đằng kia, đang đội mũ.","Người đeo kính à?","Không, không phải ông ấy. Người còn lại.","Ôi, hôm nay xe cộ kinh khủng quá.","Ừ, tôi đi xe buýt mất 40 phút.","Tôi lái xe mà mất cả tiếng!","Một tiếng! Chắc đi xe đạp còn nhanh hơn."],"1_2":["Kể tôi nghe về gia đình bạn đi, Paul.","Bạn biết Sally, chị mình, làm nhà văn, đúng không?","Biết. Bạn chỉ có một người chị thôi à?","Ừ. Nhưng mình có hai anh em trai.","David lớn hơn mình, còn Bill nhỏ hơn.","Bill bao nhiêu tuổi?","Nó 19 tuổi.","Hiện giờ nó đang học tiếng Pháp ở Paris.","Nghe hay đấy.","Còn David? Anh ấy làm nghề gì?","À, anh ấy là giáo viên, giống mẹ mình ngày trước.","Nhưng mẹ mình nghỉ làm từ năm ngoái rồi.","Còn bố bạn thì sao?","À, bố mình là bác sĩ ở bệnh viện địa phương.","Đúng rồi. Tôi có gặp bác ở đó.","Mẹ mình nói bố làm việc vất vả quá.","Mẹ muốn bố nghỉ.","Mẹ muốn về sống ở một nông trại dưới quê, gần David.","Ừm, bạn cũng là bác sĩ hả Paul?","Mình đâu có đủ giỏi!","Mình làm ở ngân hàng,","cái ngân hàng ở phố High, cạnh tiệm sách.","Thế à? Chị tôi cũng vậy!"],"1_3":["Mary, cuối tuần em muốn làm gì,","khi Carlos tới?","Eric à, sáng thứ Bảy em phải đi mua sắm.","Cậu ấy ghét mua sắm lắm.","Nhưng bọn anh có thể đi bảo tàng","rồi gặp em ăn trưa.","Được. Buổi chiều mình làm gì?","Có một trận bóng đá hay lắm.","Carlos sẽ thích đó.","OK. Buổi tối anh muốn ăn ở nhà không?","Đi nhà hàng thì sao?","Mấy tháng rồi mình chưa tới nhà hàng Ý đó.","Hoặc mình thử nhà hàng Trung Quốc mới mở kia.","OK. Vậy đi. Còn Chủ nhật thì sao?","Nếu Chủ nhật mình dậy sớm,","mình có thể lái xe đi dạo miền quê.","Ừ, rồi mình ăn trưa ở một quán pub nào đó.","Ừ, quán gần sông đẹp đó.","Ăn trưa xong mình đi xem phim nhé?","Không được. Tàu của cậu ấy lúc 4 giờ","và anh phải đưa cậu ấy ra ga."],"1_4":["A lô. 785 3126 nghe.","A lô. Cho em nói chuyện với Martin được không ạ?","Tiếc là cậu ấy vừa ra ngoài.","Em có muốn nhắn gì không?","Dạ có. Em tên là Elaine.","Tên đó đánh vần thế nào?","(đánh vần tên)","Rồi, Elaine. Em nhắn gì nào?","Nhắn Martin là bữa tiệc tối nay ở khách sạn Grand.","Em sẽ gặp anh ấy ở đó.","Cậu ấy có biết địa chỉ không?","Dạ có. Ai cũng biết khách sạn Grand mà.","OK. Anh sẽ nhắn.","Và nhắn là em sẽ cố tới lúc 8 rưỡi.","Nhưng có thể em sẽ trễ một chút.","Ồ, chắc cậu ấy không ngại đợi đâu.","Anh sẽ nhắn là 8 giờ 30.","Còn gì nữa không?","À có, nhắn anh ấy dẫn theo một người bạn.","Bạn hả? Hay quá, có thể là anh đó.","Ừm… và nhờ anh ấy gọi cho em nếu không tới được.","Cậu ấy có số điện thoại của em chưa?","Số em là 724 5936.","Rồi, anh ghi lại rồi.","Cảm ơn anh nhiều. Tạm biệt.","Tạm biệt."],"1_5":["Xin chào. Đây là công ty du lịch South Seas.","Rất tiếc, hiện không có ai trả lời quý khách được.","Công ty South Seas đã dời sang khu khác trong thị trấn.","Chúng tôi cũng có số điện thoại mới.","Vui lòng gọi số 847 2296.","Địa chỉ mới là số 98 đường Warnock,","đánh vần là W-A-R-N-O-C-K.","Rất dễ tìm, ngay gần công viên,","ở cuối đường, đối diện ngân hàng.","Văn phòng mới sẽ mở cửa hoạt động vào ngày 21 tháng 5.","Hẹn sớm gặp quý khách ở địa chỉ mới.","Chúng tôi có nhiều kỳ nghỉ thú vị với giá đặc biệt.","Và chúng tôi có quà cho bất kỳ ai","chi từ 350 bảng trở lên cho một kỳ nghỉ.","Nếu kỳ nghỉ của quý khách giá 350 bảng,","chúng tôi tặng hoàn toàn miễn phí một túi du lịch.","Chiếc túi đẹp này đựng được mọi thứ quý khách cần khi đi máy bay.","Và quý khách có thể nhận miễn phí.","Cảm ơn quý khách đã gọi cho công ty du lịch South Seas."],"2_1":["Cuộc họp có đông người không?","Khoảng 30 người.","Vậy là không nhiều.","Ừ, nhưng đông hơn lần trước.","Cháu chào cô Brown. John có nhà không ạ?","Không, nó đang đạp xe ở ngoài rồi.","Ồ. Tối nay bạn ấy đi bơi được không ạ?","Tiếc quá Paul, tối nay nó có trận bóng đá.","Cháu có cao bằng chị cháu không, Ben?","Dạ không, chị vẫn cao hơn cháu.","Còn em trai cháu thì sao?","Ồ, cháu cao hơn nó nhiều!","Em muốn mua quà cho Diana.","Mua túi xách thì sao?","Ừ, cái này đẹp nè. Nó nhỏ và tròn.","Anh nghĩ cô ấy thích túi vuông hơn.","Không, cái này đẹp hơn. Em lấy cái tròn.","Chị cần gì ạ?","Cho tôi một cân Anh táo.","Chị muốn loại 30 xu,","35 xu hay 40 xu?","Cho tôi loại 30 xu.","A lô?","A lô, Ray hả? Helen đây. Về tối nay…","À, ừ. Phim bắt đầu lúc 8 giờ 15.","OK. Vậy mình gặp bạn ngoài rạp","lúc, ừm, khoảng 8 giờ kém 5.","Được, gặp lúc đó nhé."],"2_2":["Michael, mình phải sơn lại vài phòng trong khách sạn.","Ừ, Liz. Mình chọn sơn màu gì?","Em nghĩ phòng ăn nên màu trắng.","Ừ. Phòng ăn màu trắng là hợp nhất.","Nhưng phòng xem ti vi thì anh muốn màu tươi hơn.","Màu đỏ thì sao?","Hừm. Em nghĩ phòng đó cũng nên màu trắng.","Không, phòng ti vi chọn màu nào thú vị hơn đi.","Em thích màu vàng không?","Có, vàng nhạt thì được.","Còn các phòng ngủ ở tầng một thì sao?","Rèm cửa màu xanh lá đậm,","nên anh nghĩ tường nên màu xanh lá nhạt.","OK. Phòng ngủ tầng hai cũng sơn màu đó luôn nhé?","Không, màu khác đi.","Có thể là xám, hay xanh dương đẹp hơn?","Được. Tầng hai màu xanh dương nhạt cho đẹp.","Còn văn phòng? Màu đỏ nhé?","Ôi không! Phòng đó phải màu xám.","Anh có thể sơn đỏ trong bếp.","Được! Ít ra cũng có một phòng màu anh thích!"],"2_3":["368879 nghe.","Jane hả? Sarah đây.","Bạn còn đang tìm việc không?","Còn, thật ra mình vẫn đang tìm.","Sếp mình, là trưởng phòng kinh doanh,","đang cần một thư ký mới.","Ồ, kể mình nghe về công việc đó đi.","Jane à, đó là việc toàn thời gian, năm ngày một tuần.","Buổi sáng mấy giờ bắt đầu làm?","Lúc 9 giờ.","Bạn có thể đi chuyến tàu 8 giờ 30 với mình.","OK, còn lương thì sao?","Chỗ làm trước mình được 180 bảng một tuần.","Ồ, ở đây bạn kiếm được nhiều hơn.","Sáu bảng một giờ,","vậy là khoảng 210 bảng một tuần.","Buổi trưa bạn ăn uống sao, Sarah?","Bạn có mang bánh mì kẹp theo không?","Không, tụi mình ra một quán cà phê nhỏ gần công viên.","Thế bạn được nghỉ phép mấy tuần?","Mình được bốn tuần, vài người được năm tuần,","nhưng khi mới vào thì bạn chỉ được ba tuần thôi, Jane.","Ừ, mình hiểu rồi.","Ừm, mình gọi cho trưởng phòng kinh doanh nhé?","Ừ, sao lại không? Ông ấy tên là Fawcett.","Gì cơ?","Fawcett. F-A-W-C-E-T-T.","Cảm ơn bạn nhiều nhé.","Chúc may mắn. Tạm biệt Jane.","Tạm biệt."],"2_4":["Chào buổi sáng. Trường Ngôn ngữ Quốc tế xin nghe.","Tôi giúp gì được cho bạn?","Dạ, em muốn hỏi vài thông tin về trường.","Được chứ. Bạn muốn biết điều gì?","Đầu tiên, khóa tiếp theo bắt đầu ngày nào ạ?","Các khóa luôn bắt đầu vào thứ Hai đầu tiên mỗi tháng.","Để tôi xem, khóa tiếp theo bắt đầu ngày 3 tháng 1.","Vậy là tuần sau rồi.","Vâng, đúng rồi.","Lớp học bắt đầu lúc mấy giờ ạ?","Lớp bắt đầu lúc 9 giờ 15","nên bạn nên tới sớm một chút,","khoảng 9 giờ.","Em chưa có địa chỉ ạ.","Anh cho em xin được không?","Vâng, trường ở số 57 đường London.","Chờ em một chút. Em có bản đồ thị trấn đây.","Anh chỉ giúp em đường London ở đâu được không?","Được, đó là một con đường dài và trường khá gần nhà ga.","OK. Em sẽ tìm trên bản đồ.","Cảm ơn anh nhiều vì đã giúp em.","Không có gì."],"2_5":["Chào buổi sáng và chào mừng tới Scotland.","Hy vọng quý vị đi đường thuận lợi","và sáng nay không quá mệt.","Tôi là Jim, tôi ở đây để giúp quý vị.","Tôi muốn nói vài điều có thể có ích cho quý vị.","Đầu tiên là ngân hàng.","Ngân hàng mở cửa từ 9 giờ 30 sáng","tới 4 giờ chiều.","Tức là từ 9 giờ 30 tới 4 giờ.","Ngân hàng mở mỗi ngày trừ Chủ nhật.","Nhưng Chủ nhật quý vị có thể đổi tiền ở khách sạn.","Tiếp theo là xe buýt.","Quý vị có thể đi xe buýt từ khách sạn vào trung tâm.","Đó là xe số 21.","Cứ 15 phút có một chuyến","nên quý vị không phải đợi lâu.","Trạm xe buýt ở ngay ngoài khách sạn.","Vé vào trung tâm giá 60 xu.","Cuối cùng, tối nay có một bữa tiệc cho quý vị ở nhà hàng.","Hy vọng gặp tất cả quý vị ở đó. Xin cảm ơn."],"3_1":["Xin lỗi, anh cho tôi hỏi mấy giờ rồi?","Vâng, 9 giờ rồi.","Cảm ơn anh.","Không có gì.","Xin lỗi. Tôi muốn đi Liverpool vào thứ Sáu.","Anh có thể đi xe buýt hoặc tàu hỏa.","Tàu có đắt không?","Có, xe buýt rẻ hơn nhiều. Chỉ 20 bảng thôi.","Được, vậy hợp với tôi hơn.","Cho tôi một vé nhé?","Vâng, có ngay.","Đó là hóa đơn tiền điện à?","Không, hóa đơn tiền nước.","Có nhiều tiền lắm không?","Không tệ như lần trước.","Ồ, tốt quá.","Bãi biển này đẹp quá.","Ngày mai mình lại tới nhé?","Mình không phải đi mua sắm à?","Mình có thể đi buổi sáng,","rồi buổi chiều tới đây.","OK. Mình rủ Joe với Linda đi cùng luôn.","Sao anh biết về vụ cháy?","Đâu có trên thời sự ti vi.","Ừ. Trên báo cũng không có.","Sandra gọi điện kể cho tôi.","À, ra vậy.","Sáng nay có ai gọi cho tôi không?","Có, ông Thompson gọi về chuyện cái máy tính.","Ồ, lúc đó là mấy giờ?","Khoảng 9 giờ 30.","Anh gọi lại cho ông ấy lúc 2 giờ chiều nay được không?","Được, OK."],"3_2":["Chào Julie. Căn hộ mới của bạn đẹp thật.","Cảm ơn Jim. Gặp được hết bạn bè ở đây thật vui.","Ừ, phòng khách đông nghịt người luôn.","À, Kevin hỏi bạn có nước cam không?","Có, mình có.","Ai cũng đói hoặc khát hết nhỉ?","Tất nhiên, tiệc mà!","Bạn muốn mình phụ không?","Ồ, có, nhờ bạn nhé.","Bạn làm giúp một cái bánh mì kẹp cho Barbara nhé?","Cô ấy muốn kẹp gì trong đó?","Cô ấy muốn phô mai, còn Paul muốn một cây kem.","Được. Mình làm bánh rồi lấy kem cho cậu ấy.","Diana muốn gì?","Cô ấy không đói.","Cô ấy chỉ muốn một ly sữa.","Còn mấy khách khác? Họ có muốn gì không?","Mình nghĩ là không.","À, còn bạn thì sao, Jim? Bạn muốn gì?","Mình lấy một chai coca trong tủ lạnh thôi.","Bạn uống không, Julie?","Không, cảm ơn.","Làm ngần này việc xong, mình cần một tách trà!"],"3_3":["Xin chào.","Chào buổi sáng. Tôi giúp gì được cho anh?","Tuần tới tôi phải đi Argentina,","nên tôi muốn hỏi thông tin về chuyến bay tới Buenos Aires.","OK. Có các chuyến bay thẳng","vào thứ Hai, thứ Tư và thứ Sáu.","Mấy giờ máy bay cất cánh?","2 giờ chiều cả ba ngày.","OK. Thứ Tư hợp với tôi nhất.","Tôi ra sân bay bằng cách nào?","Có xe buýt không?","Có. Anh phải làm thủ tục ở sân bay lúc 12 giờ,","nên anh có thể đi chuyến xe khách 10 giờ","từ bến xe ở phố Mill.","Ở phố Mill, OK.","Xe khách chạy mất bao lâu?","Khoảng một tiếng rưỡi.","Vé một chiều tới Buenos Aires bao nhiêu?","Vé một chiều tới Buenos Aires là 300 bảng,","nhưng nếu anh có thẻ sinh viên","thì được giảm 20 phần trăm.","Có, tôi có thẻ sinh viên. Đây ạ.","OK, vậy vé máy bay là 240 bảng.","Được. Còn tiền xe khách?","13 bảng 50.","OK. Cho tôi đặt vé."],"3_4":["Xin lỗi! Bạn là bạn của Toni đúng không?","Ừ. Sao vậy?","Anh ấy bị tai nạn. Mình là em gái anh ấy.","Anh ấy muốn các bạn ở trường tới bệnh viện thăm.","Trời ơi. Tệ quá. Cậu ấy có sao không?","Anh ấy ngã xe đạp và bị đau chân.","Nhưng không nặng lắm.","Cậu ấy nằm bệnh viện nào?","Bệnh viện Thành phố. Gần trường đại học.","Bạn biết chỗ đó đúng không?","Biết. Ôi, tội Toni quá.","Phòng của anh ấy là G8.","OK. Phòng đó có dễ tìm không?","Dễ. Ở tầng ba, gần thang máy.","Khi nào tụi mình thăm được?","Giờ thăm là từ 4 giờ tới 7 giờ, mỗi ngày.","Vậy hôm nay tan học mình sẽ đi.","Cậu ấy có cần gì không?","Mình nghĩ có gì đó để đọc thì hay,","có thể là vài cuốn tạp chí.","OK. Mình sẽ mang cho cậu ấy vài cuốn."],"3_5":["Cuối tuần này, sao không ghé Park Farm,","ở ngôi làng Newhampton xinh đẹp,","cho một ngày ở miền quê","mà cả nhà đều sẽ thích!","Hãy tới xem các con vật nông trại,","đi dạo qua những cánh đồng","và dẫn các bé tới sở thú mini.","Sau đó, quý khách có thể dạo quanh tiệm quà lưu niệm","hoặc ăn nhẹ, uống nước","ở phòng trà Mèo Đen.","Từ phòng trà, quý khách có thể nhìn các con chơi bên ngoài.","Park Farm mở cửa mỗi ngày","từ 10 rưỡi sáng","tới 5 giờ chiều.","Vé người lớn giá 6 bảng","và trẻ từ 3 tới 16 tuổi trả 4 bảng.","Nhưng quý khách có thể tiết kiệm với vé gia đình","giá 17 bảng.","Chó không được phép vào nông trại","nên vui lòng để chó ở nhà!","Để tới Park Farm, hãy đi theo biển chỉ dẫn trong làng.","Nông trại ở rất gần sông.","Mong sớm gặp quý khách ở Park Farm!"],"4_1":["Cuộc họp có đông người không?","Khoảng 30 người.","Vậy là không nhiều.","Ừ, nhưng đông hơn lần trước.","A lô.","A lô Mary, Tom đây.","Bạn tới tiệc sinh nhật mình nhé?","Mình thích lắm. Sinh nhật bạn vào thứ Tư đúng không?","Đúng rồi. Nhưng mình tổ chức tiệc vào thứ Năm.","Ở nhà mình.","Nghe tuyệt quá. Cảm ơn bạn.","Kính của em có ở cạnh điện thoại không?","Không. Em để nó ở đâu?","Lúc gọi cho Alice em còn đeo mà.","Đây rồi, ở dưới sàn.","Đôi giày trắng này có giảm giá không?","Có. Tuần này rẻ hơn 10 bảng.","Vậy là 15 bảng 60 à?","Đúng rồi.","OK. Tôi lấy đôi này.","Chiều nay bạn muốn chơi quần vợt không?","Mình nghĩ không chơi được đâu. Trời sắp mưa.","Nhưng giờ trời đang nắng lắm mà.","Ừ, mình biết, nhưng lát nữa sẽ đổi.","Tiếc quá!","Xin lỗi. Có tàu đi London lúc 4 giờ không ạ?","Không, nhưng có chuyến 4 giờ kém 15, thưa bà.","Ừm, vậy sớm quá.","Chuyến sau đó là mấy giờ?","5 giờ 10.","Được, tôi đi kịp chuyến đó."],"4_2":["Paul, vì Giáng sinh mình tới thăm gia đình bạn,","mình muốn mang ít quà cho mọi người. Bạn gợi ý gì không?","Ồ, ý hay đó.","Bắt đầu với mấy anh em trai của mình nhé.","Kevin thích đọc sách, nên mua cho cậu ấy một cuốn sách,","còn Jon rất thích thể thao,","nên cái gì đó về bóng đá có thể…","Áo bóng đá thì sao?","Được. Rồi tới Ann.","Cô ấy rất mê kịch,","nên bạn có thể mua vé xem một buổi diễn cho cô ấy.","Được. Còn bố mẹ bạn thì sao?","Hai bác thích gì?","Mẹ mình thích nhạc cổ điển,","còn bố mình chỉ thích xem ti vi.","Vậy mình mua cho bác gái băng nhạc và bác trai băng video.","Băng nhạc là ý hay.","Băng video thì mình không chắc.","Vậy cà vạt thì sao?","Ồ được, bố mình sẽ thích.","Tốt. Giờ chỉ còn bạn thôi, Paul.","Bạn muốn quà Giáng sinh là gì?","Mình muốn hôm nào đó đi ăn tối ở ngoài.","OK, chuyện đó thì được!"],"4_3":["Xin chào, West College xin nghe.","Bạn muốn gặp phòng nào?","Cho em gặp thư viện ạ.","Thư viện đóng cửa tới thứ Năm. Tôi giúp gì được không?","Dạ, em là Carlos Sanchez","và em muốn hỏi vài thông tin.","Em là học sinh trường Central","và em muốn đăng ký thư viện.","Bạn có thẻ học sinh của trường không?","Dạ không.","À. Vậy thì bạn phải mang theo thư của giáo viên.","Và hai tấm ảnh.","OK. Đăng ký tốn bao nhiêu ạ?","Thường là 3.000 peseta (tiền cũ của Tây Ban Nha),","nhưng học sinh chỉ mất 1.500.","Hay quá. Em mượn sách về được không?","Được. Bạn được bốn phiếu mượn","và được giữ sách ba tuần.","Dạ. Thư viện thường mở cửa khi nào?","Từ 11 giờ trưa tới 8 giờ 30 tối ngày thường,","và từ 10 giờ 30 tới 2 giờ 30 vào thứ Bảy.","OK. Cho em xin địa chỉ thư viện ạ?","Ở phố Murdoch.","Tôi đánh vần cho bạn nhé?","À, dạ.","OK, là M-U-R-D-O-C-H.","Dạ. Em ghi rồi.","Cảm ơn cô và tạm biệt.","Tạm biệt."],"4_4":["Chào buổi sáng. Gara Jackson xin nghe. Tôi giúp gì được ạ?","Vâng. Xe tôi đang bị trục trặc.","Anh tới xem giúp được không?","Cho tôi xin tên cô ạ?","Vâng, tôi là Mary Wilson.","Xe bị gì vậy ạ?","Bị phanh.","Sáng nay lúc tôi lái xe đi làm,","phanh ăn không tốt lắm.","Ôi. Cô đừng lo. Chúng tôi sẽ tới sửa.","Cảm ơn anh.","Cô cho tôi địa chỉ nhé?","Tôi đang ở văn phòng.","Số 31 đường Hill.","Xe đậu ngoài văn phòng.","Cho tôi xin luôn số điện thoại văn phòng nhé?","Vâng, 350519.","Sáng nay anh tới được không?","Tiếc là không được. Chúng tôi rất bận tới giờ trưa.","Việc này rất quan trọng. Tối nay tôi rất cần xe.","Sớm nhất khi nào anh tới được?","Chúng tôi có thể tới lúc, khoảng 2 giờ chiều.","OK, cảm ơn anh.","Xe loại gì vậy cô?","Xe Toyota màu đỏ.","OK. Hẹn gặp cô chiều nay.","Tuyệt. Cảm ơn anh. Tạm biệt."],"4_5":["Và bây giờ, trong phần này của chương trình","chúng tôi giúp mọi người liên lạc lại với bạn học cũ.","Vậy nếu bạn nhớ ai trong những người này","và muốn gặp lại họ, hãy nghe thật kỹ.","Người đầu tiên sáng nay là Janet Craig.","Đánh vần là C-R-A-I-G","và một lát nữa tôi sẽ cho bạn số điện thoại của cô ấy.","Janet nói cô ấy học trường Green Park ở Nam London","suốt sáu năm vui vẻ,","và cô ấy muốn gặp lại tất cả bạn cũ.","Cô ấy vào trường năm 1984","và cô ấy rất tiếc khi rời trường","để đi làm vào năm 1990.","Vậy nếu bạn học ở trường Green Park trong khoảng thời gian đó,","thì hãy gọi cho Janet.","Cô ấy đang chờ tin bạn","và số của cô ấy là 587 634,","là 587 634.","Chắc chắn hai bạn sẽ có rất nhiều chuyện để nói!"]};
+const DATA=[{"key":"1_1","test":1,"part":1,"title":"Short conversations","blocks":[{"label":"Example","q":"What time is it?","lines":[{"who":"Woman","t":"Excuse me, can you tell me the time?","s":13.5,"e":16.48,"ps":0,"pe":0},{"who":"Man","t":"Yes, it's nine o'clock.","s":16.72,"e":19.02,"ps":0,"pe":0},{"who":"Woman","t":"Thank you.","s":19.36,"e":19.99,"ps":0,"pe":0},{"who":"Man","t":"You're welcome.","s":20.13,"e":20.86,"ps":0,"pe":0}]},{"label":"Question 1","q":"What have they forgotten?","lines":[{"who":"Man","t":"I've got the passports here.","s":49.89,"e":51.68,"ps":0,"pe":0},{"who":"Woman","t":"And the tickets are in my bag.","s":52.74,"e":54.76,"ps":0,"pe":0},{"who":"Man","t":"What about the camera?","s":55.38,"e":56.63,"ps":0,"pe":0},{"who":"Woman","t":"Oh no! I've left it at home.","s":56.97,"e":59.94,"ps":0,"pe":0},{"who":"Woman","t":"And I really wanted to take some holiday photos.","s":60.31,"e":63.09,"ps":0,"pe":0,"c":1}]},{"label":"Question 2","q":"What time does the train go?","lines":[{"who":"Man","t":"Hurry up! We'll be late.","s":100.63,"e":102.84,"ps":0,"pe":0},{"who":"Woman","t":"What time does the train go?","s":102.94,"e":104.97,"ps":0,"pe":0},{"who":"Man","t":"At six fifteen.","s":105.03,"e":106.47,"ps":0,"pe":0},{"who":"Man","t":"We've got to leave in ten minutes.","s":106.55,"e":108.25,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"I'm nearly ready.","s":108.25,"e":110.0,"ps":0,"pe":0}]},{"label":"Question 3","q":"Where is Room 22?","lines":[{"who":"Man","t":"Can you tell me the way to Room 22?","s":144.98,"e":147.41,"ps":0,"pe":0},{"who":"Woman","t":"Well, go straight down here","s":149.22,"e":152.04,"ps":0,"pe":0},{"who":"Woman","t":"and it's the second door on the right.","s":152.19,"e":154.48,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Do I have to go through the main hall?","s":155.06,"e":156.85,"ps":0,"pe":0},{"who":"Woman","t":"No, it's the door on the right,","s":157.3,"e":159.75,"ps":0,"pe":0},{"who":"Woman","t":"just before you get to the main hall.","s":159.78,"e":161.9,"ps":0,"pe":0,"c":1}]},{"label":"Question 4","q":"Which man wants to see him?","lines":[{"who":"Man","t":"Which man wants to see me?","s":203.46,"e":205.02,"ps":0,"pe":0},{"who":"Woman","t":"The one over there, wearing a hat.","s":205.57,"e":207.94,"ps":0,"pe":0},{"who":"Man","t":"The one with the glasses?","s":208.25,"e":209.41,"ps":0,"pe":0},{"who":"Woman","t":"No, not him. The other one.","s":209.5,"e":211.66,"ps":0,"pe":0}]},{"label":"Question 5","q":"How did the woman get to work?","lines":[{"who":"Woman","t":"Oh, the traffic's terrible today.","s":244.06,"e":246.69,"ps":0,"pe":0},{"who":"Man","t":"Yes, it took me forty minutes by bus.","s":246.89,"e":249.76,"ps":0,"pe":0},{"who":"Woman","t":"Well, I drove and it took me an hour!","s":249.76,"e":252.18,"ps":0,"pe":0},{"who":"Man","t":"An hour! It's probably quicker by bicycle.","s":252.25,"e":255.52,"ps":0,"pe":0}]}]},{"key":"1_2","test":1,"part":2,"title":"Paul's family","blocks":[{"label":"Questions 6–10","q":"What does each person do?","lines":[{"who":"Woman","t":"Tell me about your family, Paul.","s":35.19,"e":36.97,"ps":0,"pe":0},{"who":"Paul","t":"Well, you know Sally, my sister, the writer, don't you?","s":37.53,"e":40.92,"ps":0,"pe":0},{"who":"Woman","t":"Yes. Is she your only sister?","s":41.13,"e":43.73,"ps":0,"pe":0},{"who":"Paul","t":"She is. But I've got two brothers.","s":43.78,"e":46.28,"ps":0,"pe":0},{"who":"Paul","t":"David's older than me, and Bill's younger.","s":46.48,"e":49.13,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"How old is Bill?","s":49.43,"e":50.42,"ps":0,"pe":0},{"who":"Paul","t":"He's nineteen.","s":50.47,"e":51.38,"ps":0,"pe":0},{"who":"Paul","t":"He's studying French in Paris at the moment.","s":51.56,"e":53.87,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"That sounds interesting.","s":53.97,"e":55.39,"ps":0,"pe":0},{"who":"Woman","t":"And David? What does he do?","s":56.06,"e":57.81,"ps":0,"pe":0,"c":1},{"who":"Paul","t":"Oh, he's a teacher, the same as my mother was.","s":58.0,"e":60.89,"ps":0,"pe":0},{"who":"Paul","t":"But she finished working last year.","s":60.97,"e":63.02,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"And what about your father?","s":63.31,"e":64.51,"ps":0,"pe":0},{"who":"Paul","t":"Oh, he's a doctor at the local hospital.","s":64.66,"e":66.56,"ps":0,"pe":0},{"who":"Woman","t":"Of course. I've seen him there.","s":66.56,"e":68.94,"ps":0,"pe":0},{"who":"Paul","t":"My mother says he works too hard.","s":69.25,"e":71.25,"ps":0,"pe":0},{"who":"Paul","t":"She wants him to stop.","s":71.51,"e":72.83,"ps":0,"pe":0,"c":1},{"who":"Paul","t":"She wants to go and live on a farm in the country, near David.","s":73.07,"e":76.44,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"Um, are you a doctor too, Paul?","s":77.23,"e":79.44,"ps":0,"pe":0},{"who":"Paul","t":"I'm not clever enough!","s":79.44,"e":81.18,"ps":0,"pe":0},{"who":"Paul","t":"I work in a bank,","s":81.57,"e":82.71,"ps":0,"pe":0,"c":1},{"who":"Paul","t":"the one in the High Street, next to the bookshop.","s":83.01,"e":85.19,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"Do you? So does my sister!","s":85.3,"e":87.47,"ps":0,"pe":0}]}]},{"key":"1_3","test":1,"part":3,"title":"The weekend","blocks":[{"label":"Questions 11–15","q":"Carlos is coming to visit Eric and Mary.","lines":[{"who":"Eric","t":"Mary, what do you want to do at the weekend,","s":58.95,"e":61.68,"ps":0,"pe":0},{"who":"Eric","t":"when Carlos comes?","s":61.86,"e":63.04,"ps":0,"pe":0,"c":1},{"who":"Mary","t":"Well, Eric, I must go shopping on Saturday morning.","s":63.95,"e":67.27,"ps":0,"pe":0},{"who":"Eric","t":"He hates shopping.","s":67.48,"e":68.83,"ps":0,"pe":0},{"who":"Eric","t":"But we could go to the museum","s":69.46,"e":71.22,"ps":0,"pe":0,"c":1},{"who":"Eric","t":"and then meet you for lunch.","s":71.37,"e":72.88,"ps":0,"pe":0,"c":1},{"who":"Mary","t":"Fine. What shall we do in the afternoon?","s":73.67,"e":76.89,"ps":0,"pe":0},{"who":"Eric","t":"There's a good football match on.","s":77.21,"e":78.95,"ps":0,"pe":0},{"who":"Eric","t":"Carlos'll like that.","s":79.18,"e":80.27,"ps":0,"pe":0,"c":1},{"who":"Mary","t":"OK. Do you want to eat at home in the evening?","s":80.98,"e":84.4,"ps":0,"pe":0},{"who":"Eric","t":"What about going to a restaurant?","s":85.03,"e":86.91,"ps":0,"pe":0},{"who":"Eric","t":"We haven't been to that Italian one for months.","s":87.58,"e":90.18,"ps":0,"pe":0,"c":1},{"who":"Mary","t":"Or we could try that new Chinese one.","s":90.88,"e":93.25,"ps":0,"pe":0},{"who":"Eric","t":"OK. Let's do that. Now, what about Sunday?","s":93.66,"e":98.38,"ps":0,"pe":0},{"who":"Mary","t":"If we get up early on Sunday,","s":99.5,"e":101.17,"ps":0,"pe":0},{"who":"Mary","t":"we could go for a drive in the countryside.","s":102.04,"e":104.11,"ps":0,"pe":0,"c":1},{"who":"Eric","t":"Yes, and we could have lunch in a pub somewhere.","s":104.4,"e":107.94,"ps":0,"pe":0},{"who":"Mary","t":"Yes, the one near the river's nice.","s":108.82,"e":111.74,"ps":0,"pe":0},{"who":"Mary","t":"Shall we go to the cinema after lunch?","s":113.1,"e":115.27,"ps":0,"pe":0,"c":1},{"who":"Eric","t":"We can't. His train's at four o'clock","s":115.51,"e":118.16,"ps":0,"pe":0},{"who":"Eric","t":"and I'll have to take him back to the station.","s":118.48,"e":120.53,"ps":0,"pe":0,"c":1}]}]},{"key":"1_4","test":1,"part":4,"title":"A message for Martin","blocks":[{"label":"Questions 16–20","q":"A girl wants to speak to Martin.","lines":[{"who":"Man","t":"Hello. 785 3126.","s":46.34,"e":49.57,"ps":0,"pe":0},{"who":"Elaine","t":"Hello. Could I speak to Martin please?","s":49.95,"e":52.69,"ps":0,"pe":0},{"who":"Man","t":"I'm afraid he's out at the moment.","s":52.76,"e":54.46,"ps":0,"pe":0},{"who":"Man","t":"Can I take a message for him?","s":54.75,"e":56.18,"ps":0,"pe":0,"c":1},{"who":"Elaine","t":"Yes, please. My name's Elaine.","s":56.35,"e":58.97,"ps":0,"pe":0},{"who":"Man","t":"How do you spell that?","s":59.25,"e":60.35,"ps":0,"pe":0},{"who":"Elaine","t":"E-L-A-I-N-E.","s":60.83,"e":65.01,"ps":0,"pe":0},{"who":"Man","t":"Right, Elaine. And what's the message?","s":65.83,"e":69.99,"ps":0,"pe":0},{"who":"Elaine","t":"Tell Martin that the party tonight is at the Grand Hotel.","s":70.65,"e":74.97,"ps":0,"pe":0},{"who":"Elaine","t":"I'll meet him there.","s":75.29,"e":76.63,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Does he know the address?","s":76.98,"e":78.21,"ps":0,"pe":0},{"who":"Elaine","t":"Oh yes. Everyone knows the Grand Hotel.","s":78.37,"e":81.7,"ps":0,"pe":0},{"who":"Man","t":"OK. I'll tell him.","s":81.85,"e":83.11,"ps":0,"pe":0},{"who":"Elaine","t":"And tell him I'll try to be there at half past eight.","s":83.75,"e":87.41,"ps":0,"pe":0},{"who":"Elaine","t":"But I may be a bit late.","s":87.66,"e":89.45,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Oh, I'm sure he won't mind waiting.","s":89.45,"e":91.56,"ps":0,"pe":0},{"who":"Man","t":"I'll tell him eight thirty.","s":91.98,"e":93.48,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Is there anything else?","s":94.01,"e":95.09,"ps":0,"pe":0,"c":1},{"who":"Elaine","t":"Oh, yes, ask him to bring a friend.","s":95.57,"e":98.86,"ps":0,"pe":0},{"who":"Man","t":"A friend? Oh good, that could be me.","s":99.19,"e":101.92,"ps":0,"pe":0},{"who":"Elaine","t":"Hmmm, well, and please ask him to phone me if he can't come.","s":102.39,"e":109.05,"ps":0,"pe":0},{"who":"Man","t":"Has he got your phone number?","s":109.64,"e":110.89,"ps":0,"pe":0},{"who":"Elaine","t":"It's 724 5936.","s":111.35,"e":116.27,"ps":0,"pe":0},{"who":"Man","t":"Right, I've got that.","s":116.98,"e":118.26,"ps":0,"pe":0},{"who":"Elaine","t":"Thanks a lot. Bye.","s":118.5,"e":120.13,"ps":0,"pe":0},{"who":"Man","t":"Bye.","s":120.2,"e":120.75,"ps":0,"pe":0}]}]},{"key":"1_5","test":1,"part":5,"title":"South Seas Travel Agency","blocks":[{"label":"Questions 21–25","q":"Information about a travel agency","lines":[{"who":"Answerphone","t":"Hello. This is the South Seas Travel Agency.","s":40.42,"e":43.89,"ps":0,"pe":0},{"who":"Answerphone","t":"I'm sorry, no one can speak to you right now.","s":44.58,"e":47.72,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"The South Seas Travel Agency has moved to another part of town.","s":48.62,"e":52.94,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"We also have a new phone number.","s":53.65,"e":55.67,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"Please ring us on 847 2296.","s":56.62,"e":62.77,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"Our new address is 98 Warnock Road,","s":63.77,"e":68.75,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"that's W-A-R-N-O-C-K.","s":69.28,"e":77.5,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"It's easy to find, it's near the park,","s":78.42,"e":81.12,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"at the end of the road, opposite the bank.","s":81.54,"e":83.96,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"We will be open for business at our new office on the 21st of May.","s":85.28,"e":89.81,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"We hope to see you soon at our new address.","s":90.78,"e":93.57,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"We have many exciting holidays at special prices.","s":94.85,"e":98.34,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"And we have a present for anyone","s":99.27,"e":101.33,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"who spends £350 or more on a holiday.","s":101.33,"e":105.94,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"If your holiday costs £350,","s":106.73,"e":110.2,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"we will give you a travel bag absolutely free.","s":110.53,"e":113.74,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"This beautiful bag can carry everything you need on a plane journey.","s":114.59,"e":119.03,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"And it can be yours free.","s":119.68,"e":121.6,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"Thank you for calling the South Seas Travel Agency.","s":122.83,"e":125.75,"ps":0,"pe":0,"c":1}]}]},{"key":"2_1","test":2,"part":1,"title":"Short conversations","blocks":[{"label":"Example","q":"How many people were at the meeting?","lines":[{"who":"Woman","t":"Were there many people at the meeting?","s":16.87,"e":18.74,"ps":0,"pe":0},{"who":"Man","t":"About thirty.","s":18.96,"e":20.13,"ps":0,"pe":0},{"who":"Woman","t":"That's not many.","s":20.24,"e":21.46,"ps":0,"pe":0},{"who":"Man","t":"No, but more than last time.","s":21.62,"e":23.87,"ps":0,"pe":0}]},{"label":"Question 1","q":"What is John going to do tonight?","lines":[{"who":"Paul","t":"Hello Mrs Brown. Is John there?","s":51.88,"e":54.62,"ps":0,"pe":0},{"who":"Mrs Brown","t":"No, he's out on his bicycle at the moment.","s":54.81,"e":58.12,"ps":0,"pe":0},{"who":"Paul","t":"Oh. Can he go swimming tonight?","s":58.32,"e":61.56,"ps":0,"pe":0},{"who":"Mrs Brown","t":"Sorry, Paul, he's got a football match tonight.","s":62.09,"e":65.94,"ps":0,"pe":0}]},{"label":"Question 2","q":"Which is Ben's family?","lines":[{"who":"Woman","t":"Are you as tall as your sister, Ben?","s":104.07,"e":106.28,"ps":0,"pe":0},{"who":"Ben","t":"No, she's still taller than me.","s":106.5,"e":108.81,"ps":0,"pe":0},{"who":"Woman","t":"And what about your brother?","s":109.12,"e":110.54,"ps":0,"pe":0},{"who":"Ben","t":"Oh, I'm much taller than him!","s":110.85,"e":113.04,"ps":0,"pe":0}]},{"label":"Question 3","q":"Which bag does the woman buy?","lines":[{"who":"Woman","t":"I want to buy a present for Diana.","s":145.66,"e":148.2,"ps":0,"pe":0},{"who":"Man","t":"What about a bag?","s":148.88,"e":150.05,"ps":0,"pe":0},{"who":"Woman","t":"Yes, this one's nice. It's small and round.","s":150.7,"e":154.97,"ps":0,"pe":0},{"who":"Man","t":"I think she'd prefer a square bag.","s":155.29,"e":157.49,"ps":0,"pe":0},{"who":"Woman","t":"No, this is better. I'll get the round one.","s":158.02,"e":161.06,"ps":0,"pe":0}]},{"label":"Question 4","q":"How much did the woman pay for the apples?","lines":[{"who":"Man","t":"Can I help you?","s":200.49,"e":201.37,"ps":0,"pe":0},{"who":"Woman","t":"Yes, I'd like a pound of apples, please.","s":201.72,"e":205.04,"ps":0,"pe":0},{"who":"Man","t":"Do you want the ones at thirty pence,","s":205.47,"e":207.81,"ps":0,"pe":0},{"who":"Man","t":"thirty-five pence or forty pence?","s":207.85,"e":210.6,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"The ones at thirty pence please.","s":210.78,"e":213.57,"ps":0,"pe":0}]},{"label":"Question 5","q":"What time does the film start?","lines":[{"who":"Ray","t":"Hello?","s":251.83,"e":252.73,"ps":0,"pe":0},{"who":"Helen","t":"Hello, Ray? It's Helen. About tonight...","s":253.34,"e":256.38,"ps":0,"pe":0},{"who":"Ray","t":"Ah, yes. The film begins at quarter past eight.","s":256.57,"e":260.89,"ps":0,"pe":0},{"who":"Helen","t":"OK. So, I'll meet you outside the cinema","s":261.28,"e":264.76,"ps":0,"pe":0},{"who":"Helen","t":"at, erm, about five to eight.","s":264.76,"e":267.1,"ps":0,"pe":0,"c":1},{"who":"Ray","t":"All right, see you then.","s":267.41,"e":269.15,"ps":0,"pe":0}]}]},{"key":"2_2","test":2,"part":2,"title":"Painting the hotel","blocks":[{"label":"Questions 6–10","q":"What colour are they going to paint each room?","lines":[{"who":"Liz","t":"Michael, we must paint some of the rooms in the hotel.","s":37.21,"e":40.42,"ps":0,"pe":0},{"who":"Michael","t":"Yes, Liz. What colour paint shall we have?","s":40.62,"e":44.05,"ps":0,"pe":0},{"who":"Liz","t":"Well, I think the dining room should be white.","s":44.84,"e":48.3,"ps":0,"pe":0},{"who":"Michael","t":"Yes. White is best for the dining room.","s":48.75,"e":52.66,"ps":0,"pe":0},{"who":"Michael","t":"But I'd like something brighter in the television room.","s":53.3,"e":56.46,"ps":0,"pe":0,"c":1},{"who":"Michael","t":"What about red?","s":57.16,"e":58.14,"ps":0,"pe":0,"c":1},{"who":"Liz","t":"Hm. I think it should be white, too.","s":58.85,"e":62.81,"ps":0,"pe":0},{"who":"Michael","t":"No, let's have something more interesting in the television room.","s":63.4,"e":67.83,"ps":0,"pe":0},{"who":"Michael","t":"Do you like yellow?","s":68.42,"e":69.56,"ps":0,"pe":0,"c":1},{"who":"Liz","t":"Yes, a light yellow is all right.","s":70.06,"e":72.7,"ps":0,"pe":0},{"who":"Liz","t":"Now, what about the bedrooms on the first floor?","s":74.07,"e":77.45,"ps":0,"pe":0,"c":1},{"who":"Michael","t":"Well, the curtains are dark green,","s":77.95,"e":81.55,"ps":0,"pe":0},{"who":"Michael","t":"so I think the walls should be light green.","s":82.25,"e":84.84,"ps":0,"pe":0,"c":1},{"who":"Liz","t":"OK. Shall we have the same colour in the second floor bedrooms, too?","s":85.44,"e":90.92,"ps":0,"pe":0},{"who":"Michael","t":"No, something different.","s":91.02,"e":93.07,"ps":0,"pe":0},{"who":"Michael","t":"Perhaps grey, or is blue prettier?","s":94.1,"e":98.03,"ps":0,"pe":0,"c":1},{"who":"Liz","t":"All right. A nice light blue on the second floor.","s":98.66,"e":102.23,"ps":0,"pe":0},{"who":"Michael","t":"And for the office? How about red?","s":102.85,"e":106.66,"ps":0,"pe":0},{"who":"Liz","t":"Oh, no! That must be grey.","s":106.84,"e":110.36,"ps":0,"pe":0},{"who":"Liz","t":"You can have red in the kitchen.","s":111.89,"e":113.92,"ps":0,"pe":0,"c":1},{"who":"Michael","t":"Fine! At least one room will be my favourite colour!","s":114.36,"e":118.44,"ps":0,"pe":0}]}]},{"key":"2_3","test":2,"part":3,"title":"A new job","blocks":[{"label":"Questions 11–15","q":"Sarah tells Jane about a new job.","lines":[{"who":"Jane","t":"368879.","s":59.92,"e":61.78,"ps":0,"pe":0},{"who":"Sarah","t":"Jane? It's Sarah.","s":62.28,"e":64.3,"ps":0,"pe":0},{"who":"Sarah","t":"Are you still looking for a job?","s":65.1,"e":67.0,"ps":0,"pe":0,"c":1},{"who":"Jane","t":"Yes, I am actually.","s":67.26,"e":68.89,"ps":0,"pe":0},{"who":"Sarah","t":"Well, my boss, who's the sales manager,","s":69.42,"e":72.77,"ps":0,"pe":0},{"who":"Sarah","t":"needs a new secretary.","s":73.01,"e":74.85,"ps":0,"pe":0,"c":1},{"who":"Jane","t":"Oh, well, tell me something about the job.","s":75.22,"e":78.94,"ps":0,"pe":0},{"who":"Sarah","t":"Well, Jane, it's a full-time job, five days a week.","s":79.81,"e":84.51,"ps":0,"pe":0},{"who":"Jane","t":"What time do you start in the morning?","s":84.89,"e":86.51,"ps":0,"pe":0},{"who":"Sarah","t":"At nine o'clock.","s":86.9,"e":88.26,"ps":0,"pe":0},{"who":"Sarah","t":"You can catch the eight thirty train with me.","s":89.2,"e":91.8,"ps":0,"pe":0,"c":1},{"who":"Jane","t":"OK, and what's the pay like?","s":92.12,"e":95.31,"ps":0,"pe":0},{"who":"Jane","t":"I got a hundred and eighty pounds a week in my last job.","s":95.78,"e":99.12,"ps":0,"pe":0,"c":1},{"who":"Sarah","t":"Oh, you can earn more here.","s":99.39,"e":101.74,"ps":0,"pe":0},{"who":"Sarah","t":"It's six pounds an hour,","s":102.25,"e":104.26,"ps":0,"pe":0,"c":1},{"who":"Sarah","t":"so that's about, um, two hundred and ten pounds a week.","s":104.68,"e":110.06,"ps":0,"pe":0,"c":1},{"who":"Jane","t":"What do you do for lunch, Sarah?","s":110.77,"e":112.38,"ps":0,"pe":0},{"who":"Jane","t":"Do you take sandwiches?","s":112.82,"e":113.81,"ps":0,"pe":0,"c":1},{"who":"Sarah","t":"No, we go to a little café near the park.","s":114.42,"e":118.01,"ps":0,"pe":0},{"who":"Jane","t":"And how many weeks' holiday do you have?","s":118.59,"e":120.7,"ps":0,"pe":0},{"who":"Sarah","t":"Well, I have four weeks, some people have five,","s":121.56,"e":126.38,"ps":0,"pe":0},{"who":"Sarah","t":"but when you start, Jane, you only have three.","s":126.98,"e":130.25,"ps":0,"pe":0,"c":1},{"who":"Jane","t":"Right, I see.","s":130.46,"e":131.69,"ps":0,"pe":0},{"who":"Jane","t":"Um, shall I phone the sales manager?","s":133.1,"e":136.28,"ps":0,"pe":0,"c":1},{"who":"Sarah","t":"Yes, why not? His name's Mr Fawcett.","s":136.65,"e":141.56,"ps":0,"pe":0},{"who":"Jane","t":"What?","s":142.01,"e":142.56,"ps":0,"pe":0},{"who":"Sarah","t":"Fawcett. F-A-W-C-E-T-T.","s":142.96,"e":150.02,"ps":0,"pe":0},{"who":"Jane","t":"Well, thanks very much.","s":151.28,"e":153.65,"ps":0,"pe":0},{"who":"Sarah","t":"Good luck. Bye, Jane.","s":153.85,"e":155.74,"ps":0,"pe":0},{"who":"Jane","t":"Bye.","s":155.74,"e":156.23,"ps":0,"pe":0}]}]},{"key":"2_4","test":2,"part":4,"title":"The language school","blocks":[{"label":"Questions 16–20","q":"A student is telephoning a school.","lines":[{"who":"Man","t":"Good morning. International Language School.","s":32.15,"e":34.57,"ps":0,"pe":0},{"who":"Man","t":"Can I help you?","s":34.85,"e":35.7,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"Yes, please, I'd like some information about your school.","s":36.18,"e":40.08,"ps":0,"pe":0},{"who":"Man","t":"Certainly. What do you want to know?","s":40.56,"e":43.22,"ps":0,"pe":0},{"who":"Woman","t":"Well, first, what day does the next course begin?","s":43.82,"e":47.27,"ps":0,"pe":0},{"who":"Man","t":"Well, our courses always begin on the first Monday of every month.","s":48.4,"e":53.39,"ps":0,"pe":0},{"who":"Man","t":"Let me see, the next course begins on the third of January.","s":54.42,"e":59.78,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"That's next week.","s":60.33,"e":61.48,"ps":0,"pe":0},{"who":"Man","t":"Yes, that's right.","s":62.42,"e":63.67,"ps":0,"pe":0},{"who":"Woman","t":"And what time do classes start?","s":64.41,"e":66.52,"ps":0,"pe":0},{"who":"Man","t":"Well, they begin at a quarter past nine","s":67.31,"e":70.8,"ps":0,"pe":0},{"who":"Man","t":"so you should be here a little earlier,","s":71.19,"e":73.56,"ps":0,"pe":0,"c":1},{"who":"Man","t":"at about nine o'clock.","s":73.77,"e":75.31,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"And I don't have the address.","s":75.89,"e":77.59,"ps":0,"pe":0},{"who":"Woman","t":"Could you give it to me, please?","s":77.87,"e":78.84,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Yes, the school is at 57 London Road.","s":79.59,"e":85.67,"ps":0,"pe":0},{"who":"Woman","t":"Just a moment. I've got a map of the town.","s":86.5,"e":89.37,"ps":0,"pe":0},{"who":"Woman","t":"Could you tell me where London Road is, please?","s":90.34,"e":92.39,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Yes, it's a long road and we're quite near the station.","s":93.03,"e":97.88,"ps":0,"pe":0},{"who":"Woman","t":"OK. I'll find it on my map.","s":98.55,"e":100.9,"ps":0,"pe":0},{"who":"Woman","t":"Thank you very much for your help.","s":101.53,"e":102.93,"ps":0,"pe":0,"c":1},{"who":"Man","t":"You're welcome.","s":103.25,"e":104.03,"ps":0,"pe":0}]}]},{"key":"2_5","test":2,"part":5,"title":"Welcome to Scotland","blocks":[{"label":"Questions 21–25","q":"A tour guide is talking about a town in Scotland.","lines":[{"who":"Guide","t":"Good morning and welcome to Scotland.","s":29.72,"e":33.64,"ps":0,"pe":0},{"who":"Guide","t":"I hope you had a good journey","s":33.86,"e":35.62,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"and are not too tired this morning.","s":35.68,"e":37.46,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"My name is Jim and I am here to help you.","s":38.09,"e":41.25,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"I want to tell you a few things which you might find useful.","s":41.9,"e":45.15,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"Firstly, the banks.","s":46.98,"e":48.86,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"They're open from nine thirty in the morning","s":49.19,"e":52.12,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"until four o'clock in the afternoon.","s":52.21,"e":54.58,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"That's nine thirty until four.","s":55.08,"e":57.92,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"They're open every day except Sunday.","s":58.64,"e":61.65,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"But on Sunday you can change money in the hotel.","s":62.7,"e":66.35,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"Next, the buses.","s":68.38,"e":70.22,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"You can take a bus from the hotel to the city centre.","s":70.6,"e":74.32,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"It's the number twenty-one.","s":74.71,"e":76.51,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"There are buses every fifteen minutes","s":77.1,"e":79.74,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"so you won't have to wait long.","s":79.98,"e":81.58,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"You'll find the bus stop just outside the hotel.","s":82.3,"e":85.11,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"A ticket to the city centre costs sixty pence.","s":86.68,"e":90.6,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"Finally, tonight we're having a party for you in the restaurant.","s":91.5,"e":96.16,"ps":0,"pe":0,"c":1},{"who":"Guide","t":"I hope I'll see you all there. Thank you.","s":96.16,"e":99.57,"ps":0,"pe":0,"c":1}]}]},{"key":"3_1","test":3,"part":1,"title":"Short conversations","blocks":[{"label":"Example","q":"What time is it?","lines":[{"who":"Woman","t":"Excuse me, can you tell me the time?","s":8.43,"e":11.57,"ps":0,"pe":0},{"who":"Man","t":"Yes, it's nine o'clock.","s":12.01,"e":14.03,"ps":0,"pe":0},{"who":"Woman","t":"Thank you.","s":14.44,"e":15.17,"ps":0,"pe":0},{"who":"Man","t":"You're welcome.","s":15.46,"e":16.24,"ps":0,"pe":0}]},{"label":"Question 1","q":"How does the man travel to Liverpool?","lines":[{"who":"Man","t":"Excuse me. I'd like to go to Liverpool on Friday.","s":48.98,"e":52.73,"ps":0,"pe":0},{"who":"Woman","t":"Well, you can go by bus or train.","s":53.52,"e":56.84,"ps":0,"pe":0},{"who":"Man","t":"Is the train expensive?","s":57.46,"e":59.2,"ps":0,"pe":0},{"who":"Woman","t":"Yes, the bus is much cheaper. It's only £20.","s":59.68,"e":64.8,"ps":0,"pe":0},{"who":"Man","t":"Right, that's better for me.","s":65.45,"e":67.35,"ps":0,"pe":0},{"who":"Man","t":"Can I have a ticket please?","s":67.96,"e":69.38,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"Yes, certainly.","s":69.66,"e":70.81,"ps":0,"pe":0}]},{"label":"Question 2","q":"Which bill has just arrived?","lines":[{"who":"Man","t":"Is that the electricity bill?","s":119.09,"e":121.07,"ps":0,"pe":0},{"who":"Woman","t":"No, it's the water bill.","s":121.82,"e":124.29,"ps":0,"pe":0},{"who":"Man","t":"Is it very big?","s":124.78,"e":126.09,"ps":0,"pe":0},{"who":"Woman","t":"Not as bad as last time.","s":126.84,"e":128.86,"ps":0,"pe":0},{"who":"Man","t":"Oh, good.","s":129.19,"e":130.19,"ps":0,"pe":0}]},{"label":"Question 3","q":"What will they do tomorrow afternoon?","lines":[{"who":"Woman","t":"This is a beautiful beach.","s":166.25,"e":168.42,"ps":0,"pe":0},{"who":"Woman","t":"Shall we come again tomorrow?","s":169.26,"e":171.02,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Don't we have to go shopping?","s":171.55,"e":173.25,"ps":0,"pe":0},{"who":"Woman","t":"We can do that in the morning,","s":173.75,"e":175.53,"ps":0,"pe":0},{"who":"Woman","t":"and come here in the afternoon.","s":175.65,"e":177.44,"ps":0,"pe":0,"c":1},{"who":"Man","t":"OK. And let's bring Joe and Linda with us.","s":178.06,"e":182.25,"ps":0,"pe":0}]},{"label":"Question 4","q":"How did the man hear about the fire?","lines":[{"who":"Woman","t":"How did you hear about the fire?","s":225.29,"e":227.23,"ps":0,"pe":0},{"who":"Woman","t":"It wasn't on the television news.","s":227.37,"e":229.71,"ps":0,"pe":0,"c":1},{"who":"Man","t":"No. It wasn't in the newspaper either.","s":230.04,"e":232.79,"ps":0,"pe":0},{"who":"Man","t":"Sandra phoned and told me about it.","s":233.24,"e":235.67,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"Oh, I see.","s":236.27,"e":237.59,"ps":0,"pe":0}]},{"label":"Question 5","q":"What time did Mr Thompson ring?","lines":[{"who":"Man","t":"Have there been any calls for me this morning?","s":276.61,"e":279.4,"ps":0,"pe":0},{"who":"Woman","t":"Yes, Mr Thompson rang about the computer.","s":280.26,"e":284.23,"ps":0,"pe":0},{"who":"Man","t":"Oh, what time was that?","s":284.47,"e":287.13,"ps":0,"pe":0},{"who":"Woman","t":"About nine thirty.","s":287.64,"e":289.56,"ps":0,"pe":0},{"who":"Woman","t":"Can you ring him at two o'clock this afternoon?","s":290.37,"e":293.33,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Yes, OK.","s":293.6,"e":294.88,"ps":0,"pe":0}]}]},{"key":"3_2","test":3,"part":2,"title":"Julie's party","blocks":[{"label":"Questions 6–10","q":"What do the guests want to eat or drink?","lines":[{"who":"Jim","t":"Hello, Julie. Your new flat is really nice.","s":34.74,"e":38.57,"ps":0,"pe":0},{"who":"Julie","t":"Thanks, Jim. It's nice to see all my friends here.","s":38.76,"e":42.61,"ps":0,"pe":0},{"who":"Jim","t":"Yes, the living room's certainly full of people.","s":42.77,"e":46.37,"ps":0,"pe":0},{"who":"Jim","t":"Er, Kevin wants to know if you have any orange juice?","s":46.91,"e":50.94,"ps":0,"pe":0,"c":1},{"who":"Julie","t":"Yes, I have.","s":51.25,"e":52.41,"ps":0,"pe":0},{"who":"Julie","t":"Everybody's hungry or thirsty, aren't they?","s":53.06,"e":55.9,"ps":0,"pe":0,"c":1},{"who":"Jim","t":"Of course, it's a party!","s":56.02,"e":58.45,"ps":0,"pe":0},{"who":"Jim","t":"Would you like me to help you?","s":59.32,"e":60.78,"ps":0,"pe":0,"c":1},{"who":"Julie","t":"Oh, yes please.","s":61.02,"e":62.58,"ps":0,"pe":0},{"who":"Julie","t":"Could you make a sandwich for Barbara?","s":63.25,"e":65.43,"ps":0,"pe":0,"c":1},{"who":"Jim","t":"What does she want in it?","s":65.83,"e":67.25,"ps":0,"pe":0},{"who":"Julie","t":"She asked for cheese, and Paul wants an ice-cream.","s":67.56,"e":71.92,"ps":0,"pe":0},{"who":"Jim","t":"Fine. I'll make the sandwich and get the ice-cream for him.","s":72.42,"e":76.96,"ps":0,"pe":0},{"who":"Jim","t":"What does Diana want?","s":77.69,"e":79.21,"ps":0,"pe":0,"c":1},{"who":"Julie","t":"She isn't hungry.","s":79.47,"e":80.82,"ps":0,"pe":0},{"who":"Julie","t":"She just wants a glass of milk.","s":81.22,"e":82.94,"ps":0,"pe":0,"c":1},{"who":"Jim","t":"What about the other guests? Do they want anything?","s":83.58,"e":86.98,"ps":0,"pe":0},{"who":"Julie","t":"I don't think so.","s":87.49,"e":89.26,"ps":0,"pe":0},{"who":"Julie","t":"Oh, what about you, Jim? What do you want?","s":89.92,"e":93.39,"ps":0,"pe":0,"c":1},{"who":"Jim","t":"I'll just get a bottle of coke from the fridge.","s":93.62,"e":96.25,"ps":0,"pe":0},{"who":"Jim","t":"Do you want some, Julie?","s":97.03,"e":98.18,"ps":0,"pe":0,"c":1},{"who":"Julie","t":"No thanks.","s":98.35,"e":99.24,"ps":0,"pe":0},{"who":"Julie","t":"After all this work, I need a cup of tea!","s":99.89,"e":103.22,"ps":0,"pe":0,"c":1}]}]},{"key":"3_3","test":3,"part":3,"title":"Flying to Buenos Aires","blocks":[{"label":"Questions 11–15","q":"A man is asking for information in a travel agency.","lines":[{"who":"Man","t":"Hello.","s":63.22,"e":63.97,"ps":0,"pe":0},{"who":"Woman","t":"Good morning. Can I help you?","s":64.49,"e":66.62,"ps":0,"pe":0},{"who":"Man","t":"Well, I have to go to Argentina next week,","s":66.89,"e":70.28,"ps":0,"pe":0},{"who":"Man","t":"so I'd like some information about flying to Buenos Aires.","s":70.54,"e":74.39,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"OK. Well, there are direct flights, er,","s":74.88,"e":80.88,"ps":0,"pe":0},{"who":"Woman","t":"on Mondays, Wednesdays, and Fridays.","s":81.35,"e":86.2,"ps":0,"pe":0,"c":1},{"who":"Man","t":"And what time do they leave?","s":86.47,"e":88.71,"ps":0,"pe":0},{"who":"Woman","t":"At 2 p.m. on all three days.","s":89.12,"e":92.59,"ps":0,"pe":0},{"who":"Man","t":"OK. Wednesday is best for me.","s":92.89,"e":96.14,"ps":0,"pe":0},{"who":"Man","t":"Now, how can I get to the airport?","s":96.61,"e":98.9,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Is there a bus?","s":99.34,"e":100.58,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"Yes. You'll have to check in at the airport at twelve o'clock,","s":101.19,"e":106.99,"ps":0,"pe":0},{"who":"Woman","t":"so you could take the ten o'clock coach","s":107.52,"e":110.84,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"from the bus station in Mill Street.","s":110.88,"e":113.22,"ps":0,"pe":0,"c":1},{"who":"Man","t":"In Mill Street, OK.","s":113.55,"e":115.76,"ps":0,"pe":0},{"who":"Man","t":"How long does the coach take?","s":116.39,"e":118.12,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"About one and a half hours.","s":118.48,"e":120.73,"ps":0,"pe":0},{"who":"Man","t":"And how much is a single ticket to Buenos Aires?","s":121.11,"e":124.93,"ps":0,"pe":0},{"who":"Woman","t":"Well, a single to Buenos Aires is £300,","s":125.48,"e":130.7,"ps":0,"pe":0},{"who":"Woman","t":"but if you have a student card","s":131.25,"e":133.11,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"there's a twenty per cent reduction.","s":133.11,"e":135.25,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Yes, I've got a student card. Here it is.","s":135.58,"e":140.29,"ps":0,"pe":0},{"who":"Woman","t":"OK, so the flight will be, er, £240.","s":140.99,"e":147.44,"ps":0,"pe":0},{"who":"Man","t":"Right. And the coach fare?","s":147.65,"e":149.69,"ps":0,"pe":0},{"who":"Woman","t":"That's £13.50.","s":150.25,"e":152.32,"ps":0,"pe":0},{"who":"Man","t":"OK. I'll book it, please.","s":152.76,"e":154.65,"ps":0,"pe":0}]}]},{"key":"3_4","test":3,"part":4,"title":"Toni in hospital","blocks":[{"label":"Questions 16–20","q":"A girl is talking about her brother, Toni.","lines":[{"who":"Woman","t":"Excuse me! You're a friend of Toni's, aren't you?","s":34.57,"e":38.13,"ps":0,"pe":0},{"who":"Man","t":"Yes. Why?","s":38.63,"e":40.14,"ps":0,"pe":0},{"who":"Woman","t":"Oh, he's had an accident. I'm his sister.","s":40.53,"e":44.14,"ps":0,"pe":0},{"who":"Woman","t":"He wants his schoolfriends to visit him in hospital.","s":44.77,"e":47.74,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Oh, dear. That's terrible. Is he OK?","s":48.09,"e":51.89,"ps":0,"pe":0},{"who":"Woman","t":"He fell off his bicycle and hurt his leg.","s":52.28,"e":54.85,"ps":0,"pe":0},{"who":"Woman","t":"But he's not too bad.","s":55.34,"e":56.74,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Which hospital is he in?","s":57.24,"e":58.84,"ps":0,"pe":0},{"who":"Woman","t":"The City hospital. Near the University.","s":59.27,"e":62.58,"ps":0,"pe":0},{"who":"Woman","t":"You know where it is, don't you?","s":63.28,"e":65.01,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Yes. Oh, poor Toni.","s":65.01,"e":67.88,"ps":0,"pe":0},{"who":"Woman","t":"His room's G8.","s":68.75,"e":71.79,"ps":0,"pe":0},{"who":"Man","t":"OK. Is the room easy to find?","s":72.43,"e":75.82,"ps":0,"pe":0},{"who":"Woman","t":"Yes. It's on the third floor, near the lift.","s":76.01,"e":79.86,"ps":0,"pe":0},{"who":"Man","t":"And when can we visit him?","s":80.38,"e":81.93,"ps":0,"pe":0},{"who":"Woman","t":"Well, the visiting hours are from four to, erm, seven, every day.","s":82.61,"e":89.08,"ps":0,"pe":0},{"who":"Man","t":"Well, I'll go after school today.","s":89.46,"e":91.69,"ps":0,"pe":0},{"who":"Man","t":"Does he want anything?","s":92.49,"e":93.61,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"I expect something to read would be nice,","s":94.09,"e":96.8,"ps":0,"pe":0},{"who":"Woman","t":"some magazines perhaps.","s":97.28,"e":98.58,"ps":0,"pe":0,"c":1},{"who":"Man","t":"OK. I'll take him some.","s":99.03,"e":101.13,"ps":0,"pe":0}]}]},{"key":"3_5","test":3,"part":5,"title":"Park Farm","blocks":[{"label":"Questions 21–25","q":"Some information about a farm","lines":[{"who":"Answerphone","t":"This weekend why not visit Park Farm,","s":35.98,"e":39.65,"ps":0,"pe":0},{"who":"Answerphone","t":"in the lovely village of Newhampton,","s":39.89,"e":42.68,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"for a day in the country","s":42.97,"e":44.55,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"that the whole family will enjoy!","s":44.66,"e":47.01,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"Come and see the farm animals,","s":48.49,"e":50.24,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"go for a walk across the fields","s":51.1,"e":53.45,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"and take the children to the mini zoo.","s":54.12,"e":56.66,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"Afterwards, you can look around the Gift Shop","s":57.94,"e":60.94,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"or have a snack or a drink","s":61.53,"e":63.54,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"in the Black Cat Tea Room.","s":63.68,"e":65.5,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"From the Tea Room, you can watch your children playing outside.","s":66.88,"e":70.89,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"Park Farm is open every day","s":73.06,"e":75.33,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"from half past ten in the morning","s":75.54,"e":77.67,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"to five o'clock in the evening.","s":78.18,"e":79.94,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"An adult ticket costs six pounds","s":81.46,"e":84.4,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"and children between three and sixteen pay four pounds.","s":85.25,"e":89.95,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"But you can save money with a family ticket","s":91.53,"e":94.31,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"which costs seventeen pounds.","s":94.52,"e":96.6,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"Dogs are not allowed on the farm","s":98.44,"e":100.48,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"so please leave your dog at home!","s":100.71,"e":103.25,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"To find Park Farm, follow the signs in the village.","s":104.79,"e":108.66,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"The farm is very near to the river.","s":109.5,"e":112.01,"ps":0,"pe":0,"c":1},{"who":"Answerphone","t":"We look forward to seeing you soon at Park Farm!","s":113.14,"e":116.89,"ps":0,"pe":0,"c":1}]}]},{"key":"4_1","test":4,"part":1,"title":"Short conversations","blocks":[{"label":"Example","q":"How many people were at the meeting?","lines":[{"who":"Woman","t":"Were there many people at the meeting?","s":18.52,"e":20.6,"ps":0,"pe":0},{"who":"Man","t":"About thirty.","s":21.17,"e":22.59,"ps":0,"pe":0},{"who":"Woman","t":"That's not many.","s":23.06,"e":24.24,"ps":0,"pe":0},{"who":"Man","t":"No, but more than last time.","s":24.58,"e":27.31,"ps":0,"pe":0}]},{"label":"Question 1","q":"When is the party?","lines":[{"who":"Mary","t":"Hello.","s":59.28,"e":59.97,"ps":0,"pe":0},{"who":"Tom","t":"Hello, Mary, it's Tom.","s":60.53,"e":62.42,"ps":0,"pe":0},{"who":"Tom","t":"Would you like to come to my birthday party?","s":62.82,"e":65.09,"ps":0,"pe":0,"c":1},{"who":"Mary","t":"I'd love to. Your birthday's on Wednesday, isn't it?","s":65.56,"e":69.75,"ps":0,"pe":0},{"who":"Tom","t":"Yes, it is. But I'm having the party on Thursday.","s":70.21,"e":73.44,"ps":0,"pe":0},{"who":"Tom","t":"It's at my house.","s":73.75,"e":74.94,"ps":0,"pe":0,"c":1},{"who":"Mary","t":"That sounds great. Thank you.","s":75.44,"e":78.08,"ps":0,"pe":0}]},{"label":"Question 2","q":"Where are the glasses?","lines":[{"who":"Woman","t":"Are my glasses by the telephone?","s":122.73,"e":125.28,"ps":0,"pe":0},{"who":"Man","t":"No. Where did you leave them?","s":125.66,"e":128.32,"ps":0,"pe":0},{"who":"Woman","t":"Well, I had them when I phoned Alice.","s":128.8,"e":132.71,"ps":0,"pe":0},{"who":"Man","t":"Here they are, on the floor.","s":133.16,"e":135.54,"ps":0,"pe":0}]},{"label":"Question 3","q":"How much are the shoes?","lines":[{"who":"Woman","t":"Are these white shoes in the sale?","s":172.98,"e":175.33,"ps":0,"pe":0},{"who":"Man","t":"Yes. They're £10 cheaper this week.","s":175.67,"e":178.45,"ps":0,"pe":0},{"who":"Woman","t":"So they're £15.60?","s":179.0,"e":181.14,"ps":0,"pe":0},{"who":"Man","t":"That's right.","s":181.32,"e":182.12,"ps":0,"pe":0},{"who":"Woman","t":"OK. I'll take them.","s":182.58,"e":184.45,"ps":0,"pe":0}]},{"label":"Question 4","q":"What will the weather be like in the afternoon?","lines":[{"who":"Man","t":"Would you like to play tennis this afternoon?","s":221.63,"e":224.05,"ps":0,"pe":0},{"who":"Woman","t":"I don't think we'll be able to. It's going to rain.","s":224.71,"e":228.68,"ps":0,"pe":0},{"who":"Man","t":"But it's very sunny at the moment.","s":229.3,"e":231.56,"ps":0,"pe":0},{"who":"Woman","t":"Yes, I know, but it's going to change later.","s":232.03,"e":236.6,"ps":0,"pe":0},{"who":"Man","t":"That's a pity!","s":237.78,"e":238.82,"ps":0,"pe":0}]},{"label":"Question 5","q":"What time will she take the train?","lines":[{"who":"Woman","t":"Excuse me. Is there a train to London at four o'clock?","s":281.19,"e":285.07,"ps":0,"pe":0},{"who":"Man","t":"No, but there's one at a quarter to four, madam.","s":285.44,"e":288.52,"ps":0,"pe":0},{"who":"Woman","t":"Mm, that's too early.","s":288.8,"e":291.01,"ps":0,"pe":0},{"who":"Woman","t":"When's the one after that?","s":291.62,"e":293.45,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Ten past five.","s":293.95,"e":295.71,"ps":0,"pe":0},{"who":"Woman","t":"Yes, I can catch that one.","s":296.04,"e":298.24,"ps":0,"pe":0}]}]},{"key":"4_2","test":4,"part":2,"title":"Christmas presents","blocks":[{"label":"Questions 6–10","q":"What is she going to buy for each person?","lines":[{"who":"Teresa","t":"Paul, as I'm visiting your family at Christmas,","s":37.78,"e":41.48,"ps":0,"pe":0},{"who":"Teresa","t":"I'd like to take them some presents. What do you suggest?","s":41.71,"e":45.47,"ps":0,"pe":0,"c":1},{"who":"Paul","t":"Oh, that's a good idea.","s":45.67,"e":47.33,"ps":0,"pe":0},{"who":"Paul","t":"Well, let's start with my brothers.","s":48.04,"e":50.51,"ps":0,"pe":0,"c":1},{"who":"Paul","t":"Kevin likes reading, so buy him a book,","s":50.93,"e":54.0,"ps":0,"pe":0,"c":1},{"who":"Paul","t":"and Jon really likes sports,","s":54.61,"e":57.41,"ps":0,"pe":0,"c":1},{"who":"Paul","t":"so something to do with football might...","s":57.69,"e":60.39,"ps":0,"pe":0,"c":1},{"who":"Teresa","t":"How about a football shirt?","s":60.39,"e":62.15,"ps":0,"pe":0},{"who":"Paul","t":"Fine. Then there's Ann.","s":62.44,"e":65.11,"ps":0,"pe":0},{"who":"Paul","t":"She loves the theatre,","s":65.7,"e":67.54,"ps":0,"pe":0,"c":1},{"who":"Paul","t":"so you could get her some tickets to a show.","s":67.87,"e":70.23,"ps":0,"pe":0,"c":1},{"who":"Teresa","t":"All right. Now, what about your parents?","s":70.47,"e":74.5,"ps":0,"pe":0},{"who":"Teresa","t":"What are they interested in?","s":74.64,"e":76.17,"ps":0,"pe":0,"c":1},{"who":"Paul","t":"Well, my mother likes classical music,","s":76.77,"e":80.04,"ps":0,"pe":0},{"who":"Paul","t":"but my father just likes watching television.","s":80.47,"e":83.38,"ps":0,"pe":0,"c":1},{"who":"Teresa","t":"So I can get her a cassette and, er, him a video.","s":83.78,"e":88.4,"ps":0,"pe":0},{"who":"Paul","t":"The cassette's a good idea.","s":88.83,"e":90.35,"ps":0,"pe":0},{"who":"Paul","t":"I'm not sure about the video.","s":90.9,"e":93.13,"ps":0,"pe":0,"c":1},{"who":"Teresa","t":"Then what about a tie?","s":93.95,"e":95.55,"ps":0,"pe":0},{"who":"Paul","t":"Oh yes, he'd like that.","s":95.59,"e":97.25,"ps":0,"pe":0},{"who":"Teresa","t":"Fine. That only leaves you, Paul.","s":97.38,"e":100.88,"ps":0,"pe":0},{"who":"Teresa","t":"What would you like for Christmas?","s":101.11,"e":102.64,"ps":0,"pe":0,"c":1},{"who":"Paul","t":"Well, I'd like to go out for dinner one day.","s":102.99,"e":106.35,"ps":0,"pe":0},{"who":"Teresa","t":"OK, we can do that!","s":106.48,"e":108.46,"ps":0,"pe":0}]}]},{"key":"4_3","test":4,"part":3,"title":"Joining the library","blocks":[{"label":"Questions 11–15","q":"Carlos is asking for information about a library.","lines":[{"who":"Woman","t":"Hello, West College.","s":59.35,"e":61.12,"ps":0,"pe":0},{"who":"Woman","t":"Which department would you like?","s":61.39,"e":63.0,"ps":0,"pe":0,"c":1},{"who":"Carlos","t":"The library please.","s":63.53,"e":64.84,"ps":0,"pe":0},{"who":"Woman","t":"The library's closed until Thursday. Can I help you?","s":65.4,"e":69.46,"ps":0,"pe":0},{"who":"Carlos","t":"Yes, my name's Carlos Sanchez","s":69.97,"e":72.96,"ps":0,"pe":0},{"who":"Carlos","t":"and I'd like some information.","s":73.24,"e":75.2,"ps":0,"pe":0,"c":1},{"who":"Carlos","t":"I'm a student at the Central School","s":75.72,"e":78.02,"ps":0,"pe":0,"c":1},{"who":"Carlos","t":"and I'd like to join the library.","s":78.3,"e":80.75,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"Do you have a student card from your school?","s":81.22,"e":83.74,"ps":0,"pe":0},{"who":"Carlos","t":"No, I don't.","s":83.9,"e":84.74,"ps":0,"pe":0},{"who":"Woman","t":"Ah. Well then, you must bring a letter from your teacher.","s":85.36,"e":88.97,"ps":0,"pe":0},{"who":"Woman","t":"And two photos.","s":89.25,"e":90.67,"ps":0,"pe":0,"c":1},{"who":"Carlos","t":"OK. How much does it cost to join?","s":90.97,"e":93.9,"ps":0,"pe":0},{"who":"Woman","t":"Well, it usually costs three thousand pesetas,","s":94.63,"e":97.99,"ps":0,"pe":0},{"who":"Woman","t":"but students can join for one thousand five hundred.","s":98.45,"e":101.99,"ps":0,"pe":0,"c":1},{"who":"Carlos","t":"Oh good. And can I take books out?","s":102.11,"e":105.25,"ps":0,"pe":0},{"who":"Woman","t":"Yes. You get four tickets","s":105.74,"e":108.33,"ps":0,"pe":0},{"who":"Woman","t":"and you can keep the books for three weeks.","s":108.69,"e":111.3,"ps":0,"pe":0,"c":1},{"who":"Carlos","t":"Right. When is the library usually open?","s":111.6,"e":115.31,"ps":0,"pe":0},{"who":"Woman","t":"From eleven a.m. to eight thirty p.m. weekdays,","s":116.01,"e":120.72,"ps":0,"pe":0},{"who":"Woman","t":"and ten thirty to two thirty on Saturdays.","s":121.16,"e":124.71,"ps":0,"pe":0,"c":1},{"who":"Carlos","t":"OK. And what's the address of the library, please?","s":125.35,"e":129.27,"ps":0,"pe":0},{"who":"Woman","t":"It's in Murdoch Street.","s":129.98,"e":131.79,"ps":0,"pe":0},{"who":"Woman","t":"Shall I spell that for you?","s":132.17,"e":133.85,"ps":0,"pe":0,"c":1},{"who":"Carlos","t":"Er, yes please.","s":134.5,"e":136.18,"ps":0,"pe":0},{"who":"Woman","t":"OK, it's M-U-R-D-O-C-H.","s":136.7,"e":146.87,"ps":0,"pe":0},{"who":"Carlos","t":"Fine. I've got that.","s":148.09,"e":149.68,"ps":0,"pe":0},{"who":"Carlos","t":"Well, thank you and goodbye.","s":150.3,"e":152.28,"ps":0,"pe":0,"c":1},{"who":"Woman","t":"Goodbye.","s":152.47,"e":153.23,"ps":0,"pe":0}]}]},{"key":"4_4","test":4,"part":4,"title":"Car trouble","blocks":[{"label":"Questions 16–20","q":"A woman is telephoning a garage about her car.","lines":[{"who":"Man","t":"Good morning. Jackson's Garage. Can I help you?","s":35.17,"e":38.32,"ps":0,"pe":0},{"who":"Mary","t":"Yes, please. I'm having some trouble with my car.","s":38.76,"e":43.09,"ps":0,"pe":0},{"who":"Mary","t":"Can you come to have a look at it?","s":43.25,"e":45.17,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Can I have your name, please, Miss?","s":45.49,"e":47.37,"ps":0,"pe":0},{"who":"Mary","t":"Yes, my name's Mary Wilson.","s":47.69,"e":50.94,"ps":0,"pe":0},{"who":"Man","t":"Now, what's the trouble?","s":51.67,"e":53.19,"ps":0,"pe":0},{"who":"Mary","t":"It's the brakes.","s":53.78,"e":55.21,"ps":0,"pe":0},{"who":"Mary","t":"When I was driving to work this morning","s":55.82,"e":58.36,"ps":0,"pe":0,"c":1},{"who":"Mary","t":"they weren't working very well.","s":58.65,"e":60.49,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Oh, dear. Don't worry. We'll come and repair them.","s":60.8,"e":63.98,"ps":0,"pe":0},{"who":"Mary","t":"Thank you.","s":64.49,"e":65.18,"ps":0,"pe":0},{"who":"Man","t":"Can you tell me your address please?","s":65.31,"e":67.63,"ps":0,"pe":0},{"who":"Mary","t":"Well, I'm at my office.","s":68.09,"e":70.36,"ps":0,"pe":0},{"who":"Mary","t":"It's at 31 Hill Road.","s":70.97,"e":74.69,"ps":0,"pe":0,"c":1},{"who":"Mary","t":"The car's parked outside the office.","s":75.63,"e":78.14,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Could we also have your office phone number?","s":78.74,"e":81.5,"ps":0,"pe":0},{"who":"Mary","t":"Yes, it's 350519.","s":82.09,"e":88.13,"ps":0,"pe":0},{"who":"Mary","t":"Can you come this morning?","s":89.12,"e":90.8,"ps":0,"pe":0,"c":1},{"who":"Man","t":"I'm afraid we can't. We're very busy until lunchtime.","s":91.1,"e":95.02,"ps":0,"pe":0},{"who":"Mary","t":"It's very important. I really need my car tonight.","s":95.2,"e":100.2,"ps":0,"pe":0},{"who":"Mary","t":"How soon can you come?","s":100.82,"e":102.52,"ps":0,"pe":0,"c":1},{"who":"Man","t":"Well, we can come at, say, 2.00 p.m.","s":103.0,"e":107.07,"ps":0,"pe":0},{"who":"Mary","t":"OK, thank you.","s":108.08,"e":109.87,"ps":0,"pe":0},{"who":"Man","t":"And what type of car is it?","s":110.31,"e":112.24,"ps":0,"pe":0},{"who":"Mary","t":"It's a red Toyota.","s":112.79,"e":114.69,"ps":0,"pe":0},{"who":"Man","t":"OK. See you this afternoon.","s":115.03,"e":117.09,"ps":0,"pe":0},{"who":"Mary","t":"Great. Thank you. Bye.","s":117.42,"e":120.19,"ps":0,"pe":0}]}]},{"key":"4_5","test":4,"part":5,"title":"Old schoolfriends","blocks":[{"label":"Questions 21–25","q":"A man is talking on the radio.","lines":[{"who":"Presenter","t":"And now, in this part of the programme","s":28.38,"e":31.52,"ps":0,"pe":0},{"who":"Presenter","t":"we try to put people in contact with their old schoolfriends.","s":31.54,"e":36.13,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"So, if you remember any of these people","s":36.44,"e":40.18,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"and you want to see them again, then listen carefully.","s":40.18,"e":44.22,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"Right, now the first person this morning is Janet Craig.","s":45.79,"e":51.09,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"That's spelt C-R-A-I-G","s":51.53,"e":57.68,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"and I'll give you her telephone number in a minute or so.","s":58.63,"e":62.52,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"Janet said she was at Green Park School in South London","s":63.44,"e":69.04,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"for six happy years,","s":69.12,"e":71.13,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"and she wants to meet all her old friends again.","s":71.58,"e":75.2,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"She started at the school in 1984","s":76.06,"e":79.95,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"and she was very sorry when she left","s":80.55,"e":83.63,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"to get a job in 1990.","s":83.63,"e":86.6,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"So, if you were at Green Park School between those dates,","s":87.4,"e":92.59,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"then please phone Janet.","s":92.79,"e":94.98,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"She's waiting to hear from you","s":95.56,"e":97.61,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"and her number is 587 634,","s":98.03,"e":104.82,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"that's 587 634.","s":105.38,"e":110.99,"ps":0,"pe":0,"c":1},{"who":"Presenter","t":"I'm sure you'll have lots to talk about!","s":111.43,"e":114.2,"ps":0,"pe":0,"c":1}]}]}];
+const AUD={"1_1":"ket1_t1_p1.mp3","1_2":"ket1_t1_p2.mp3","1_3":"ket1_t1_p3.mp3","1_4":"ket1_t1_p4.mp3","1_5":"ket1_t1_p5.mp3","2_1":"ket1_t2_p1.mp3","2_2":"ket1_t2_p2.mp3","2_3":"ket1_t2_p3.mp3","2_4":"ket1_t2_p4.mp3","2_5":"ket1_t2_p5.mp3","3_1":"ket1_t3_p1.mp3","3_2":"ket1_t3_p2.mp3","3_3":"ket1_t3_p3.mp3","3_4":"ket1_t3_p4.mp3","3_5":"ket1_t3_p5.mp3","4_1":"ket1_t4_p1.mp3","4_2":"ket1_t4_p2.mp3","4_3":"ket1_t4_p3.mp3","4_4":"ket1_t4_p4.mp3","4_5":"ket1_t4_p5.mp3"};
+const SKEY='nov_ket1_dict_v1';
+const $=id=>document.getElementById(id);
+const au=$('au');
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>{s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+/* ---------- gợi ý trước khi nghe: tên riêng + -ed khó nghe ---------- */
+const NAMES={"Carlos":"Tên người","Eric":"Tên người","Mary":"Tên người","Martin":"Tên người","Elaine":"Tên người","David":"Tên người","Bill":"Tên người","Sally":"Tên người","Paul":"Tên người","John":"Tên người","Ben":"Tên người","Diana":"Tên người","Ray":"Tên người","Helen":"Tên người","Michael":"Tên người","Liz":"Tên người","Jane":"Tên người","Sarah":"Tên người","Jim":"Tên người","Joe":"Tên người","Linda":"Tên người","Sandra":"Tên người","Kevin":"Tên người","Julie":"Tên người","Barbara":"Tên người","Toni":"Tên người","Tom":"Tên người","Alice":"Tên người","Ann":"Tên người","Jon":"Tên người","Teresa":"Tên người","Janet":"Tên người","Brown":"Họ","Fawcett":"Họ","Thompson":"Họ","Sanchez":"Họ","Wilson":"Họ","Craig":"Họ","Jackson":"Họ","Warnock":"Tên đường","Murdoch":"Tên đường","Mill":"Tên đường","Newhampton":"Tên nơi","Liverpool":"Tên nơi","Argentina":"Tên nơi","Scotland":"Tên nơi","Paris":"Tên nơi","Aires":"Thành phố","Toyota":"Hãng xe","pesetas":"Tiền Tây Ban Nha cũ"};
+const EDH={asked:'/t/',parked:'/t/'};
+function hintsOf(t){
+  const out=[],seen={};
+  if(/\b[A-Z](-[A-Z]){2,}\b/.test(t))return out;              // câu đánh vần: không gợi ý
+  t.split(/\s+/).forEach(w=>{const c=w.replace(/[^A-Za-z']/g,'').replace(/'s$/,'');
+    if(NAMES[c]&&!seen[c]){seen[c]=1;out.push(`<span class="hn">💡 ${esc(c==='Aires'?'Buenos Aires':c)}<small>${NAMES[c]}</small></span>`)}
+    const lw=c.toLowerCase();if(EDH[lw]&&!seen[lw]){seen[lw]=1;out.push(`<span class="hn">💡 ${esc(lw)}<small>đuôi -ed đọc ${EDH[lw]} rất nhẹ, nhớ ghi -ed</small></span>`)}});
+  return out;
+}
+/* ---------- danh sách câu của từng Part ---------- */
+DATA.forEach(d=>{d.items=[];d.blocks.forEach(b=>b.lines.forEach(l=>d.items.push({b,l,vi:(VI[d.key]||[])[d.items.length]||''})));});
+
+/* ---------- chấm: bỏ hoa/thường, dấu câu; số ↔ chữ; dạng rút gọn; đánh vần W-A-L-K-E-R; từ đệm Mmm/Erm không bắt buộc ---------- */
+const NUM={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',eleven:'11',twelve:'12',thirteen:'13',fourteen:'14',fifteen:'15',sixteen:'16',seventeen:'17',eighteen:'18',nineteen:'19',twenty:'20',thirty:'30',forty:'40',fourty:'40',fifty:'50',sixty:'60',seventy:'70',eighty:'80',ninety:'90'};
+const ORD={first:'1st',second:'2nd',third:'3rd'};
+const FILL=/^(m{2,}|h+m+|mm+h*|er+m*|um+|uh+|ah+|oh+h)$/;
+const SAME={okay:'ok',mum:'mum',mom:'mum',colour:'color',favourite:'favorite',grey:'gray',centre:'center',theatre:'theater',programme:'program',spelt:'spelled',goodbye:'good bye',icecream:'ice cream',schoolfriend:'school friend',schoolfriends:'school friends',bookshop:'book shop',percent:'per cent',lets:'let us',television:'tv',mister:'mr',lunchtime:'lunch time',bike:'bike'};
+function canon(word){
+  let w=word.toLowerCase().replace(/[’‘`]/g,"'");
+  if(/^([a-z]-){1,}[a-z][^a-z]*$/i.test(w))return [w.replace(/[^a-z]/g,'')];      // W-A-L-K-E-R. → walker
+  w=w.replace(/é/g,'e').replace(/…/g,' ').replace(/([ap])\.\s?m\b\.?/g,'$1m').replace(/(\d),(?=\d{3}\b)/g,'$1');
+  w=w.replace(/£\s*(\d+)(?:[.:](\d\d))?/g,(m,a,b)=>' '+a+' pound '+(b||'')+' ').replace(/(\d)%/g,'$1 per cent ');
+  w=w.replace(/(\d)[.:](\d\d)(?!\d)/g,(m,a,b)=>b==='00'?a:a+' '+b).replace(/(\d+)p\b/g,'$1 pence').replace(/(\d+)(am|pm)\b/g,'$1 $2').replace(/\b([a-z])(\d+)\b/g,'$1 $2');
+  w=w.replace(/[^a-z0-9' -]/g,' ').replace(/-/g,' ');
+  const out=[];
+  w.split(/\s+/).filter(Boolean).forEach(t=>{
+    t=t.replace(/^'+|'+$/g,'');if(!t)return;
+    let m;
+    if(t==="can't"||t==="cannot"){out.push('can','not');return}
+    if(t==="won't"){out.push('will','not');return}
+    if(t==="shan't"){out.push('shall','not');return}
+    if((m=t.match(/^(.+)n't$/))){out.push(m[1],'not');return}
+    if(t==="o'clock"){out.push('oclock');return}
+    if(t==="let's"){out.push('let','us');return}
+    if((m=t.match(/^(.+)'(re|m|ve|ll|d|s)$/))){out.push(m[1],{re:'are',m:'am',ve:'have',ll:'will',d:'would',s:'is'}[m[2]]);return}
+    t=t.replace(/'/g,'');
+    String(NUM[t]||ORD[t]||SAME[t]||t).split(' ').forEach(x=>out.push(x));
+  });
+  return out;
+}
+function isFill(word){const c=canon(word);return c.length===1&&FILL.test(c[0]);}
+function expWords(t){ // các chữ hiển thị của câu đích + dạng chuẩn
+  return t.split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).map(w=>({w,c:canon(w),fill:isFill(w)}));
+}
+/* gộp số: "two hundred and ten" = 210 · "eight thirty" = 8.30 · "five eight seven" = 587 · "thirteen pounds fifty" = £13.50 · "double two" = 22 · "twenty first" = 21st */
+const isN=c=>/^\d+$/.test(c);
+function norm(A){ // A:[{c,is:[..]}]
+  let B=[];const mk=(c,xs)=>({c:String(c),is:[...new Set(xs.flatMap(x=>x.is))]});
+  for(let i=0;i<A.length;i++){const a=A[i],n=A[i+1];
+    if(a.c==='double'&&n&&/^[a-z0-9]$/.test(n.c)){B.push(mk(n.c,[a,n]),mk(n.c,[a,n]));i++;continue}
+    if((a.c==='o'||a.c==='oh')&&B.length&&isN(B[B.length-1].c)&&n&&isN(n.c)){B.push(mk('0',[a]));continue}
+    if(a.c==='o'&&n&&n.c==='clock'){B.push(mk('oclock',[a,n]));i++;continue}
+    if((a.c==='pounds'||a.c==='quid')&&B.length&&(isN(B[B.length-1].c)||/^(hundred|thousand)$/.test(B[B.length-1].c))){B.push(mk('pound',[a]));continue}
+    if((a.c==='a'||a.c==='p')&&n&&n.c==='m'&&!(A[i+2]&&/^[a-z]$/.test(A[i+2].c))){B.push(mk(a.c+'m',[a,n]));i++;continue}
+    B.push(a)}
+  let C=[];
+  const TENS=/^[2-9]0$/,U=/^[1-9]$/,sub=i=>{ // đọc số < 100 bắt đầu ở i
+    const a=B[i];if(!a||!isN(a.c))return null;const n=B[i+1];
+    if(TENS.test(a.c)&&n&&U.test(n.c))return {v:+a.c+ +n.c,j:i+2,x:[a,n]};return {v:+a.c,j:i+1,x:[a]}};
+  for(let i=0;i<B.length;){
+    let h=B[i],k=i,x=[];
+    if(h.c==='a'&&B[i+1]&&/^(hundred|thousand)$/.test(B[i+1].c)){h={c:'1',is:h.is};k=i}
+    if(isN(h.c)&&B[k+1]&&/^(hundred|thousand)$/.test(B[k+1].c)){
+      let v=0,cur=+h.c,j=k+1;x=[h];
+      for(;;){const w=B[j];if(!w)break;
+        if(w.c==='hundred'){cur*=100;x.push(w);j++}
+        else if(w.c==='thousand'){v+=cur*1000;cur=0;x.push(w);j++}
+        else{let q=j,e=[];if(w.c==='and'&&B[j+1]&&isN(B[j+1].c)){e=[w];q=j+1}
+          const s=sub(q);if(!s||s.v>=1000||(s.v>=100))break;
+          if(B[s.j]&&B[s.j].c==='hundred'&&cur===0){cur=s.v;x.push(...e,...s.x);j=s.j;continue}
+          cur+=s.v;x.push(...e,...s.x);j=s.j;break}}
+      C.push({...mk(v+cur,x),h:1});i=j;continue}
+    const a=B[i],n=B[i+1];
+    if(TENS.test(a.c)&&n&&/^[1-9](st|nd|rd|th)$/.test(n.c)){C.push(mk(a.c[0]+n.c,[a,n]));i+=2;continue}
+    const s=sub(i);if(s&&s.x.length>1){C.push(mk(s.v,s.x));i=s.j;continue}
+    C.push(a);i++}
+  B=[];
+  C.forEach(a=>{const p=B[B.length-1];if(p&&isN(p.c)&&isN(a.c)&&!a.h)B[B.length-1]=mk(p.c+a.c,[p,a]);else B.push(a)});
+  // "13.50 pounds" -> 1350 pound ; "13 pound 50" -> 1350 pound
+  C=[];for(let i=0;i<B.length;i++){const a=B[i];
+    if(a.c==='pound'&&C.length&&isN(C[C.length-1].c)&&B[i+1]&&/^\d\d$/.test(B[i+1].c)){const p=C.pop();C.push(mk(p.c+B[i+1].c,[p,B[i+1]]),a);i++}
+    else C.push(a)}
+  // đánh vần rời từng chữ: f a w c e t t -> fawcett
+  B=[];for(let i=0;i<C.length;){let j=i;while(j<C.length&&/^[a-z]$/.test(C[j].c))j++;
+    if(j-i>=3){B.push(mk(C.slice(i,j).map(q=>q.c).join(''),C.slice(i,j)));i=j}else{B.push(C[i]);i++}}
+  return B;
+}
+function has(A){ // he's had / he's got = he has
+  for(let i=0;i+1<A.length;i++)if(A[i].c==='is'&&/^(had|got|been)$/.test(A[i+1].c))A[i]={c:'has',is:A[i].is};return A}
+function grade(target,typed){
+  const E=expWords(target);
+  let R0=[];E.forEach((e,i)=>{if(!e.fill)e.c.forEach(c=>R0.push({c,is:[i]}))});
+  const req=norm(has(R0));
+  let T0=[];typed.replace(/£\s+(?=\d)/g,'£').replace(/([ap])\.\s?m\b\.?/gi,'$1m').split(/\s+/).forEach(w=>canon(w).forEach(c=>{if(!FILL.test(c))T0.push({c,is:[]})}));
+  const T=norm(has(T0)).map(x=>x.c);
+  // so khớp dài nhất (LCS)
+  const n=req.length,m=T.length,L=Array.from({length:n+1},()=>new Int16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=req[i].c===T[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const hit=new Array(n).fill(false),used=new Array(m).fill(false);
+  for(let i=0,j=0;i<n&&j<m;){if(req[i].c===T[j]){hit[i]=used[j]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  const wordOk=E.map(()=>true);req.forEach((r,k)=>{if(!hit[k])r.is.forEach(i=>wordOk[i]=false)});
+  const extra=T.filter((t,j)=>!used[j]);
+  const nOk=E.filter((e,i)=>!e.fill&&wordOk[i]).length,nAll=E.filter(e=>!e.fill).length;
+  return {pass:hit.every(Boolean)&&extra.length===0,E,wordOk,extra,nOk,nAll};
+}
+
+/* ---------- tiến độ (lưu trên máy này) ---------- */
+let ST={};try{ST=JSON.parse(lsGet(SKEY)||'{}')||{}}catch(e){ST={}}
+function ps(key){return ST[key]||(ST[key]={done:{},cur:0})}
+function save(){lsSet(SKEY,JSON.stringify(ST))}
+const nDone=d=>Object.keys(ps(d.key).done).filter(k=>+k<d.items.length).length;
+
+/* ---------- cỡ chữ ---------- */
+let FS=+(lsGet('nov_ket1_fs')||1);
+function setFs(v){FS=Math.min(1.6,Math.max(.8,Math.round(v*10)/10));document.documentElement.style.setProperty('--fs',FS);$('fsV').textContent=Math.round(FS*100)+'%';lsSet('nov_ket1_fs',FS)}
+$('fsM').onclick=()=>setFs(FS-.1);$('fsP').onclick=()=>setFs(FS+.1);setFs(FS);
+
+/* ---------- âm thanh ---------- */
+let rate=1,clipOn=false,cs=0,ce=0,cRate=1,raf=null,cur=null,idx=0;
+function setRate(r){rate=r;if(!clipOn)au.playbackRate=r;document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===r))}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setRate(+b.dataset.r));
+function stopSeg(){if(clipOn&&!au.paused)au.pause();clipOn=false;if(raf)cancelAnimationFrame(raf);raf=null;au.playbackRate=rate;updClip()}
+let gT=null;
+function endGuard(){clearTimeout(gT);gT=null;if(!clipOn||au.paused)return;
+  const rem=(ce-au.currentTime)/(au.playbackRate||1);
+  if(rem<=0.012){au.pause();au.currentTime=ce;updClip();return}
+  gT=setTimeout(endGuard,Math.max(4,Math.min(250,rem*1000-12)))}
+au.addEventListener('timeupdate',()=>{if(clipOn&&!au.paused&&au.currentTime>=ce-0.012){au.pause();au.currentTime=ce;updClip()}});
+au.addEventListener('playing',()=>{if(clipOn)endGuard()});
+au.addEventListener('seeked',()=>{if(clipOn)endGuard()});au.addEventListener('ratechange',()=>{if(clipOn)endGuard()});
+/* câu vừa xem đáp án: phải nghe lại hết câu từ đầu mới được Kiểm tra (P.nl) */
+let heard=0,lastT=null;
+const mustHear=()=>!!(cur&&(ps(cur.key).nl||{})[idx]);
+function hear(){if(!clipOn||au.paused){lastT=null;return}
+  const t=au.currentTime;if(lastT!==null&&t>lastT&&t-lastT<.6)heard+=t-lastT;lastT=t;
+  if(mustHear()&&t>=ce-.08&&heard>=(ce-cs)*.85)heardOk()}
+function heardOk(){const P=ps(cur.key);if(!P.nl||!P.nl[idx])return;delete P.nl[idx];save();if(!P.done[idx]&&!$('inp').classList.contains('lock'))setActs('chk')}
+function redo(){const P=ps(cur.key);P.nl=P.nl||{};P.nl[idx]=1;save();stopSeg();au.pause();showItem();clipSet(cs);clipGo();try{$('clip').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+function tick(){hear();if(clipOn&&!au.paused&&au.currentTime>=ce-0.012){au.pause();au.currentTime=ce}updClip();if(!au.paused)raf=requestAnimationFrame(tick);else raf=null}
+function setClip(l,nx){cs=Math.max(0,l.s-(l.ps===0?0:.12));ce=l.pe===0?l.e:(nx&&nx.l.s<l.e+.15?Math.max(l.e,nx.l.s):l.e+.15);stopSeg()}
+function clipGo(){ /* phát đoạn câu: tiếp tục từ chỗ đang dừng, hết câu thì phát lại từ đầu */
+  if(!clipOn){if(!au.paused)au.pause();clipOn=true;au.currentTime=cs}
+  if(au.currentTime<cs-.05||au.currentTime>=ce-.05)au.currentTime=cs;
+  au.playbackRate=cRate;const p=au.play();if(p&&p.then)p.then(endGuard,()=>{});else endGuard();if(!raf)raf=requestAnimationFrame(tick);
+}
+function clipSet(t){lastT=null;if(!clipOn){if(!au.paused)au.pause();clipOn=true}au.currentTime=Math.min(ce,Math.max(cs,t));updClip()}
+function f1(x){x=Math.max(0,x);return (x<60?'':Math.floor(x/60)+':')+(x%60).toFixed(1)}
+let seeking=false;
+function updClip(){const D=ce-cs,t=clipOn?Math.min(D,Math.max(0,au.currentTime-cs)):0;
+  if(!seeking)$('cSeek').value=D?Math.round(t/D*1000):0;$('cTime').textContent=f1(t)+' / '+f1(D);
+  $('cPlay').textContent=(clipOn&&!au.paused)?'❚❚':'▶'}
+$('cPlay').onclick=()=>{if(clipOn&&!au.paused)au.pause();else clipGo();updClip()};
+$('cRe').onclick=()=>{clipSet(cs);clipGo()};
+$('cBk').onclick=()=>{clipSet((clipOn?au.currentTime:cs)-2)};
+$('cFw').onclick=()=>{clipSet((clipOn?au.currentTime:cs)+2)};
+$('cSeek').addEventListener('input',e=>{seeking=true;clipSet(cs+(+e.target.value)/1000*(ce-cs));seeking=false});
+$('cRate').onchange=e=>{cRate=+e.target.value;if(clipOn)au.playbackRate=cRate};
+/* mở file tải về (không có mp3 cạnh bên) → lấy audio trên GitHub */
+const WEB='https://sonlamtrandai-afk.github.io/Toeic-vocab/ket1-listening/';
+au.addEventListener('error',()=>{if(!au.dataset.alt&&cur&&!/^data:/.test(au.src)){au.dataset.alt='1';au.src=WEB+AUD[cur.key];au.load();setRate(rate)}else if(cur&&mustHear())heardOk()}); /* không tải được audio thì không khoá em lại */
+
+au.addEventListener('pause',()=>{if(!clipOn)au.playbackRate=rate;updUI();updClip()});
+au.addEventListener('play',updUI);au.addEventListener('timeupdate',()=>{updUI();updClip()});au.addEventListener('loadedmetadata',updUI);
+function updUI(){const d=au.duration||0;$('time').textContent=fmt(au.currentTime)+' / '+fmt(d);$('barI').style.width=(d?au.currentTime/d*100:0)+'%';$('pp').textContent=(!au.paused&&!clipOn)?'❚❚':'▶'}
+$('pp').onclick=()=>{if(clipOn){stopSeg()}if(au.paused){au.playbackRate=rate;const p=au.play();if(p&&p.catch)p.catch(()=>{})}else au.pause();updUI()};
+$('bk').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-2)};
+$('fw').onclick=()=>{au.currentTime=Math.min(au.duration||0,au.currentTime+2)};
+$('st').onclick=()=>{au.currentTime=0};
+(function(){const bar=$('bar');let drag=false;const go=ev=>{const r=bar.getBoundingClientRect();const x=Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width));if(au.duration)au.currentTime=x*au.duration};
+  bar.addEventListener('pointerdown',ev=>{drag=true;bar.setPointerCapture(ev.pointerId);stopSeg();go(ev)});bar.addEventListener('pointermove',ev=>{if(drag)go(ev)});bar.addEventListener('pointerup',()=>drag=false)})();
+
+/* ---------- chọn Test / Part ---------- */
+let test=+(lsGet('nov_ket1_test')||1),part=+(lsGet('nov_ket1_part')||1);
+function renderTabs(){
+  $('tabs').innerHTML=[1,2,3,4].map(t=>`<button class="${t===test?'on':''}" data-t="${t}">Test ${t}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{test=+b.dataset.t;load()});
+  $('parts').innerHTML=DATA.filter(d=>d.test===test).map(d=>{const k=nDone(d),N=d.items.length;return `<button class="${d.part===part?'on':''}" data-p="${d.part}"><div class="k">PART ${d.part}</div><div class="t">${esc(d.title)}</div><div class="pg${k>=N?' done':''}">${k>=N?'✓ Xong':k+'/'+N+' câu'}</div></button>`}).join('');
+  $('parts').querySelectorAll('button').forEach(b=>b.onclick=()=>{part=+b.dataset.p;load()});
+}
+function load(){
+  lsSet('nov_ket1_test',test);lsSet('nov_ket1_part',part);
+  cur=DATA.find(d=>d.test===test&&d.part===part)||DATA[0];
+  stopSeg();au.pause();au.dataset.alt='';au.src=(window.__AUD64&&__AUD64[cur.key])||AUD[cur.key];au.load();setRate(rate);
+  $('pttl').textContent=`Nghe cả bài · Test ${test} · Part ${part}`;
+  renderTabs();
+  const P=ps(cur.key);
+  if(nDone(cur)>=cur.items.length){showFin();return}
+  idx=Math.min(P.cur||0,cur.items.length-1);
+  if(P.done[idx]){const f=firstTodo(idx);if(f>=0)idx=f}
+  showItem();
+}
+function firstTodo(from){const P=ps(cur.key),N=cur.items.length;for(let k=0;k<N;k++){const i=(from+k)%N;if(!P.done[i])return i}return -1}
+
+/* ---------- một câu ---------- */
+function showItem(){
+  $('work').hidden=false;$('fin').classList.remove('show');
+  const P=ps(cur.key),N=cur.items.length,it=cur.items[idx],b=it.b,l=it.l,ex=b.label==='Example';
+  P.cur=idx;save();
+  $('cno').textContent=`Câu ${idx+1}/${N}`;
+  const k=nDone(cur);$('cdone').textContent=`${k} câu đạt`;$('progI').style.width=(k/N*100)+'%';
+  $('ctx').innerHTML=`<span class="tag${ex?' ex':''}">${ex?'Ví dụ':esc(b.label.replace(/Questions?/,'Câu hỏi'))}</span>`+(b.q?`<span class="q">${esc(b.q)}</span>`:'');
+  $('who').innerHTML=`${esc(l.who)}:`+(l.c?'<small>(nói tiếp câu trước)</small>':'');
+  setClip(l,cur.items[idx+1]);
+  $('hints').innerHTML=hintsOf(l.t).join('');
+  const done=!!P.done[idx];
+  const inp=$('inp');inp.value=done?l.t:'';inp.disabled=done;inp.classList.remove('lock');heard=0;lastT=null;
+  if(done){fbOk(true)}else{$('fb').className='fb';$('fb').innerHTML='';setActs('chk')}
+  $('prev').disabled=idx===0;$('nxt').disabled=idx===N-1;
+  $('dots').innerHTML=cur.items.map((x,i)=>`<button class="dot${P.done[i]?' d':''}${i===idx?' c':''}" data-i="${i}" aria-label="Câu ${i+1}">${i+1}</button>`).join('');
+  $('dots').querySelectorAll('.dot').forEach(d=>d.onclick=()=>{idx=+d.dataset.i;stopSeg();au.pause();showItem()});
+  if(!done)setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},50);
+}
+function setActs(kind){
+  const A=$('acts');
+  if(kind==='chk'){const w=mustHear();A.innerHTML=`<button class="btn main" id="chk"${w?' disabled':''}>✓ Kiểm tra</button>`+(w?'<div class="need">🎧 Nghe lại hết câu từ đầu thì mới Kiểm tra được nhé</div>':'')}
+  else if(kind==='retry')A.innerHTML='<button class="btn main" id="redo">🔁 Nghe lại từ đầu và gõ lại</button>';
+  else A.innerHTML='<button class="btn next" id="go">Câu tiếp theo →</button>';
+  const c=$('chk');if(c)c.onclick=check;
+  const r=$('redo');if(r)r.onclick=redo;
+  const g=$('go');if(g)g.onclick=goNext;
+}
+function check(){
+  if($('inp').disabled||mustHear())return;
+  const it=cur.items[idx],v=$('inp').value.trim();
+  if(!v){$('inp').classList.remove('shake');void $('inp').offsetWidth;$('inp').classList.add('shake');return}
+  const R=grade(it.l.t,v);
+  {const P=ps(cur.key);P.tr=P.tr||{};P.tr[idx]=(P.tr[idx]||0)+1;if(P.ih&&P.ih[idx])delete P.ih[idx];save()}
+  if(R.pass){ps(cur.key).done[idx]=1;save();$('inp').disabled=true;$('inp').value=it.l.t;fbOk(false);renderTabs();
+    const k=nDone(cur),N=cur.items.length;$('cdone').textContent=`${k} câu đạt`;$('progI').style.width=(k/N*100)+'%';
+    const d=$('dots').querySelector(`[data-i="${idx}"]`);if(d)d.classList.add('d');
+    if(k>=N)setTimeout(showFin,900);
+    return}
+  const chips=R.E.map((e,i)=>e.fill?`<span class="chip o">${esc(e.w.replace(/[.,!?…]+$/,''))}</span>`:R.wordOk[i]?`<span class="chip g">${esc(e.w.replace(/[.,!?…]+$/,''))}</span>`:`<span class="chip w">${esc(e.w.replace(/[.,!?…]+$/,''))}</span>`).join('');
+  $('fb').className='fb bad show';
+  $('fb').innerHTML=`<h3>Em nghe đúng ${R.nOk}/${R.nAll} từ. </h3><div class="alab">Câu đúng (đỏ = em nghe thiếu):</div><div class="chips">${chips}</div>`+
+    (R.extra.length?`<div class="extra">Từ chưa đúng: ${R.extra.map(x=>'<s>'+esc(x)+'</s>').join(', ')}</div>`:'')+
+    (it.vi?`<div class="vi">🇻🇳 ${esc(it.vi)}</div>`:'')+
+    `<div class="hint">💡 Xem kỹ câu đúng rồi bấm nút 🔁: đáp án sẽ ẩn đi, em nghe lại từ đầu và gõ lại cả câu.</div>`;
+  $('inp').disabled=true;$('inp').classList.add('lock');
+  {const P=ps(cur.key);P.nl=P.nl||{};P.nl[idx]=1;save()}
+  setActs('retry');
+  try{$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+}
+function fbOk(old){
+  const it=cur.items[idx];
+  const cheer=['Tuyệt vời!','Giỏi quá!','Chính xác!','Đúng rồi!','Siêu ghê!'][Math.floor(Math.random()*5)];
+  $('fb').className='fb ok show';
+  $('fb').innerHTML=`<h3>🎉 ${old?'Câu này em làm đúng rồi':cheer}</h3><div class="chips">${expWords(it.l.t).map(e=>`<span class="chip g">${esc(e.w.replace(/[.,!?…]+$/,''))}</span>`).join('')}</div>`+(it.vi?`<div class="vi">🇻🇳 ${esc(it.vi)}</div>`:'');
+  const N=cur.items.length;
+  if(nDone(cur)>=N)setActs('none');else setActs('go');
+  if(!old)try{$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+}
+function goNext(){
+  const N=cur.items.length;let j=-1;
+  for(let k=idx+1;k<N;k++)if(!ps(cur.key).done[k]){j=k;break}
+  if(j<0)j=firstTodo(0);
+  if(j<0){showFin();return}
+  idx=j;stopSeg();au.pause();showItem();
+}
+function showFin(){
+  $('work').hidden=true;$('fin').classList.add('show');
+  const P=ps(cur.key),N=cur.items.length,tr=P.tr||{},sh=P.sh||{},ih=P.ih||{};
+  if(!P.end){P.end=Date.now();save()}
+  let first=0,checks=0,hard=[];
+  let Ns=0;for(let i=0;i<N;i++){if(ih[i])continue;Ns++;const t=tr[i]||1;checks+=t;if(t===1&&!sh[i])first++;else hard.push([t+(sh[i]?2:0),i])}
+  checks=Math.max(Ns,checks+(+P.adj||0));
+  if(P.fx){first=P.fx.first;Ns=P.fx.n;checks=P.fx.checks} /* Part đã xong trước khi chia lại: giữ đúng kết quả cũ */
+  const pc=Math.round(first/Math.max(1,Ns)*100),star=pc>=80?3:pc>=50?2:1;
+  const mins=Math.max(1,Math.round((P.t||0)/60));
+  const dt=new Date(P.end),dd=n=>String(n).padStart(2,'0');
+  const when=`${dd(dt.getDate())}/${dd(dt.getMonth()+1)}/${dt.getFullYear()} · ${dd(dt.getHours())}:${dd(dt.getMinutes())}`;
+  hard.sort((a,b)=>b[0]-a[0]);
+  const hl=hard.slice(0,4).map(([,i])=>`<b>Câu ${i+1}</b> “${esc(cur.items[i].l.t)}”`).join('<br>');
+  const name=lsGet('nov_ket1_name')||'';
+  $('sum').innerHTML=`<div class="sh"><div><div class="brand">NOV ENGLISH · KET 1 · DICTATION</div><div class="pt">Test ${test} · Part ${part}<small>${esc(cur.title)}</small></div></div><div class="stars">${'⭐'.repeat(star)}${'☆'.repeat(3-star)}</div></div>
+  <div class="nm">Tên em: <input id="sumName" value="${esc(name)}" placeholder="gõ tên em vào đây" maxlength="40"></div>
+  <table>
+   <tr><td>✅ Hoàn thành</td><td class="gr">${N}/${N} câu</td></tr>
+   <tr><td>🎯 Đúng ngay lần 1</td><td>${first} câu (${pc}%)</td></tr>
+   <tr><td>🔁 Lần kiểm tra</td><td>${checks}</td></tr>
+   ${Object.keys(sh).some(k=>+k<N)?`<tr><td>👀 Xem đáp án</td><td>${Object.keys(sh).filter(k=>+k<N).length} câu</td></tr>`:''}
+   <tr><td>⏱ Thời gian làm</td><td>khoảng ${mins} phút</td></tr>
+   <tr><td>📅 Xong lúc</td><td>${when}</td></tr>
+  </table>
+  ${hl?`<div class="hard">Câu khó của em:<br>${hl}</div>`:'<div class="hard">Em làm đúng hết ngay lần đầu, siêu quá! 🎉</div>'}
+  <div class="ft">novenglishclass.com</div>`;
+  $('sumName').oninput=e=>lsSet('nov_ket1_name',e.target.value.trim());
+  const nx=DATA.find(d=>(d.test===test&&d.part>part))||DATA.find(d=>d.test>test);
+  $('goNext').style.display=nx?'':'none';
+  $('goNext').onclick=()=>{if(nx){test=nx.test;part=nx.part;load()}};
+}
+$('again').onclick=()=>{ST[cur.key]={done:{},cur:0};save();load()};
+/* đếm thời gian làm bài: chỉ tính lúc em đang thao tác (nghỉ quá 2 phút thì không tính) */
+let lastAct=Date.now();['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},true));
+setInterval(()=>{if(!cur||document.hidden||Date.now()-lastAct>120000)return;const P=ps(cur.key);if(P.end)return;P.t=(P.t||0)+5;save()},5000);
+$('prev').onclick=()=>{if(idx>0){idx--;stopSeg();au.pause();showItem()}};
+$('nxt').onclick=()=>{if(idx<cur.items.length-1){idx++;stopSeg();au.pause();showItem()}};
+
+/* ---------- ô gõ: Enter = Kiểm tra; không cho dán / kéo thả ---------- */
+const inp=$('inp');
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!inp.disabled){const c=$('chk');if(c)check();}else{const g=$('go');if(g)goNext()}}});
+inp.addEventListener('paste',e=>e.preventDefault());
+inp.addEventListener('drop',e=>e.preventDefault());
+inp.addEventListener('beforeinput',e=>{if(/^insertFrom(Paste|Drop)/.test(e.inputType))e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.target===inp)return;if(e.key===' '&&e.target===document.body){e.preventDefault();$('cPlay').click()}});
+
+load();
+</script>
+</body>
+</html>
